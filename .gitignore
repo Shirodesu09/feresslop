@@ -1,0 +1,11 @@
+node_modules/
+dist/
+backups/
+__pycache__/
+*.log
+tests/*.png
+tests/idle-frames/
+.env
+.env.*
+!.env.example
+.venv/

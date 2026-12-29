@@ -1,0 +1,8 @@
+# Keep generated math inputs and reference tables byte-identical on checkout.
+math/**/fixtures/** -text
+*.zst binary
+*.zip binary
+*.webp binary
+*.png binary
+*.mp3 binary
+*.wav binary

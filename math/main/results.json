@@ -1,0 +1,1554 @@
+{
+  "control_sha256": {
+    "base.csv": "375ba11529820ef74253f09f1ff36db0ed09a730bf4e6207bb3a94a0e0aed2f7",
+    "base.jsonl.zst": "aaa0ed14ef4c97a4f1f4e303a306a7917394d5f7774312bfac62470d930c87d5",
+    "enhancer.csv": "834ec9f572708d9622e1508c33181c52e29d2562040c3562448a6a34e9fb0101",
+    "enhancer.jsonl.zst": "bfc3604315a973b41a3610b7914f70fe1cd13ce7fd8afd2561eab3a8a604f63d",
+    "extreme.csv": "c41521e0f95a4c7f500940bd6922d49a0a7d99eadb2e11d4c1ca7cf1b7bea2c3",
+    "extreme.jsonl.zst": "6cb5d8071a0b4fdcc2efde2dfe386d5311bc1da2f4b41e96ca43da4ac0b7a0f1",
+    "feature.csv": "13470838701692ef7c04fdd7645def5a194b5a973175f466b68f03784db7cf55",
+    "feature.jsonl.zst": "86dbd66298327c2b9f538538a5cd687b92e01602be5548d21d657c6dd76629b9",
+    "index.json": "9ae4bf887261d9d082ef257f2f4956cf6e124ab395d8505efa5dcd1923532f21",
+    "regular.csv": "e8f4e33ec4b04f4129ce10d523db3349471f8e1bcb879112a124000596a03c1f",
+    "regular.jsonl.zst": "8d6a823bf0d316201a5e646b018646ad270852fb6e0e375d43ad018cb25caa7d",
+    "rules.json": "10888a62de426bf68f4a3337574c0bb32bed92b508e5ac1090ba3f8b74d007b2",
+    "super.csv": "07bcb28a3ea3b3a6de629304f5deadc7f191a6d8bc7d3090155503f5294c1b63",
+    "super.jsonl.zst": "c0efb9e5f3c4a6a4e09181074adf5341d1fe912668dd99ad0ae25db507a832c5",
+    "tutorial.json": "dfe0aba1407585ae21553a9b241795b8cb94eed37752aebee03b3cd5854f21c9"
+  },
+  "modes": {
+    "base": {
+      "control": {
+        "weight": 10000000000000,
+        "gross": 966000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 19.819581901249208,
+        "hit_pct": 21.0,
+        "zero_pct": 79.0,
+        "below_tenth_pct": 79.0,
+        "half_pct": 18.0635199267,
+        "recovery_pct": 14.01013446876,
+        "profit_pct": 12.5380622064,
+        "double_pct": 6.36254799803,
+        "five_pct": 1.60786906513,
+        "median_base": 0.0,
+        "boards": 1.0987322804394,
+        "top_01_share_pct": 32.38298485182091,
+        "cap_grids": {
+          "super": 10,
+          "regular": 10
+        },
+        "cap_weight": 1250000,
+        "max_one_in": 8000000.0,
+        "bands": 28,
+        "effective_books": 6386.211945927655,
+        "repeat_next_pct": 0.01565873491933943,
+        "routes": {
+          "super": {
+            "tickets": 5999999990,
+            "gross": 144899999230640,
+            "chance_pct": 0.0599999999,
+            "mean_base": 241.49999912023333,
+            "rtp_points": 14.489999923064
+          },
+          "regular": {
+            "tickets": 33333333338,
+            "gross": 322000000080530,
+            "chance_pct": 0.33333333338,
+            "mean_base": 96.600000010635,
+            "rtp_points": 32.200000008053
+          },
+          "sticky": {
+            "tickets": 159999999968,
+            "gross": 192000000000810,
+            "chance_pct": 1.59999999968,
+            "mean_base": 12.000000002450625,
+            "rtp_points": 19.200000000081
+          },
+          "wipe": {
+            "tickets": 239999999868,
+            "gross": 24000000001030,
+            "chance_pct": 2.39999999868,
+            "mean_base": 1.0000000005929166,
+            "rtp_points": 2.400000000103
+          },
+          "plain": {
+            "tickets": 9560666666836,
+            "gross": 283100000686990,
+            "chance_pct": 95.60666666836,
+            "mean_base": 0.2961090586590641,
+            "rtp_points": 28.310000068699
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122026,
+          "rtp_pct": 96.8299115,
+          "se_pp": 0.4431793241681775,
+          "approx_ci95_pct": [
+            95.96128002463037,
+            97.69854297536962
+          ],
+          "sd_cost": 18.624459207837155,
+          "hit_pct": 21.010165,
+          "recovery_pct": 14.012525
+        },
+        "cost": 1,
+        "bonus_pct": 0.39333333328,
+        "one_half_pct": 8.87771283042,
+        "triple_pct": 3.06754150769,
+        "ten_pct": 0.90232450106
+      },
+      "candidate": {
+        "weight": 10000000000000,
+        "gross": 966000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 19.819581901249208,
+        "hit_pct": 21.0,
+        "zero_pct": 79.0,
+        "below_tenth_pct": 79.0,
+        "half_pct": 18.0635199267,
+        "recovery_pct": 14.01013446876,
+        "profit_pct": 12.5380622064,
+        "double_pct": 6.36254799803,
+        "five_pct": 1.60786906513,
+        "median_base": 0.0,
+        "boards": 1.0987322804394,
+        "top_01_share_pct": 32.38298485182091,
+        "cap_grids": {
+          "super": 10,
+          "regular": 10
+        },
+        "cap_weight": 1250000,
+        "max_one_in": 8000000.0,
+        "bands": 28,
+        "effective_books": 6386.211945927655,
+        "repeat_next_pct": 0.01565873491933943,
+        "routes": {
+          "super": {
+            "tickets": 5999999990,
+            "gross": 144899999230640,
+            "chance_pct": 0.0599999999,
+            "mean_base": 241.49999912023333,
+            "rtp_points": 14.489999923064
+          },
+          "regular": {
+            "tickets": 33333333338,
+            "gross": 322000000080530,
+            "chance_pct": 0.33333333338,
+            "mean_base": 96.600000010635,
+            "rtp_points": 32.200000008053
+          },
+          "sticky": {
+            "tickets": 159999999968,
+            "gross": 192000000000810,
+            "chance_pct": 1.59999999968,
+            "mean_base": 12.000000002450625,
+            "rtp_points": 19.200000000081
+          },
+          "wipe": {
+            "tickets": 239999999868,
+            "gross": 24000000001030,
+            "chance_pct": 2.39999999868,
+            "mean_base": 1.0000000005929166,
+            "rtp_points": 2.400000000103
+          },
+          "plain": {
+            "tickets": 9560666666836,
+            "gross": 283100000686990,
+            "chance_pct": 95.60666666836,
+            "mean_base": 0.2961090586590641,
+            "rtp_points": 28.310000068699
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122026,
+          "rtp_pct": 96.8299115,
+          "se_pp": 0.4431793241681775,
+          "approx_ci95_pct": [
+            95.96128002463037,
+            97.69854297536962
+          ],
+          "sd_cost": 18.624459207837155,
+          "hit_pct": 21.010165,
+          "recovery_pct": 14.012525
+        },
+        "cost": 1,
+        "bonus_pct": 0.39333333328,
+        "one_half_pct": 8.87771283042,
+        "triple_pct": 3.06754150769,
+        "ten_pct": 0.90232450106
+      },
+      "audit": {
+        "status": "PASS",
+        "cost": 1,
+        "books": 16932,
+        "weight": 10000000000000,
+        "rtp_fraction": "483/500",
+        "rtp_pct": 96.6,
+        "hit_pct": 21.0,
+        "zero_pct": 79.0,
+        "below_10pct_price_pct": 79.0,
+        "recovery_pct": 14.01013446876,
+        "median_base": 0.0,
+        "sd_cost": 19.81958190124921,
+        "max_base": 30000.0,
+        "max_one_in": 8000000.0,
+        "cap_rows": 20,
+        "distinct_cap_grids": 20,
+        "mean_boards": 1.0987322804394,
+        "bands_2k_to_30k": 28,
+        "routes_2k_plus": [
+          "regular",
+          "super"
+        ],
+        "top_point_one_share_pct": 32.38298485182091,
+        "risk_value_limit": {
+          "max": [
+            30000.0,
+            100000
+          ],
+          "cost": [
+            1,
+            5000
+          ],
+          "sd": [
+            19.81958190124921,
+            60
+          ],
+          "cvar": [
+            312.804726109034,
+            700
+          ],
+          "abs_cvar": [
+            312.804726109034,
+            50000
+          ],
+          "etl40": [
+            0.54750912444744,
+            0.9
+          ],
+          "etl10k": [
+            0.007632572542369999,
+            0.8
+          ],
+          "combined": [
+            0.5551416969898101,
+            1.5
+          ],
+          "absolute": [
+            0.5551416969898101,
+            10000
+          ],
+          "5000x": [
+            1.0250809e-06,
+            0.05
+          ],
+          "10000x": [
+            3.74865e-07,
+            0.01
+          ],
+          "25000x": [
+            1.422367e-07,
+            0.005
+          ],
+          "50000x": [
+            0.0,
+            0.001
+          ],
+          "100000x": [
+            0.0,
+            0.0005
+          ]
+        },
+        "warnings": [
+          "top 0.1% supplies over 25% of return"
+        ]
+      }
+    },
+    "enhancer": {
+      "control": {
+        "weight": 10000000000000,
+        "gross": 1932000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 15.972138878818965,
+        "hit_pct": 21.0,
+        "zero_pct": 79.0,
+        "below_tenth_pct": 79.40270976696999,
+        "half_pct": 13.04385048154,
+        "recovery_pct": 10.06598762615,
+        "profit_pct": 9.41069071282,
+        "double_pct": 5.23273022034,
+        "five_pct": 1.36939003646,
+        "median_base": 0.0,
+        "boards": 1.1860988578886,
+        "top_01_share_pct": 29.23396902861646,
+        "cap_grids": {
+          "super": 10,
+          "regular": 10
+        },
+        "cap_weight": 2500000,
+        "max_one_in": 4000000.0,
+        "bands": 28,
+        "effective_books": 6074.538889724099,
+        "repeat_next_pct": 0.01646215487551878,
+        "routes": {
+          "super": {
+            "tickets": 21000000001,
+            "gross": 507150000024150,
+            "chance_pct": 0.21000000001,
+            "mean_base": 241.5,
+            "rtp_points": 25.3575000012075
+          },
+          "regular": {
+            "tickets": 100000000004,
+            "gross": 966000000038640,
+            "chance_pct": 1.00000000004,
+            "mean_base": 96.6,
+            "rtp_points": 48.300000001932
+          },
+          "sticky": {
+            "tickets": 159999999972,
+            "gross": 128000000052050,
+            "chance_pct": 1.59999999972,
+            "mean_base": 8.000000004653124,
+            "rtp_points": 6.4000000026025
+          },
+          "wipe": {
+            "tickets": 239999999842,
+            "gross": 23999999999500,
+            "chance_pct": 2.39999999842,
+            "mean_base": 1.0000000006374998,
+            "rtp_points": 1.199999999975
+          },
+          "plain": {
+            "tickets": 9479000000181,
+            "gross": 306849999885660,
+            "chance_pct": 94.79000000181,
+            "mean_base": 0.3237155816856216,
+            "rtp_points": 15.342499994283
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122027,
+          "rtp_pct": 96.91207200000001,
+          "se_pp": 0.3571478827910648,
+          "approx_ci95_pct": [
+            96.21206214972952,
+            97.6120818502705
+          ],
+          "sd_cost": 16.656423677310404,
+          "hit_pct": 21.018585,
+          "recovery_pct": 10.07613
+        },
+        "cost": 2,
+        "bonus_pct": 1.21000000005,
+        "one_half_pct": 7.05535445019,
+        "triple_pct": 1.9471651207,
+        "ten_pct": 1.17803814604,
+        "sticky_effective_books": 679.4050302809767,
+        "sticky_median_base": 4.7
+      },
+      "candidate": {
+        "weight": 10000000000000,
+        "gross": 1932000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 15.972138878818965,
+        "hit_pct": 21.0,
+        "zero_pct": 79.0,
+        "below_tenth_pct": 79.40270976696999,
+        "half_pct": 13.04385048154,
+        "recovery_pct": 10.06598762615,
+        "profit_pct": 9.41069071282,
+        "double_pct": 5.23273022034,
+        "five_pct": 1.36939003646,
+        "median_base": 0.0,
+        "boards": 1.1860988578886,
+        "top_01_share_pct": 29.23396902861646,
+        "cap_grids": {
+          "super": 10,
+          "regular": 10
+        },
+        "cap_weight": 2500000,
+        "max_one_in": 4000000.0,
+        "bands": 28,
+        "effective_books": 6074.538889724099,
+        "repeat_next_pct": 0.01646215487551878,
+        "routes": {
+          "super": {
+            "tickets": 21000000001,
+            "gross": 507150000024150,
+            "chance_pct": 0.21000000001,
+            "mean_base": 241.5,
+            "rtp_points": 25.3575000012075
+          },
+          "regular": {
+            "tickets": 100000000004,
+            "gross": 966000000038640,
+            "chance_pct": 1.00000000004,
+            "mean_base": 96.6,
+            "rtp_points": 48.300000001932
+          },
+          "sticky": {
+            "tickets": 159999999972,
+            "gross": 128000000052050,
+            "chance_pct": 1.59999999972,
+            "mean_base": 8.000000004653124,
+            "rtp_points": 6.4000000026025
+          },
+          "wipe": {
+            "tickets": 239999999842,
+            "gross": 23999999999500,
+            "chance_pct": 2.39999999842,
+            "mean_base": 1.0000000006374998,
+            "rtp_points": 1.199999999975
+          },
+          "plain": {
+            "tickets": 9479000000181,
+            "gross": 306849999885660,
+            "chance_pct": 94.79000000181,
+            "mean_base": 0.3237155816856216,
+            "rtp_points": 15.342499994283
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122027,
+          "rtp_pct": 96.91207200000001,
+          "se_pp": 0.3571478827910648,
+          "approx_ci95_pct": [
+            96.21206214972952,
+            97.6120818502705
+          ],
+          "sd_cost": 16.656423677310404,
+          "hit_pct": 21.018585,
+          "recovery_pct": 10.07613
+        },
+        "cost": 2,
+        "bonus_pct": 1.21000000005,
+        "one_half_pct": 7.05535445019,
+        "triple_pct": 1.9471651207,
+        "ten_pct": 1.17803814604,
+        "sticky_effective_books": 679.4050302809767,
+        "sticky_median_base": 4.7
+      },
+      "audit": {
+        "status": "PASS",
+        "cost": 2,
+        "books": 16929,
+        "weight": 10000000000000,
+        "rtp_fraction": "483/500",
+        "rtp_pct": 96.6,
+        "hit_pct": 21.0,
+        "zero_pct": 79.0,
+        "below_10pct_price_pct": 79.40270976697,
+        "recovery_pct": 10.06598762615,
+        "median_base": 0.0,
+        "sd_cost": 15.972138878818965,
+        "max_base": 30000.0,
+        "max_one_in": 4000000.0,
+        "cap_rows": 20,
+        "distinct_cap_grids": 20,
+        "mean_boards": 1.1860988578886,
+        "bands_2k_to_30k": 28,
+        "routes_2k_plus": [
+          "regular",
+          "super"
+        ],
+        "top_point_one_share_pct": 29.23396902861646,
+        "risk_value_limit": {
+          "max": [
+            30000.0,
+            100000
+          ],
+          "cost": [
+            2,
+            5000
+          ],
+          "sd": [
+            15.972138878818965,
+            60
+          ],
+          "cvar": [
+            282.16777037933576,
+            700
+          ],
+          "abs_cvar": [
+            564.3355407586715,
+            50000
+          ],
+          "etl40": [
+            0.605905641511465,
+            0.9
+          ],
+          "etl10k": [
+            0.008814558495380001,
+            0.8
+          ],
+          "combined": [
+            0.614720200006845,
+            1.5
+          ],
+          "absolute": [
+            1.22944040001369,
+            10000
+          ],
+          "5000x": [
+            2.6289343e-06,
+            0.05
+          ],
+          "10000x": [
+            9.044722e-07,
+            0.01
+          ],
+          "25000x": [
+            2.949901e-07,
+            0.005
+          ],
+          "50000x": [
+            0.0,
+            0.001
+          ],
+          "100000x": [
+            0.0,
+            0.0005
+          ]
+        },
+        "warnings": [
+          "top 0.1% supplies over 25% of return"
+        ]
+      }
+    },
+    "feature": {
+      "control": {
+        "weight": 10000000000000,
+        "gross": 19320000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 3.8844333061018186,
+        "hit_pct": 96.75000000079,
+        "zero_pct": 3.24999999921,
+        "below_tenth_pct": 7.057033871970006,
+        "half_pct": 60.82851588624,
+        "recovery_pct": 37.3139425593,
+        "profit_pct": 36.60314854696,
+        "double_pct": 8.28466197879,
+        "five_pct": 1.0072499807,
+        "median_base": 13.5,
+        "boards": 2.5225687201993,
+        "top_01_share_pct": 5.795073836054606,
+        "cap_grids": {
+          "feature": 20
+        },
+        "cap_weight": 25000000,
+        "max_one_in": 400000.0,
+        "bands": 28,
+        "effective_books": 7326.0433609506445,
+        "repeat_next_pct": 0.013649932859122985,
+        "routes": {
+          "feature": {
+            "tickets": 10000000000000,
+            "gross": 19320000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 19.32,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122028,
+          "rtp_pct": 96.57102635,
+          "se_pp": 0.08685856926507915,
+          "approx_ci95_pct": [
+            96.40078355424045,
+            96.74126914575955
+          ],
+          "sd_cost": 3.9019662617266766,
+          "hit_pct": 96.75195,
+          "recovery_pct": 37.30257
+        },
+        "cost": 20,
+        "bonus_pct": 0,
+        "one_half_pct": 15.47477105425,
+        "triple_pct": 2.14017453553,
+        "ten_pct": 0.28725238407
+      },
+      "candidate": {
+        "weight": 10000000000000,
+        "gross": 19320000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 3.8844333061018186,
+        "hit_pct": 96.75000000079,
+        "zero_pct": 3.24999999921,
+        "below_tenth_pct": 7.057033871970006,
+        "half_pct": 60.82851588624,
+        "recovery_pct": 37.3139425593,
+        "profit_pct": 36.60314854696,
+        "double_pct": 8.28466197879,
+        "five_pct": 1.0072499807,
+        "median_base": 13.5,
+        "boards": 2.5225689701993,
+        "top_01_share_pct": 5.795073836054606,
+        "cap_grids": {
+          "feature": 20
+        },
+        "cap_weight": 25000000,
+        "max_one_in": 400000.0,
+        "bands": 28,
+        "effective_books": 7326.0433609506445,
+        "repeat_next_pct": 0.013649932859122985,
+        "routes": {
+          "feature": {
+            "tickets": 10000000000000,
+            "gross": 19320000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 19.32,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122028,
+          "rtp_pct": 96.57102635,
+          "se_pp": 0.08685856926507915,
+          "approx_ci95_pct": [
+            96.40078355424045,
+            96.74126914575955
+          ],
+          "sd_cost": 3.9019662617266766,
+          "hit_pct": 96.75195,
+          "recovery_pct": 37.30257
+        },
+        "cost": 20,
+        "bonus_pct": 0,
+        "one_half_pct": 15.47477105425,
+        "triple_pct": 2.14017453553,
+        "ten_pct": 0.28725238407
+      },
+      "audit": {
+        "status": "PASS",
+        "cost": 20,
+        "books": 9435,
+        "weight": 10000000000000,
+        "rtp_fraction": "483/500",
+        "rtp_pct": 96.6,
+        "hit_pct": 96.75000000079,
+        "zero_pct": 3.24999999921,
+        "below_10pct_price_pct": 7.057033871969997,
+        "recovery_pct": 37.3139425593,
+        "median_base": 13.5,
+        "sd_cost": 3.8844333061018186,
+        "max_base": 30000.0,
+        "max_one_in": 400000.0,
+        "cap_rows": 20,
+        "distinct_cap_grids": 20,
+        "mean_boards": 2.5225689701993,
+        "bands_2k_to_30k": 28,
+        "routes_2k_plus": [
+          "feature"
+        ],
+        "top_point_one_share_pct": 5.795073836054606,
+        "risk_value_limit": {
+          "max": [
+            30000.0,
+            100000
+          ],
+          "cost": [
+            20,
+            5000
+          ],
+          "sd": [
+            3.8844333061018186,
+            60
+          ],
+          "cvar": [
+            55.575304818572064,
+            700
+          ],
+          "abs_cvar": [
+            1111.5060963714413,
+            50000
+          ],
+          "etl40": [
+            0.0407756242201675,
+            0.9
+          ],
+          "etl10k": [
+            0.008062579068761,
+            0.8
+          ],
+          "combined": [
+            0.0488382032889285,
+            1.5
+          ],
+          "absolute": [
+            0.9767640657785701,
+            10000
+          ],
+          "5000x": [
+            2.27774516e-05,
+            0.05
+          ],
+          "10000x": [
+            8.060237e-06,
+            0.01
+          ],
+          "25000x": [
+            2.8829095e-06,
+            0.005
+          ],
+          "50000x": [
+            0.0,
+            0.001
+          ],
+          "100000x": [
+            0.0,
+            0.0005
+          ]
+        },
+        "warnings": []
+      }
+    },
+    "regular": {
+      "control": {
+        "weight": 10000000000000,
+        "gross": 96600000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 1.991959979278476,
+        "hit_pct": 100.0,
+        "zero_pct": 0.0,
+        "below_tenth_pct": 2.5000000000599982,
+        "half_pct": 56.27031322564,
+        "recovery_pct": 33.06021234653,
+        "profit_pct": 33.00427659591,
+        "double_pct": 10.56055268783,
+        "five_pct": 1.38095264702,
+        "median_base": 60.0,
+        "boards": 10.99999125,
+        "top_01_share_pct": 3.4747432525703106,
+        "cap_grids": {
+          "regular": 20
+        },
+        "cap_weight": 125000000,
+        "max_one_in": 80000.0,
+        "bands": 28,
+        "effective_books": 6164.890925436292,
+        "repeat_next_pct": 0.01622088715104444,
+        "routes": {
+          "regular": {
+            "tickets": 10000000000000,
+            "gross": 96600000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 96.6,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122029,
+          "rtp_pct": 96.67068560999998,
+          "se_pp": 0.04454157922125745,
+          "approx_ci95_pct": [
+            96.58338411472631,
+            96.75798710527364
+          ],
+          "sd_cost": 2.0311947965792343,
+          "hit_pct": 100.0,
+          "recovery_pct": 33.05626
+        },
+        "cost": 100,
+        "bonus_pct": 100.0,
+        "one_half_pct": 18.1520286849,
+        "triple_pct": 3.80846000331,
+        "ten_pct": 0.25315173193
+      },
+      "candidate": {
+        "weight": 10000000000000,
+        "gross": 96600000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 1.991959979278476,
+        "hit_pct": 100.0,
+        "zero_pct": 0.0,
+        "below_tenth_pct": 2.5000000000599982,
+        "half_pct": 56.27031322564,
+        "recovery_pct": 33.06021234653,
+        "profit_pct": 33.00427659591,
+        "double_pct": 10.56055268783,
+        "five_pct": 1.38095264702,
+        "median_base": 60.0,
+        "boards": 10.99999125,
+        "top_01_share_pct": 3.4747432525703106,
+        "cap_grids": {
+          "regular": 20
+        },
+        "cap_weight": 125000000,
+        "max_one_in": 80000.0,
+        "bands": 28,
+        "effective_books": 6164.890925436292,
+        "repeat_next_pct": 0.01622088715104444,
+        "routes": {
+          "regular": {
+            "tickets": 10000000000000,
+            "gross": 96600000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 96.6,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122029,
+          "rtp_pct": 96.67068560999998,
+          "se_pp": 0.04454157922125745,
+          "approx_ci95_pct": [
+            96.58338411472631,
+            96.75798710527364
+          ],
+          "sd_cost": 2.0311947965792343,
+          "hit_pct": 100.0,
+          "recovery_pct": 33.05626
+        },
+        "cost": 100,
+        "bonus_pct": 100.0,
+        "one_half_pct": 18.1520286849,
+        "triple_pct": 3.80846000331,
+        "ten_pct": 0.25315173193
+      },
+      "audit": {
+        "status": "PASS",
+        "cost": 100,
+        "books": 7934,
+        "weight": 10000000000000,
+        "rtp_fraction": "483/500",
+        "rtp_pct": 96.6,
+        "hit_pct": 100.0,
+        "zero_pct": 0.0,
+        "below_10pct_price_pct": 2.5000000000599987,
+        "recovery_pct": 33.06021234653,
+        "median_base": 60.0,
+        "sd_cost": 1.991959979278476,
+        "max_base": 30000.0,
+        "max_one_in": 80000.0,
+        "cap_rows": 20,
+        "distinct_cap_grids": 20,
+        "mean_boards": 10.99999125,
+        "bands_2k_to_30k": 28,
+        "routes_2k_plus": [
+          "regular"
+        ],
+        "top_point_one_share_pct": 3.4747432525703106,
+        "risk_value_limit": {
+          "max": [
+            30000.0,
+            100000
+          ],
+          "cost": [
+            100,
+            5000
+          ],
+          "sd": [
+            1.991959979278476,
+            60
+          ],
+          "cvar": [
+            33.391484928554135,
+            700
+          ],
+          "abs_cvar": [
+            3339.148492855413,
+            50000
+          ],
+          "etl40": [
+            0.0163172228105124,
+            0.9
+          ],
+          "etl10k": [
+            0.0085891320408599,
+            0.8
+          ],
+          "combined": [
+            0.024906354851372298,
+            1.5
+          ],
+          "absolute": [
+            2.4906354851372297,
+            10000
+          ],
+          "5000x": [
+            0.000126261272,
+            0.05
+          ],
+          "10000x": [
+            4.37149567e-05,
+            0.01
+          ],
+          "25000x": [
+            1.46274951e-05,
+            0.005
+          ],
+          "50000x": [
+            0.0,
+            0.001
+          ],
+          "100000x": [
+            0.0,
+            0.0005
+          ]
+        },
+        "warnings": []
+      }
+    },
+    "super": {
+      "control": {
+        "weight": 10000000000000,
+        "gross": 241500000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 1.5867553760433695,
+        "hit_pct": 100.0,
+        "zero_pct": 0.0,
+        "below_tenth_pct": 4.499999999460002,
+        "half_pct": 62.0544149752,
+        "recovery_pct": 39.888534226,
+        "profit_pct": 39.88410744264,
+        "double_pct": 7.53929921869,
+        "five_pct": 0.54114452074,
+        "median_base": 186.8,
+        "boards": 14.5142967343054,
+        "top_01_share_pct": 3.5629384311668324,
+        "cap_grids": {
+          "super": 20
+        },
+        "cap_weight": 312500000,
+        "max_one_in": 32000.0,
+        "bands": 28,
+        "effective_books": 5965.614458508734,
+        "repeat_next_pct": 0.01676273260625657,
+        "routes": {
+          "super": {
+            "tickets": 10000000000000,
+            "gross": 241500000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 241.5,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122030,
+          "rtp_pct": 96.591507544,
+          "se_pp": 0.03548092884496215,
+          "approx_ci95_pct": [
+            96.52196492346387,
+            96.66105016453612
+          ],
+          "sd_cost": 1.572641173140984,
+          "hit_pct": 100.0,
+          "recovery_pct": 39.90216
+        },
+        "cost": 250,
+        "bonus_pct": 100.0,
+        "one_half_pct": 18.02454565694,
+        "triple_pct": 2.13496096319,
+        "ten_pct": 0.25168656114
+      },
+      "candidate": {
+        "weight": 10000000000000,
+        "gross": 241500000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 1.5867553760433695,
+        "hit_pct": 100.0,
+        "zero_pct": 0.0,
+        "below_tenth_pct": 4.499999999460002,
+        "half_pct": 62.0544149752,
+        "recovery_pct": 39.888534226,
+        "profit_pct": 39.88410744264,
+        "double_pct": 7.53929921869,
+        "five_pct": 0.54114452074,
+        "median_base": 186.8,
+        "boards": 14.5142998593054,
+        "top_01_share_pct": 3.5629384311668324,
+        "cap_grids": {
+          "super": 20
+        },
+        "cap_weight": 312500000,
+        "max_one_in": 32000.0,
+        "bands": 28,
+        "effective_books": 5965.614458508734,
+        "repeat_next_pct": 0.01676273260625657,
+        "routes": {
+          "super": {
+            "tickets": 10000000000000,
+            "gross": 241500000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 241.5,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122030,
+          "rtp_pct": 96.591507544,
+          "se_pp": 0.03548092884496215,
+          "approx_ci95_pct": [
+            96.52196492346387,
+            96.66105016453612
+          ],
+          "sd_cost": 1.572641173140984,
+          "hit_pct": 100.0,
+          "recovery_pct": 39.90216
+        },
+        "cost": 250,
+        "bonus_pct": 100.0,
+        "one_half_pct": 18.02454565694,
+        "triple_pct": 2.13496096319,
+        "ten_pct": 0.25168656114
+      },
+      "audit": {
+        "status": "PASS",
+        "cost": 250,
+        "books": 10930,
+        "weight": 10000000000000,
+        "rtp_fraction": "483/500",
+        "rtp_pct": 96.6,
+        "hit_pct": 100.0,
+        "zero_pct": 0.0,
+        "below_10pct_price_pct": 4.499999999460003,
+        "recovery_pct": 39.888534226,
+        "median_base": 186.8,
+        "sd_cost": 1.5867553760433695,
+        "max_base": 30000.0,
+        "max_one_in": 32000.0,
+        "cap_rows": 20,
+        "distinct_cap_grids": 20,
+        "mean_boards": 14.5142998593054,
+        "bands_2k_to_30k": 28,
+        "routes_2k_plus": [
+          "super"
+        ],
+        "top_point_one_share_pct": 3.5629384311668324,
+        "risk_value_limit": {
+          "max": [
+            30000.0,
+            100000
+          ],
+          "cost": [
+            250,
+            5000
+          ],
+          "sd": [
+            1.5867553760433695,
+            60
+          ],
+          "cvar": [
+            33.902225059079115,
+            700
+          ],
+          "abs_cvar": [
+            8475.556264769779,
+            50000
+          ],
+          "etl40": [
+            0.015847138198383442,
+            0.9
+          ],
+          "etl10k": [
+            0.015847138198383442,
+            0.8
+          ],
+          "combined": [
+            0.031694276396766884,
+            1.5
+          ],
+          "absolute": [
+            7.923569099191721,
+            10000
+          ],
+          "5000x": [
+            0.0007153801552,
+            0.05
+          ],
+          "10000x": [
+            0.0002262380851,
+            0.01
+          ],
+          "25000x": [
+            4.46766947e-05,
+            0.005
+          ],
+          "50000x": [
+            0.0,
+            0.001
+          ],
+          "100000x": [
+            0.0,
+            0.0005
+          ]
+        },
+        "warnings": []
+      }
+    },
+    "extreme": {
+      "control": {
+        "weight": 10000000000000,
+        "gross": 966000000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 1.3738885675220986,
+        "hit_pct": 93.50000000014,
+        "zero_pct": 6.49999999986,
+        "below_tenth_pct": 8.817753583439995,
+        "half_pct": 70.33226634629,
+        "recovery_pct": 39.03179383185,
+        "profit_pct": 38.97783673822,
+        "double_pct": 5.80102100913,
+        "five_pct": 1.73322506447,
+        "median_base": 828.4,
+        "boards": 1.0,
+        "top_01_share_pct": 2.55775886301577,
+        "cap_grids": {
+          "extreme": 20
+        },
+        "cap_weight": 1250000000,
+        "max_one_in": 8000.0,
+        "bands": 28,
+        "effective_books": 5816.065813913661,
+        "repeat_next_pct": 0.017193753165717612,
+        "routes": {
+          "extreme": {
+            "tickets": 10000000000000,
+            "gross": 966000000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 966.0,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122031,
+          "rtp_pct": 96.56490493200003,
+          "se_pp": 0.030721082304892226,
+          "approx_ci95_pct": [
+            96.50469161068244,
+            96.62511825331762
+          ],
+          "sd_cost": 1.3711654742906707,
+          "hit_pct": 93.492045,
+          "recovery_pct": 39.040215
+        },
+        "cost": 1000,
+        "bonus_pct": 0,
+        "one_half_pct": 9.68185342801,
+        "triple_pct": 1.97005277878,
+        "ten_pct": 0.46418296536
+      },
+      "candidate": {
+        "weight": 10000000000000,
+        "gross": 966000000000000000,
+        "rtp_pct": 96.6,
+        "sd_cost": 1.3738885675220986,
+        "hit_pct": 93.50000000014,
+        "zero_pct": 6.49999999986,
+        "below_tenth_pct": 8.817753583439995,
+        "half_pct": 70.33226634629,
+        "recovery_pct": 39.03179383185,
+        "profit_pct": 38.97783673822,
+        "double_pct": 5.80102100913,
+        "five_pct": 1.73322506447,
+        "median_base": 828.4,
+        "boards": 1.0,
+        "top_01_share_pct": 2.55775886301577,
+        "cap_grids": {
+          "extreme": 20
+        },
+        "cap_weight": 1250000000,
+        "max_one_in": 8000.0,
+        "bands": 28,
+        "effective_books": 5816.065813913661,
+        "repeat_next_pct": 0.017193753165717612,
+        "routes": {
+          "extreme": {
+            "tickets": 10000000000000,
+            "gross": 966000000000000000,
+            "chance_pct": 100.0,
+            "mean_base": 966.0,
+            "rtp_points": 96.6
+          }
+        },
+        "sample": {
+          "draws": 20000000,
+          "seed": 31122031,
+          "rtp_pct": 96.56490493200003,
+          "se_pp": 0.030721082304892226,
+          "approx_ci95_pct": [
+            96.50469161068244,
+            96.62511825331762
+          ],
+          "sd_cost": 1.3711654742906707,
+          "hit_pct": 93.492045,
+          "recovery_pct": 39.040215
+        },
+        "cost": 1000,
+        "bonus_pct": 0,
+        "one_half_pct": 9.68185342801,
+        "triple_pct": 1.97005277878,
+        "ten_pct": 0.46418296536
+      },
+      "audit": {
+        "status": "PASS",
+        "cost": 1000,
+        "books": 7553,
+        "weight": 10000000000000,
+        "rtp_fraction": "483/500",
+        "rtp_pct": 96.6,
+        "hit_pct": 93.50000000014,
+        "zero_pct": 6.49999999986,
+        "below_10pct_price_pct": 8.817753583440002,
+        "recovery_pct": 39.03179383185,
+        "median_base": 828.4,
+        "sd_cost": 1.3738885675220986,
+        "max_base": 30000.0,
+        "max_one_in": 8000.0,
+        "cap_rows": 20,
+        "distinct_cap_grids": 20,
+        "mean_boards": 1.0,
+        "bands_2k_to_30k": 28,
+        "routes_2k_plus": [
+          "extreme"
+        ],
+        "top_point_one_share_pct": 2.55775886301577,
+        "risk_value_limit": {
+          "max": [
+            30000.0,
+            100000
+          ],
+          "cost": [
+            1000,
+            5000
+          ],
+          "sd": [
+            1.3738885675220986,
+            60
+          ],
+          "cvar": [
+            24.66931267611185,
+            700
+          ],
+          "abs_cvar": [
+            24669.31267611185,
+            50000
+          ],
+          "etl40": [
+            0.0,
+            0.9
+          ],
+          "etl10k": [
+            0.0736862456473917,
+            0.8
+          ],
+          "combined": [
+            0.0736862456473917,
+            1.5
+          ],
+          "absolute": [
+            73.68624564739169,
+            10000
+          ],
+          "5000x": [
+            0.0173322506447,
+            0.05
+          ],
+          "10000x": [
+            0.0046418296536,
+            0.01
+          ],
+          "25000x": [
+            0.0004316504834,
+            0.005
+          ],
+          "50000x": [
+            0.0,
+            0.001
+          ],
+          "100000x": [
+            0.0,
+            0.0005
+          ]
+        },
+        "warnings": []
+      }
+    }
+  },
+  "replays": {
+    "feature": {
+      "mode": "feature",
+      "id": 0,
+      "awards": [
+        4800,
+        18000,
+        54000,
+        120040,
+        246200,
+        450960,
+        820800,
+        1285200
+      ],
+      "last": [
+        {
+          "symbol": 0,
+          "length": 5,
+          "ways": 108,
+          "positions": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16
+          ],
+          "amount": 1170000
+        },
+        {
+          "symbol": 1,
+          "length": 5,
+          "ways": 16,
+          "positions": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            17
+          ],
+          "amount": 115200
+        }
+      ],
+      "prior": 1714800
+    },
+    "six": {
+      "mode": "super",
+      "id": 10,
+      "awards": [
+        57600,
+        360,
+        1440,
+        1880,
+        1510,
+        1540,
+        860,
+        6680,
+        3000,
+        7130,
+        12710,
+        780000,
+        145710,
+        13740,
+        636240,
+        1329600
+      ],
+      "last": [
+        {
+          "symbol": 0,
+          "length": 5,
+          "ways": 96,
+          "positions": [
+            0,
+            1,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16
+          ],
+          "amount": 1176000
+        },
+        {
+          "symbol": 1,
+          "length": 5,
+          "ways": 16,
+          "positions": [
+            2,
+            4,
+            6,
+            8,
+            9,
+            11,
+            14,
+            15,
+            17
+          ],
+          "amount": 153600
+        }
+      ],
+      "prior": 1670400
+    },
+    "triple": {
+      "mode": "super",
+      "id": 16,
+      "awards": [
+        180,
+        60,
+        43200,
+        1080,
+        240,
+        89600,
+        28400,
+        19200,
+        57600,
+        8520,
+        570000,
+        84560,
+        652560,
+        1444800
+      ],
+      "last": [
+        {
+          "symbol": 0,
+          "length": 5,
+          "ways": 72,
+          "positions": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16
+          ],
+          "amount": 1332000
+        },
+        {
+          "symbol": 1,
+          "length": 5,
+          "ways": 8,
+          "positions": [
+            2,
+            4,
+            5,
+            7,
+            12,
+            14,
+            16,
+            17
+          ],
+          "amount": 112800
+        }
+      ],
+      "prior": 1555200
+    }
+  },
+  "wilds": {
+    "base": {
+      "super": {
+        "tickets": 5999999990,
+        "spin_tickets": 81556245592,
+        "paired_spin_tickets": 364227209,
+        "paired_books": 297,
+        "paired_tickets": 364227209,
+        "paired_covered": 167959637,
+        "paired_caps": 4,
+        "between_lock": 37,
+        "between_merge_up": 444
+      },
+      "regular": {
+        "tickets": 33333333338,
+        "spin_tickets": 333332395880,
+        "between_merge_up": 122,
+        "paired_spin_tickets": 6514466547,
+        "paired_books": 823,
+        "paired_tickets": 6514466547,
+        "paired_covered": 2304712395,
+        "paired_caps": 2
+      }
+    },
+    "enhancer": {
+      "super": {
+        "tickets": 21000000001,
+        "spin_tickets": 285680525550,
+        "paired_spin_tickets": 1434384966,
+        "paired_books": 306,
+        "paired_tickets": 1434384966,
+        "paired_covered": 729247876,
+        "paired_caps": 2,
+        "between_merge_up": 455,
+        "between_lock": 37
+      },
+      "regular": {
+        "tickets": 100000000004,
+        "spin_tickets": 999999500040,
+        "paired_spin_tickets": 19963566161,
+        "paired_books": 799,
+        "paired_tickets": 19963566161,
+        "paired_covered": 6995436854,
+        "paired_caps": 1,
+        "between_merge_up": 124,
+        "between_lock": 2
+      }
+    },
+    "feature": {},
+    "regular": {
+      "regular": {
+        "tickets": 10000000000000,
+        "spin_tickets": 99999912500000,
+        "paired_spin_tickets": 1788280195534,
+        "paired_books": 1433,
+        "paired_tickets": 1788280195534,
+        "paired_covered": 758379765967,
+        "paired_caps": 5,
+        "between_merge_up": 229,
+        "between_lock": 2
+      }
+    },
+    "super": {
+      "super": {
+        "tickets": 10000000000000,
+        "spin_tickets": 135142998593054,
+        "paired_spin_tickets": 594620876776,
+        "between_merge_up": 1262,
+        "paired_books": 869,
+        "paired_tickets": 594558376776,
+        "paired_covered": 359998896507,
+        "paired_caps": 4,
+        "between_lock": 91
+      }
+    }
+  },
+  "tests": 15,
+  "candidate_sha256": {
+    "base.csv": "375ba11529820ef74253f09f1ff36db0ed09a730bf4e6207bb3a94a0e0aed2f7",
+    "base.jsonl.zst": "ad8a3cd2fa53ad02bb41a03b132707eb295f8d15ce7753eb0db5ffe9274a0013",
+    "enhancer.csv": "834ec9f572708d9622e1508c33181c52e29d2562040c3562448a6a34e9fb0101",
+    "enhancer.jsonl.zst": "c3832248e28a15cefaff7831743d1aca85dca5c95113608ec3296c3b24de764c",
+    "extreme.csv": "c41521e0f95a4c7f500940bd6922d49a0a7d99eadb2e11d4c1ca7cf1b7bea2c3",
+    "extreme.jsonl.zst": "6cb5d8071a0b4fdcc2efde2dfe386d5311bc1da2f4b41e96ca43da4ac0b7a0f1",
+    "feature.csv": "13470838701692ef7c04fdd7645def5a194b5a973175f466b68f03784db7cf55",
+    "feature.jsonl.zst": "66a34edeffbc1931047cc702bad9accfe50178c4ffe95ea4fa6aacf0a3d4da18",
+    "index.json": "9ae4bf887261d9d082ef257f2f4956cf6e124ab395d8505efa5dcd1923532f21",
+    "regular.csv": "e8f4e33ec4b04f4129ce10d523db3349471f8e1bcb879112a124000596a03c1f",
+    "regular.jsonl.zst": "4664d60c0408cafb3895a21d8937fb147987d18510a6e83f5bd149e9ba2697a0",
+    "rules.json": "10888a62de426bf68f4a3337574c0bb32bed92b508e5ac1090ba3f8b74d007b2",
+    "super.csv": "07bcb28a3ea3b3a6de629304f5deadc7f191a6d8bc7d3090155503f5294c1b63",
+    "super.jsonl.zst": "b6468b95e1d7658e0f034e609bbbbd7c57c1258182ffa30fed26d22407b5d887",
+    "tutorial.json": "dfe0aba1407585ae21553a9b241795b8cb94eed37752aebee03b3cd5854f21c9"
+  }
+}

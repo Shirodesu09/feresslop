@@ -1,0 +1,148 @@
+{
+  "name": "Masque of Ink",
+  "views": {
+    "desktop": "Stepped reels, top right help, side spin stack, bottom meters and circular feature menu.",
+    "mobile": "Top bar, printed title and mask, reels, totals, controls. Popout uses the compact layout."
+  },
+  "controls": [
+    {
+      "type": "spin",
+      "id": "spin",
+      "priority": 1
+    },
+    {
+      "type": "bet",
+      "id": "bet",
+      "priority": 2
+    },
+    {
+      "type": "balance",
+      "id": "balance",
+      "priority": 3
+    },
+    {
+      "type": "menu",
+      "id": "menu",
+      "priority": 4
+    },
+    {
+      "type": "autoplay",
+      "id": "autoplay",
+      "priority": 5
+    },
+    {
+      "type": "turbo",
+      "id": "turbo",
+      "priority": 6
+    },
+    {
+      "type": "help",
+      "id": "help",
+      "priority": 7
+    },
+    {
+      "type": "sound",
+      "id": "sound",
+      "priority": 8
+    }
+  ],
+  "states": [
+    {
+      "name": "idle",
+      "transitions": [
+        "select",
+        "playing",
+        "rules",
+        "auto"
+      ]
+    },
+    {
+      "name": "select",
+      "transitions": [
+        "idle",
+        "armed"
+      ]
+    },
+    {
+      "name": "armed",
+      "transitions": [
+        "idle",
+        "playing"
+      ]
+    },
+    {
+      "name": "playing",
+      "transitions": [
+        "award",
+        "idle",
+        "armed"
+      ]
+    },
+    {
+      "name": "award",
+      "transitions": [
+        "idle",
+        "armed",
+        "playing"
+      ]
+    },
+    {
+      "name": "rules",
+      "transitions": [
+        "idle",
+        "playing"
+      ]
+    },
+    {
+      "name": "auto",
+      "transitions": [
+        "playing",
+        "idle"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "sourceControl": "spin",
+      "trigger": "Spin or Space",
+      "targetState": "playing",
+      "feedbackMs": 150
+    },
+    {
+      "sourceControl": "menu",
+      "trigger": "Choose a feature",
+      "targetState": "select",
+      "feedbackMs": 150
+    },
+    {
+      "sourceControl": "menu",
+      "trigger": "Choose a mode without placing a wager",
+      "targetState": "armed",
+      "feedbackMs": 150
+    },
+    {
+      "sourceControl": "help",
+      "trigger": "Show rules",
+      "targetState": "rules",
+      "feedbackMs": 150
+    },
+    {
+      "sourceControl": "autoplay",
+      "trigger": "Choose count",
+      "targetState": "auto",
+      "feedbackMs": 150
+    },
+    {
+      "sourceControl": "spin",
+      "trigger": "Advance current win presentation",
+      "targetState": "award",
+      "feedbackMs": 150
+    }
+  ],
+  "accessibility": {
+    "minTouchTargetPx": 44,
+    "contrastModeSupport": true,
+    "reducedMotionSupport": true,
+    "scope": "Touch design target for phone controls. Verify physical devices separately. The 400x225 desktop popout uses smaller pointer controls."
+  }
+}

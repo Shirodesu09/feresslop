@@ -1,0 +1,1122 @@
+{
+  "reels": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "opening_cell_baseline_pct": [
+    26.66667,
+    26.66667,
+    26.66667,
+    20.0
+  ],
+  "notes": [
+    "Exact enumeration of delivered books. All reel arrays are ordered 2, 3, 4, 5.",
+    "Weighted uses the demo LUT. Equal book control gives one vote per retained book, including deliberately oversampled upper paths. It is not the proposal distribution.",
+    "First and ever measure bonuses. Arrivals include merges. New locks include the first Wild. Merge counts the source reel. Each event share has its own denominator.",
+    "Visible measures spins containing any Wild. Held from prior spin excludes new arrivals. More than one reel can be present on a spin or in a bonus.",
+    "Conditional baselines average over the existing pre-arrival states. Free-cell is uniform over open positions. Adjacency uses 68% neighbor preference when possible. Neither baseline resimulates a changed game.",
+    "Natural groups are conditional on entering the specified bonus from the named mode. Feature and Extreme start multiple Wilds on distinct reels. Only their opening placement is tested. Conditional gross payouts are in base bets."
+  ],
+  "modes": {
+    "base": {
+      "books_sha256": "f59172b4ec17880220b622f328dad430f7115f72c10c870930019d66d68ff616",
+      "lut_sha256": "4d133df719d16c898825f0577f1e76f475e6409a8c0cc49280031feeb8e799db",
+      "mode_totals": {
+        "hit_pct": 21.0,
+        "recovery_pct": 14.01013,
+        "rtp_pct": 96.6,
+        "mean_boards": 1.09813,
+        "distinct_last_reveal_cap_grids": 20,
+        "occupied_1000x_bands_from_2000x": 28
+      },
+      "super": {
+        "books": 638,
+        "mode_pct": 0.06,
+        "weighted": {
+          "mean_spins": 12.51779,
+          "mean_arrivals": 4.26215,
+          "mean_new_locks": 1.8977,
+          "first_pct": [
+            23.46096,
+            24.36251,
+            32.66517,
+            19.51135
+          ],
+          "all_arrivals_pct": [
+            24.61023,
+            24.92012,
+            29.17392,
+            21.29573
+          ],
+          "new_locks_pct": [
+            26.86691,
+            25.01839,
+            29.47705,
+            18.63765
+          ],
+          "merges_pct": [
+            22.79903,
+            24.84125,
+            28.93062,
+            23.4291
+          ],
+          "ever_in_bonus_pct": [
+            45.15608,
+            40.45598,
+            46.88913,
+            31.47401
+          ],
+          "visible_on_spin_pct": [
+            34.02007,
+            32.44706,
+            40.30619,
+            26.64606
+          ],
+          "held_from_prior_spin_pct": [
+            30.41272,
+            29.21518,
+            36.56039,
+            24.13171
+          ],
+          "conditional_free_cell_pct": [
+            26.88829,
+            26.75107,
+            26.5384,
+            19.82223
+          ],
+          "conditional_adjacency_pct": [
+            24.88917,
+            25.76551,
+            28.19703,
+            21.14829
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 14.53448,
+          "mean_arrivals": 7.0721,
+          "mean_new_locks": 2.88088,
+          "first_pct": [
+            25.39185,
+            28.68339,
+            28.21317,
+            17.7116
+          ],
+          "all_arrivals_pct": [
+            27.03901,
+            27.7039,
+            27.79255,
+            17.46454
+          ],
+          "new_locks_pct": [
+            28.07399,
+            26.82263,
+            26.71382,
+            18.38955
+          ],
+          "merges_pct": [
+            26.3276,
+            28.30965,
+            28.53403,
+            16.82872
+          ],
+          "ever_in_bonus_pct": [
+            61.91223,
+            58.62069,
+            58.77743,
+            44.67085
+          ],
+          "visible_on_spin_pct": [
+            44.92613,
+            45.87512,
+            46.18786,
+            31.48927
+          ],
+          "held_from_prior_spin_pct": [
+            40.66645,
+            41.84191,
+            42.14386,
+            28.41583
+          ],
+          "conditional_free_cell_pct": [
+            26.63625,
+            26.52107,
+            26.63116,
+            20.21153
+          ],
+          "conditional_adjacency_pct": [
+            26.29142,
+            27.73277,
+            27.69189,
+            18.28392
+          ]
+        }
+      },
+      "all_natural": {
+        "books": 1288,
+        "mode_pct": 0.3933333,
+        "weighted": {
+          "mean_spins": 10.38407,
+          "mean_arrivals": 3.74625,
+          "mean_new_locks": 1.76423,
+          "first_pct": [
+            23.23406,
+            25.3822,
+            29.46179,
+            21.92195
+          ],
+          "all_arrivals_pct": [
+            23.67614,
+            25.39405,
+            28.50544,
+            22.42437
+          ],
+          "new_locks_pct": [
+            24.36569,
+            25.07739,
+            28.89348,
+            21.66344
+          ],
+          "merges_pct": [
+            23.06235,
+            25.67593,
+            28.16004,
+            23.10168
+          ],
+          "ever_in_bonus_pct": [
+            39.57393,
+            40.31303,
+            45.31673,
+            36.36385
+          ],
+          "visible_on_spin_pct": [
+            31.60451,
+            32.98576,
+            37.7689,
+            29.56538
+          ],
+          "held_from_prior_spin_pct": [
+            27.79349,
+            29.10356,
+            33.40484,
+            26.06349
+          ],
+          "conditional_free_cell_pct": [
+            26.89106,
+            26.80347,
+            26.50734,
+            19.79813
+          ],
+          "conditional_adjacency_pct": [
+            24.88295,
+            26.05446,
+            27.827,
+            21.23559
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 12.24612,
+          "mean_arrivals": 5.44798,
+          "mean_new_locks": 2.3486,
+          "first_pct": [
+            25.23292,
+            27.40683,
+            28.26087,
+            19.09938
+          ],
+          "all_arrivals_pct": [
+            26.36454,
+            27.1056,
+            27.7469,
+            18.78296
+          ],
+          "new_locks_pct": [
+            27.00826,
+            26.24793,
+            27.17355,
+            19.57025
+          ],
+          "merges_pct": [
+            25.87675,
+            27.75551,
+            28.18136,
+            18.18637
+          ],
+          "ever_in_bonus_pct": [
+            52.09627,
+            50.62112,
+            52.17391,
+            40.91615
+          ],
+          "visible_on_spin_pct": [
+            40.45521,
+            41.31744,
+            42.56007,
+            30.68535
+          ],
+          "held_from_prior_spin_pct": [
+            36.2011,
+            37.1838,
+            38.29963,
+            27.3442
+          ],
+          "conditional_free_cell_pct": [
+            26.68597,
+            26.60601,
+            26.61272,
+            20.0953
+          ],
+          "conditional_adjacency_pct": [
+            26.07037,
+            27.29538,
+            27.59923,
+            19.03501
+          ]
+        }
+      },
+      "regular": {
+        "books": 650,
+        "mode_pct": 0.3333333,
+        "weighted": {
+          "mean_spins": 10.0,
+          "mean_arrivals": 3.65338,
+          "mean_new_locks": 1.7402,
+          "first_pct": [
+            23.19322,
+            25.56574,
+            28.88518,
+            22.35586
+          ],
+          "all_arrivals_pct": [
+            23.47998,
+            25.49358,
+            28.36507,
+            22.66137
+          ],
+          "new_locks_pct": [
+            23.87473,
+            25.08896,
+            28.77894,
+            22.25737
+          ],
+          "merges_pct": [
+            23.12093,
+            25.86161,
+            27.98862,
+            23.02885
+          ],
+          "ever_in_bonus_pct": [
+            38.56914,
+            40.28729,
+            45.0337,
+            37.24402
+          ],
+          "visible_on_spin_pct": [
+            31.06024,
+            33.10714,
+            37.1972,
+            30.22316
+          ],
+          "held_from_prior_spin_pct": [
+            27.20332,
+            29.07841,
+            32.69383,
+            26.49876
+          ],
+          "conditional_free_cell_pct": [
+            26.89164,
+            26.81448,
+            26.50081,
+            19.79307
+          ],
+          "conditional_adjacency_pct": [
+            24.88164,
+            26.11514,
+            27.74929,
+            21.25392
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 10.0,
+          "mean_arrivals": 3.85385,
+          "mean_new_locks": 1.82615,
+          "first_pct": [
+            25.07692,
+            26.15385,
+            28.30769,
+            20.46154
+          ],
+          "all_arrivals_pct": [
+            25.1497,
+            26.02794,
+            27.66467,
+            21.15768
+          ],
+          "new_locks_pct": [
+            25.35805,
+            25.35805,
+            27.88543,
+            21.39848
+          ],
+          "merges_pct": [
+            24.96206,
+            26.63126,
+            27.46586,
+            20.94082
+          ],
+          "ever_in_bonus_pct": [
+            42.46154,
+            42.76923,
+            45.69231,
+            37.23077
+          ],
+          "visible_on_spin_pct": [
+            34.07692,
+            34.81538,
+            37.38462,
+            29.53846
+          ],
+          "held_from_prior_spin_pct": [
+            29.83077,
+            30.53846,
+            32.81538,
+            25.81538
+          ],
+          "conditional_free_cell_pct": [
+            26.77554,
+            26.75902,
+            26.57949,
+            19.88595
+          ],
+          "conditional_adjacency_pct": [
+            25.67223,
+            26.50756,
+            27.43233,
+            20.38788
+          ]
+        }
+      }
+    },
+    "enhancer": {
+      "books_sha256": "408d69ee434bc22e54962d2a573bf138a0fa5c34e037e866805186cdd2df2f45",
+      "lut_sha256": "8fb601de1d95d265894761882401294388ab73ff2967018bfdd0e7dd30d63c03",
+      "mode_totals": {
+        "hit_pct": 21.0,
+        "recovery_pct": 5.14944,
+        "rtp_pct": 96.6,
+        "mean_boards": 1.2736,
+        "distinct_last_reveal_cap_grids": 20,
+        "occupied_1000x_bands_from_2000x": 28
+      },
+      "super": {
+        "books": 638,
+        "mode_pct": 0.36,
+        "weighted": {
+          "mean_spins": 12.3075,
+          "mean_arrivals": 4.0385,
+          "mean_new_locks": 1.82635,
+          "first_pct": [
+            22.09385,
+            34.65472,
+            25.27326,
+            17.97818
+          ],
+          "all_arrivals_pct": [
+            25.05847,
+            30.58582,
+            26.91812,
+            17.4376
+          ],
+          "new_locks_pct": [
+            23.95025,
+            32.92996,
+            24.90327,
+            18.21652
+          ],
+          "merges_pct": [
+            25.97342,
+            28.65049,
+            28.58157,
+            16.79452
+          ],
+          "ever_in_bonus_pct": [
+            38.02491,
+            50.48492,
+            38.95385,
+            29.39926
+          ],
+          "visible_on_spin_pct": [
+            32.32742,
+            43.4759,
+            33.38699,
+            24.75817
+          ],
+          "held_from_prior_spin_pct": [
+            29.23785,
+            39.37394,
+            30.22194,
+            22.36944
+          ],
+          "conditional_free_cell_pct": [
+            26.78816,
+            26.42756,
+            26.62361,
+            20.16067
+          ],
+          "conditional_adjacency_pct": [
+            26.36585,
+            28.02649,
+            27.20699,
+            18.40067
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 14.66458,
+          "mean_arrivals": 7.18339,
+          "mean_new_locks": 2.89342,
+          "first_pct": [
+            28.36991,
+            27.58621,
+            26.48903,
+            17.55486
+          ],
+          "all_arrivals_pct": [
+            27.88566,
+            28.01658,
+            26.31464,
+            17.78311
+          ],
+          "new_locks_pct": [
+            26.92308,
+            28.0065,
+            25.83965,
+            19.23077
+          ],
+          "merges_pct": [
+            28.53489,
+            28.02338,
+            26.635,
+            16.80672
+          ],
+          "ever_in_bonus_pct": [
+            60.65831,
+            61.75549,
+            59.56113,
+            45.92476
+          ],
+          "visible_on_spin_pct": [
+            46.85763,
+            47.56306,
+            44.82685,
+            33.2407
+          ],
+          "held_from_prior_spin_pct": [
+            42.72125,
+            43.35186,
+            40.76528,
+            30.10902
+          ],
+          "conditional_free_cell_pct": [
+            26.48476,
+            26.56255,
+            26.78014,
+            20.17256
+          ],
+          "conditional_adjacency_pct": [
+            27.55093,
+            27.1152,
+            26.70606,
+            18.62781
+          ]
+        }
+      },
+      "all_natural": {
+        "books": 1288,
+        "mode_pct": 2.0266667,
+        "weighted": {
+          "mean_spins": 10.40988,
+          "mean_arrivals": 3.69412,
+          "mean_new_locks": 1.70274,
+          "first_pct": [
+            25.83909,
+            25.02763,
+            29.01574,
+            20.11754
+          ],
+          "all_arrivals_pct": [
+            26.22771,
+            25.5845,
+            29.92397,
+            18.26381
+          ],
+          "new_locks_pct": [
+            26.8499,
+            25.58343,
+            28.16558,
+            19.40108
+          ],
+          "merges_pct": [
+            25.6957,
+            25.58542,
+            31.4275,
+            17.29137
+          ],
+          "ever_in_bonus_pct": [
+            41.48344,
+            39.5684,
+            43.28497,
+            30.64418
+          ],
+          "visible_on_spin_pct": [
+            33.63681,
+            33.27249,
+            36.28054,
+            25.57307
+          ],
+          "held_from_prior_spin_pct": [
+            29.65181,
+            29.47145,
+            32.12248,
+            22.62931
+          ],
+          "conditional_free_cell_pct": [
+            26.73264,
+            26.70062,
+            26.51274,
+            20.054
+          ],
+          "conditional_adjacency_pct": [
+            26.11454,
+            26.21829,
+            28.16941,
+            19.49776
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 12.31056,
+          "mean_arrivals": 5.49068,
+          "mean_new_locks": 2.33152,
+          "first_pct": [
+            28.57143,
+            26.70807,
+            26.78571,
+            17.93478
+          ],
+          "all_arrivals_pct": [
+            27.78563,
+            27.61595,
+            26.8948,
+            17.70362
+          ],
+          "new_locks_pct": [
+            27.57243,
+            27.20613,
+            26.24043,
+            18.98102
+          ],
+          "merges_pct": [
+            27.94298,
+            27.91841,
+            27.37773,
+            16.76087
+          ],
+          "ever_in_bonus_pct": [
+            53.41615,
+            52.17391,
+            51.63043,
+            38.19876
+          ],
+          "visible_on_spin_pct": [
+            42.89859,
+            42.41927,
+            40.99395,
+            29.67331
+          ],
+          "held_from_prior_spin_pct": [
+            38.55954,
+            38.18113,
+            36.79995,
+            26.57038
+          ],
+          "conditional_free_cell_pct": [
+            26.55264,
+            26.5872,
+            26.72287,
+            20.13729
+          ],
+          "conditional_adjacency_pct": [
+            27.18028,
+            27.02926,
+            26.88768,
+            18.90278
+          ]
+        }
+      },
+      "regular": {
+        "books": 650,
+        "mode_pct": 1.6666667,
+        "weighted": {
+          "mean_spins": 10.0,
+          "mean_arrivals": 3.61973,
+          "mean_new_locks": 1.67604,
+          "first_pct": [
+            26.64806,
+            22.94818,
+            29.82411,
+            20.57964
+          ],
+          "all_arrivals_pct": [
+            26.50949,
+            24.37924,
+            30.64835,
+            18.46292
+          ],
+          "new_locks_pct": [
+            27.5324,
+            23.85427,
+            28.93343,
+            19.6799
+          ],
+          "merges_pct": [
+            25.62743,
+            24.83193,
+            32.12713,
+            17.41351
+          ],
+          "ever_in_bonus_pct": [
+            42.23048,
+            37.21043,
+            44.22049,
+            30.91308
+          ],
+          "visible_on_spin_pct": [
+            33.98491,
+            30.55999,
+            37.04977,
+            25.7897
+          ],
+          "held_from_prior_spin_pct": [
+            29.76186,
+            26.83895,
+            32.62772,
+            22.69839
+          ],
+          "conditional_free_cell_pct": [
+            26.71926,
+            26.76642,
+            26.48603,
+            20.02829
+          ],
+          "conditional_adjacency_pct": [
+            26.05398,
+            25.78254,
+            28.40134,
+            19.76214
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 10.0,
+          "mean_arrivals": 3.82923,
+          "mean_new_locks": 1.78,
+          "first_pct": [
+            28.76923,
+            25.84615,
+            27.07692,
+            18.30769
+          ],
+          "all_arrivals_pct": [
+            27.60145,
+            26.87826,
+            27.96304,
+            17.55725
+          ],
+          "new_locks_pct": [
+            28.60847,
+            25.92913,
+            26.87986,
+            18.58254
+          ],
+          "merges_pct": [
+            26.72673,
+            27.7027,
+            28.9039,
+            16.66667
+          ],
+          "ever_in_bonus_pct": [
+            46.30769,
+            42.76923,
+            43.84615,
+            30.61538
+          ],
+          "visible_on_spin_pct": [
+            37.2,
+            35.01538,
+            35.47692,
+            24.53846
+          ],
+          "held_from_prior_spin_pct": [
+            32.56923,
+            30.73846,
+            31.09231,
+            21.47692
+          ],
+          "conditional_free_cell_pct": [
+            26.67764,
+            26.63258,
+            26.61742,
+            20.07235
+          ],
+          "conditional_adjacency_pct": [
+            26.4978,
+            26.871,
+            27.2221,
+            19.4091
+          ]
+        }
+      }
+    },
+    "feature": {
+      "books_sha256": "ddc46bffd63766cb4db17dff23e3b1d9fa73ed7b42ee6e4e7bb63d04fe53a1e1",
+      "lut_sha256": "7c6735e1026ef3c4196082961c5aa88ca554b02c50f21b20db06d424c32741b5",
+      "mode_totals": {
+        "hit_pct": 85.98191,
+        "recovery_pct": 35.59489,
+        "rtp_pct": 96.6,
+        "mean_boards": 2.55618,
+        "distinct_last_reveal_cap_grids": 20,
+        "occupied_1000x_bands_from_2000x": 28
+      },
+      "simultaneous_opening_inclusion_pct": [
+        46.92513,
+        44.53791,
+        51.29443,
+        57.24253
+      ],
+      "equal_book_opening_inclusion_pct": [
+        50.86105,
+        50.14846,
+        48.04038,
+        50.95012
+      ],
+      "uniform_distinct_reel_inclusion_pct": 50,
+      "mean_payout_x_with_starter_on_reel": [
+        22.21963,
+        23.36976,
+        17.67355,
+        15.26742
+      ],
+      "mean_payout_x_without_starter_on_reel": [
+        16.75635,
+        16.0679,
+        21.05397,
+        24.74548
+      ]
+    },
+    "regular": {
+      "books_sha256": "314c57f581b6bf8212d4121cf5aa977c46e1ab1a038745cfa672c2c654c07dff",
+      "lut_sha256": "1c7777971995b972980dfbd3bb1d2a5515604d329853deb21df06dfcf1500fd9",
+      "mode_totals": {
+        "hit_pct": 100.0,
+        "recovery_pct": 32.86021,
+        "rtp_pct": 96.6,
+        "mean_boards": 10.99999,
+        "distinct_last_reveal_cap_grids": 20,
+        "occupied_1000x_bands_from_2000x": 28
+      },
+      "regular": {
+        "books": 3244,
+        "mode_pct": 100.0,
+        "weighted": {
+          "mean_spins": 9.99999,
+          "mean_arrivals": 3.79304,
+          "mean_new_locks": 1.79956,
+          "first_pct": [
+            25.07476,
+            25.60142,
+            27.60822,
+            21.71561
+          ],
+          "all_arrivals_pct": [
+            25.01809,
+            26.53108,
+            27.14485,
+            21.30598
+          ],
+          "new_locks_pct": [
+            25.59332,
+            25.65583,
+            27.22633,
+            21.52452
+          ],
+          "merges_pct": [
+            24.4988,
+            27.3212,
+            27.07131,
+            21.10869
+          ],
+          "ever_in_bonus_pct": [
+            42.09187,
+            42.00067,
+            45.00534,
+            36.61959
+          ],
+          "visible_on_spin_pct": [
+            33.62073,
+            34.23369,
+            36.60779,
+            29.29445
+          ],
+          "held_from_prior_spin_pct": [
+            29.41154,
+            30.03362,
+            32.10725,
+            25.63249
+          ],
+          "conditional_free_cell_pct": [
+            26.73281,
+            26.66653,
+            26.6569,
+            19.94377
+          ],
+          "conditional_adjacency_pct": [
+            26.03938,
+            26.8466,
+            26.76948,
+            20.34455
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 9.99599,
+          "mean_arrivals": 4.05795,
+          "mean_new_locks": 1.87454,
+          "first_pct": [
+            25.64735,
+            27.18866,
+            26.57213,
+            20.59186
+          ],
+          "all_arrivals_pct": [
+            25.75965,
+            27.40049,
+            26.11668,
+            20.72318
+          ],
+          "new_locks_pct": [
+            26.34435,
+            26.54169,
+            26.39369,
+            20.72028
+          ],
+          "merges_pct": [
+            25.25766,
+            28.13779,
+            25.87886,
+            20.72568
+          ],
+          "ever_in_bonus_pct": [
+            44.45129,
+            44.66708,
+            44.82121,
+            36.46732
+          ],
+          "visible_on_spin_pct": [
+            35.11271,
+            36.35859,
+            36.06562,
+            28.70756
+          ],
+          "held_from_prior_spin_pct": [
+            30.6658,
+            31.89009,
+            31.58171,
+            25.05936
+          ],
+          "conditional_free_cell_pct": [
+            26.71915,
+            26.61816,
+            26.7158,
+            19.9469
+          ],
+          "conditional_adjacency_pct": [
+            26.27299,
+            27.2756,
+            26.30291,
+            20.14849
+          ]
+        }
+      }
+    },
+    "super": {
+      "books_sha256": "d05d18aebc01e8e0f495dbae0ce524d4dbee388d66124d242a8de1492c08ebdc",
+      "lut_sha256": "a72ab5e7281e3d04f7b67a05add24c6422e2d79538530f9c995aa19993cba760",
+      "mode_totals": {
+        "hit_pct": 100.0,
+        "recovery_pct": 38.50414,
+        "rtp_pct": 96.6,
+        "mean_boards": 14.14456,
+        "distinct_last_reveal_cap_grids": 20,
+        "occupied_1000x_bands_from_2000x": 28
+      },
+      "super": {
+        "books": 6356,
+        "mode_pct": 100.0,
+        "weighted": {
+          "mean_spins": 13.14456,
+          "mean_arrivals": 4.87072,
+          "mean_new_locks": 2.08447,
+          "first_pct": [
+            25.30447,
+            26.21859,
+            28.93551,
+            19.54143
+          ],
+          "all_arrivals_pct": [
+            26.42988,
+            26.3828,
+            28.14144,
+            19.04588
+          ],
+          "new_locks_pct": [
+            26.27787,
+            26.47045,
+            27.33987,
+            19.9118
+          ],
+          "merges_pct": [
+            26.5436,
+            26.31723,
+            28.74111,
+            18.39806
+          ],
+          "ever_in_bonus_pct": [
+            46.23567,
+            46.67978,
+            47.62562,
+            38.00166
+          ],
+          "visible_on_spin_pct": [
+            36.66034,
+            36.92695,
+            38.97352,
+            28.79177
+          ],
+          "held_from_prior_spin_pct": [
+            33.14287,
+            33.37569,
+            35.3503,
+            25.90072
+          ],
+          "conditional_free_cell_pct": [
+            26.70297,
+            26.67967,
+            26.51876,
+            20.0986
+          ],
+          "conditional_adjacency_pct": [
+            26.44533,
+            26.66303,
+            27.75992,
+            19.13172
+          ]
+        },
+        "equal_book_control": {
+          "mean_spins": 14.55617,
+          "mean_arrivals": 6.67889,
+          "mean_new_locks": 2.71932,
+          "first_pct": [
+            27.56451,
+            26.17999,
+            27.56451,
+            18.691
+          ],
+          "all_arrivals_pct": [
+            27.88627,
+            26.64484,
+            27.30678,
+            18.16212
+          ],
+          "new_locks_pct": [
+            27.41264,
+            26.66628,
+            26.78778,
+            19.1333
+          ],
+          "merges_pct": [
+            28.21155,
+            26.63011,
+            27.66321,
+            17.49513
+          ],
+          "ever_in_bonus_pct": [
+            57.81938,
+            56.57646,
+            56.96979,
+            44.82379
+          ],
+          "visible_on_spin_pct": [
+            44.82106,
+            42.86363,
+            43.95638,
+            32.41929
+          ],
+          "held_from_prior_spin_pct": [
+            40.84891,
+            38.97686,
+            40.04259,
+            29.33992
+          ],
+          "conditional_free_cell_pct": [
+            26.50333,
+            26.70936,
+            26.61347,
+            20.17384
+          ],
+          "conditional_adjacency_pct": [
+            27.42082,
+            26.70201,
+            27.20641,
+            18.67076
+          ]
+        }
+      }
+    },
+    "extreme": {
+      "books_sha256": "2af29cf4f6e6198853b155aa07321628d72c514f2a262815b99fe423b2dbcef3",
+      "lut_sha256": "9c3f510819d1808d9161e7b6c9fc694ba1173554e6df8b171738059a55a3d1d0",
+      "mode_totals": {
+        "hit_pct": 79.08727,
+        "recovery_pct": 37.89209,
+        "rtp_pct": 96.6,
+        "mean_boards": 1.0,
+        "distinct_last_reveal_cap_grids": 20,
+        "occupied_1000x_bands_from_2000x": 28
+      },
+      "simultaneous_opening_inclusion_pct": [
+        69.34978,
+        70.61904,
+        79.50677,
+        80.52441
+      ],
+      "equal_book_opening_inclusion_pct": [
+        74.29825,
+        74.67836,
+        75.02924,
+        75.99415
+      ],
+      "uniform_distinct_reel_inclusion_pct": 75,
+      "mean_payout_x_with_starter_on_reel": [
+        1042.88245,
+        1008.48141,
+        908.84091,
+        918.96777
+      ],
+      "mean_payout_x_without_starter_on_reel": [
+        792.04427,
+        863.89319,
+        1187.75784,
+        1160.46103
+      ]
+    }
+  }
+}

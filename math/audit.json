@@ -1,0 +1,122 @@
+{
+  "base": {
+    "books": 9738,
+    "rtp_pct": 96.6,
+    "hit_pct": 21.0,
+    "break_even_or_better_pct": 14.01,
+    "free_spins_pct": 0.39333,
+    "max_win": 30000.0,
+    "cap_probability": 1.249999999971625e-07,
+    "mean_reveals": 1.073,
+    "merge_pct": 1.021,
+    "sd_cost_units": 21.7656,
+    "sample": {
+      "draws": 2000000,
+      "rtp_pct": 95.0837,
+      "hit_pct": 21.0094,
+      "free_spin_bonuses": 7932,
+      "caps": 0,
+      "merges": 20457
+    }
+  },
+  "enhancer": {
+    "books": 9738,
+    "rtp_pct": 96.6,
+    "hit_pct": 21.0,
+    "break_even_or_better_pct": 5.149,
+    "free_spins_pct": 2.02667,
+    "max_win": 30000.0,
+    "cap_probability": 3.74999999985825e-07,
+    "mean_reveals": 1.243,
+    "merge_pct": 2.596,
+    "sd_cost_units": 15.3076,
+    "sample": {
+      "draws": 2000000,
+      "rtp_pct": 95.9526,
+      "hit_pct": 21.01125,
+      "free_spin_bonuses": 40395,
+      "caps": 1,
+      "merges": 51891
+    }
+  },
+  "feature": {
+    "books": 3368,
+    "rtp_pct": 96.6,
+    "hit_pct": 85.98191,
+    "break_even_or_better_pct": 35.595,
+    "free_spins_pct": 0.0,
+    "max_win": 30000.0,
+    "cap_probability": 2.50000000002475e-06,
+    "mean_reveals": 2.556,
+    "merge_pct": 31.292,
+    "sd_cost_units": 3.9117,
+    "sample": {
+      "draws": 2000000,
+      "rtp_pct": 96.1316,
+      "hit_pct": 85.9628,
+      "free_spin_bonuses": 0,
+      "caps": 2,
+      "merges": 624848
+    }
+  },
+  "regular": {
+    "books": 3244,
+    "rtp_pct": 96.6,
+    "hit_pct": 100.0,
+    "break_even_or_better_pct": 32.86,
+    "free_spins_pct": 100.0,
+    "max_win": 30000.0,
+    "cap_probability": 1.24999999999975e-05,
+    "mean_reveals": 10.0,
+    "merge_pct": 89.916,
+    "sd_cost_units": 2.0121,
+    "sample": {
+      "draws": 2000000,
+      "rtp_pct": 96.5403,
+      "hit_pct": 100.0,
+      "free_spin_bonuses": 2000000,
+      "caps": 18,
+      "merges": 1798459
+    }
+  },
+  "super": {
+    "books": 6356,
+    "rtp_pct": 96.6,
+    "hit_pct": 100.0,
+    "break_even_or_better_pct": 38.504,
+    "free_spins_pct": 100.0,
+    "max_win": 30000.0,
+    "cap_probability": 3.12499999999875e-05,
+    "mean_reveals": 13.145,
+    "merge_pct": 93.905,
+    "sd_cost_units": 1.6053,
+    "sample": {
+      "draws": 2000000,
+      "rtp_pct": 96.7302,
+      "hit_pct": 100.0,
+      "free_spin_bonuses": 2000000,
+      "caps": 63,
+      "merges": 1877895
+    }
+  },
+  "extreme": {
+    "books": 3420,
+    "rtp_pct": 96.6,
+    "hit_pct": 79.08727,
+    "break_even_or_better_pct": 37.892,
+    "free_spins_pct": 0.0,
+    "max_win": 30000.0,
+    "cap_probability": 0.000124999999999325,
+    "mean_reveals": 1.0,
+    "merge_pct": 0.0,
+    "sd_cost_units": 1.5163,
+    "sample": {
+      "draws": 2000000,
+      "rtp_pct": 96.498,
+      "hit_pct": 79.0612,
+      "free_spin_bonuses": 0,
+      "caps": 260,
+      "merges": 0
+    }
+  }
+}

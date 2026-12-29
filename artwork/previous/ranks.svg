@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+<defs>
+ <linearGradient id="glass" x2=".15" y2="1">
+  <stop stop-color="#fff" stop-opacity=".65"/><stop offset=".34" stop-color="#fff" stop-opacity=".18"/>
+  <stop offset=".53" stop-color="#0a091b" stop-opacity=".28"/><stop offset=".76" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".58"/>
+ </linearGradient>
+ <path id="a" fill-rule="evenodd" d="M108 8L167 163Q172 175 192 179L114 181Q139 170 132 153L122 126H66L55 154Q49 172 75 177L6 181Q27 173 36 155L91 31L86 24L100 24ZM75 105L113 105L96 55Z"/>
+ <path id="k" d="M17 21Q45 25 91 18L68 33V98L137 34L119 21L184 18L160 32L101 87L163 164L191 182L126 177L133 166L77 102L68 111V163L88 179L13 182L36 164V38Z"/>
+ <path id="q" fill-rule="evenodd" d="M96 14C-5 14 -4 175 97 175C204 175 206 14 96 14ZM96 29C155 29 155 159 98 159C43 159 42 29 96 29Z"/>
+ <path id="tail" d="M67 135Q88 109 124 137Q173 184 198 147Q172 207 120 161Q84 124 67 135"/>
+ <path id="j" d="M62 20Q114 26 174 16L147 34V117Q147 184 78 184Q25 183 27 140C29 105 75 114 62 142Q55 153 48 149Q52 169 79 167Q112 166 112 117V38Z"/>
+ <g id="shape"><use href="#a"/><use href="#k" x="200"/><use href="#q" x="400"/><use href="#tail" x="400"/><use href="#j" x="600"/></g>
+</defs>
+<use href="#shape" fill="#000" stroke="#000" stroke-width="10" transform="translate(0 5)"/>
+<g stroke-width="3">
+ <use href="#a" fill="#cd394a" stroke="#ffa38b"/>
+ <use href="#k" x="200" fill="#9b70c7" stroke="#e8c4ff"/>
+ <use href="#q" x="400" fill="#3c95bc" stroke="#acdcff"/>
+ <use href="#tail" x="400" fill="#3c95bc" stroke="#acdcff"/>
+ <use href="#j" x="600" fill="#249981" stroke="#99edcd"/>
+</g>
+<use href="#shape" fill="url(#glass)"/>
+</svg>

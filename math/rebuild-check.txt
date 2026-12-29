@@ -1,0 +1,24 @@
+All packaged file digests match.
+Weighted ticket results. Cap 30000x. Awards in base bets.
+Cover = return at least the full price. Boards include entry and retry drops.
+Runup = highest subtotal before a cap hit. Biggest = largest single award.
+Bands count occupied 1,000x ranges from 2,000x to below the cap.
+Mode      Price     RTP     Hit   Cover Boards Grids/Caps Bands Runup (ID)   Biggest (ID)
+base          1  96.600  21.000  14.010  1.10    20/20  28/28 26654.4 (9) 24813.9 (4)
+enhancer      3  96.600  21.000   5.149  1.27    20/20  28/28 26784.5 (10) 21184.6 (1)
+feature      20  96.600  85.982  35.595  2.56    20/20  28/28 26925.6 (3) 25440.0 (355)
+regular     100  96.600 100.000  32.860 11.00    20/20  28/28 26232.0 (19) 27360.0 (222)
+super       250  96.600 100.000  38.504 14.14    20/20  28/28 26357.4 (5) 27742.3 (9)
+extreme    1000  96.600  79.087  37.892  1.00    20/20  28/28 0.0 (19) 30000.0 (19)
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 10.444s
+
+OK
+base 9738
+enhancer 9738
+feature 3368
+regular 3244
+super 6356
+extreme 3420
+Regenerated event streams, tickets, rules and examples match.

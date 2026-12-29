@@ -1,0 +1,411 @@
+{
+  "name": "Masque of Ink | Normal motion, five moving reels. Mid-round totals resume at the earned tier. Maximum-only intro takes 1960 ms. Turbo and reduced motion shorten playback.",
+  "states": [
+    "reels",
+    "waiting",
+    "count",
+    "big",
+    "mega",
+    "epic",
+    "maximum",
+    "idle"
+  ],
+  "events": [
+    "secondScatter",
+    "thirdScatter",
+    "revealAfterHalf",
+    "winInfo",
+    "finalWin",
+    "big",
+    "mega",
+    "epic",
+    "maximum",
+    "finish",
+    "continue"
+  ],
+  "transitions": [
+    {
+      "from": "reels",
+      "event": "secondScatter",
+      "to": "waiting"
+    },
+    {
+      "from": "waiting",
+      "event": "thirdScatter",
+      "to": "reels"
+    },
+    {
+      "from": "reels",
+      "event": "revealAfterHalf",
+      "to": "reels"
+    },
+    {
+      "from": "reels",
+      "event": "winInfo",
+      "to": "reels"
+    },
+    {
+      "from": "reels",
+      "event": "finalWin",
+      "to": "count"
+    },
+    {
+      "from": "count",
+      "event": "big",
+      "to": "big"
+    },
+    {
+      "from": "big",
+      "event": "mega",
+      "to": "mega"
+    },
+    {
+      "from": "mega",
+      "event": "epic",
+      "to": "epic"
+    },
+    {
+      "from": "epic",
+      "event": "maximum",
+      "to": "maximum"
+    },
+    {
+      "from": "mega",
+      "event": "maximum",
+      "to": "maximum"
+    },
+    {
+      "from": "big",
+      "event": "maximum",
+      "to": "maximum"
+    },
+    {
+      "from": "count",
+      "event": "maximum",
+      "to": "maximum"
+    },
+    {
+      "from": "big",
+      "event": "finish",
+      "to": "idle"
+    },
+    {
+      "from": "mega",
+      "event": "finish",
+      "to": "idle"
+    },
+    {
+      "from": "epic",
+      "event": "finish",
+      "to": "idle"
+    },
+    {
+      "from": "maximum",
+      "event": "continue",
+      "to": "idle"
+    }
+  ],
+  "timelines": [
+    {
+      "fromState": "reels",
+      "event": "secondScatter",
+      "toState": "waiting",
+      "steps": [
+        {
+          "id": "hold",
+          "target": "unsettled strip",
+          "startMs": 0,
+          "durationMs": 155,
+          "easing": "easeOut"
+        },
+        {
+          "id": "release",
+          "target": "next reel",
+          "startMs": 155,
+          "durationMs": 306,
+          "easing": "easeIn"
+        }
+      ]
+    },
+    {
+      "fromState": "waiting",
+      "event": "thirdScatter",
+      "toState": "reels",
+      "steps": [
+        {
+          "id": "contact",
+          "target": "landed eye",
+          "startMs": 0,
+          "durationMs": 132,
+          "easing": "bounceOut"
+        }
+      ]
+    },
+    {
+      "fromState": "reels",
+      "event": "revealAfterHalf",
+      "toState": "reels",
+      "steps": [
+        {
+          "id": "chase",
+          "target": "moving reels only",
+          "startMs": 0,
+          "durationMs": 2684,
+          "easing": "easeInOut"
+        }
+      ]
+    },
+    {
+      "fromState": "reels",
+      "event": "winInfo",
+      "toState": "reels",
+      "steps": [
+        {
+          "id": "hit",
+          "target": "paying cells",
+          "startMs": 0,
+          "durationMs": 620,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "reels",
+      "event": "finalWin",
+      "toState": "count",
+      "steps": [
+        {
+          "id": "count",
+          "target": "first milestone",
+          "startMs": 0,
+          "durationMs": 520,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "count",
+      "event": "big",
+      "toState": "big",
+      "steps": [
+        {
+          "id": "eye",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 390,
+          "easing": "backOut"
+        },
+        {
+          "id": "count",
+          "target": "credits",
+          "startMs": 310,
+          "durationMs": 2080,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "big",
+      "event": "mega",
+      "toState": "mega",
+      "steps": [
+        {
+          "id": "wings",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 530,
+          "easing": "backOut"
+        },
+        {
+          "id": "count",
+          "target": "credits",
+          "startMs": 310,
+          "durationMs": 2360,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "mega",
+      "event": "epic",
+      "toState": "epic",
+      "steps": [
+        {
+          "id": "blades",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 420,
+          "easing": "easeOut"
+        },
+        {
+          "id": "count",
+          "target": "credits",
+          "startMs": 310,
+          "durationMs": 2830,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "epic",
+      "event": "maximum",
+      "toState": "maximum",
+      "steps": [
+        {
+          "id": "crown",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 800,
+          "easing": "bounceOut"
+        },
+        {
+          "id": "impact",
+          "target": "ink and porcelain",
+          "startMs": 350,
+          "durationMs": 450,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "mega",
+      "event": "maximum",
+      "toState": "maximum",
+      "steps": [
+        {
+          "id": "crown",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 800,
+          "easing": "bounceOut"
+        },
+        {
+          "id": "impact",
+          "target": "ink and porcelain",
+          "startMs": 350,
+          "durationMs": 450,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "big",
+      "event": "maximum",
+      "toState": "maximum",
+      "steps": [
+        {
+          "id": "crown",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 800,
+          "easing": "bounceOut"
+        },
+        {
+          "id": "impact",
+          "target": "ink and porcelain",
+          "startMs": 350,
+          "durationMs": 450,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "count",
+      "event": "maximum",
+      "toState": "maximum",
+      "steps": [
+        {
+          "id": "crown",
+          "target": "emblem",
+          "startMs": 0,
+          "durationMs": 800,
+          "easing": "bounceOut"
+        },
+        {
+          "id": "impact",
+          "target": "ink and porcelain",
+          "startMs": 350,
+          "durationMs": 450,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "big",
+      "event": "finish",
+      "toState": "idle",
+      "steps": [
+        {
+          "id": "hold",
+          "target": "amount",
+          "startMs": 0,
+          "durationMs": 1680,
+          "easing": "linear"
+        },
+        {
+          "id": "exit",
+          "target": "overlay",
+          "startMs": 1680,
+          "durationMs": 190,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "mega",
+      "event": "finish",
+      "toState": "idle",
+      "steps": [
+        {
+          "id": "hold",
+          "target": "amount",
+          "startMs": 0,
+          "durationMs": 1680,
+          "easing": "linear"
+        },
+        {
+          "id": "exit",
+          "target": "overlay",
+          "startMs": 1680,
+          "durationMs": 190,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "epic",
+      "event": "finish",
+      "toState": "idle",
+      "steps": [
+        {
+          "id": "hold",
+          "target": "amount",
+          "startMs": 0,
+          "durationMs": 1680,
+          "easing": "linear"
+        },
+        {
+          "id": "exit",
+          "target": "overlay",
+          "startMs": 1680,
+          "durationMs": 190,
+          "easing": "easeOut"
+        }
+      ]
+    },
+    {
+      "fromState": "maximum",
+      "event": "continue",
+      "toState": "idle",
+      "steps": [
+        {
+          "id": "dismiss",
+          "target": "overlay",
+          "startMs": 0,
+          "durationMs": 1,
+          "easing": "linear"
+        }
+      ]
+    }
+  ]
+}

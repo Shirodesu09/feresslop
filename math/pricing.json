@@ -1,0 +1,205 @@
+{
+  "generator_sha256": "6cc94b6d12670b12b64ec023acdf23e6a4706b1deb42afee6eb89a711c02ddab",
+  "modes": {
+    "base": {
+      "cost": 1,
+      "rtp": 96.6,
+      "hit": 21.0,
+      "recovery": 14.01,
+      "median": 0.0,
+      "mean_boards": 1.098,
+      "merge": 1.021,
+      "upgrade": 0.043,
+      "sd": 21.766,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 74213,
+      "draws": 20000000,
+      "sampled_rtp": 96.8996,
+      "ci95": [
+        95.9456,
+        97.8535
+      ],
+      "sampled_hit": 21.0036,
+      "sampled_recovery": 14.0082
+    },
+    "enhancer": {
+      "cost": 3,
+      "rtp": 96.6,
+      "hit": 21.0,
+      "recovery": 5.149,
+      "median": 0.0,
+      "mean_boards": 1.274,
+      "merge": 2.596,
+      "upgrade": 0.232,
+      "sd": 15.308,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 74214,
+      "draws": 20000000,
+      "sampled_rtp": 97.2738,
+      "ci95": [
+        96.6029,
+        97.9447
+      ],
+      "sampled_hit": 21.0264,
+      "sampled_recovery": 5.162
+    },
+    "feature": {
+      "cost": 20,
+      "rtp": 96.6,
+      "hit": 85.982,
+      "recovery": 35.595,
+      "median": 13.4,
+      "mean_boards": 2.556,
+      "merge": 31.292,
+      "upgrade": 0.0,
+      "sd": 3.912,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 74215,
+      "draws": 20000000,
+      "sampled_rtp": 96.5394,
+      "ci95": [
+        96.3679,
+        96.7108
+      ],
+      "sampled_hit": 85.9921,
+      "sampled_recovery": 35.596
+    },
+    "regular": {
+      "cost": 100,
+      "rtp": 96.6,
+      "hit": 100.0,
+      "recovery": 32.86,
+      "median": 60.4,
+      "mean_boards": 11.0,
+      "merge": 89.916,
+      "upgrade": 0.0,
+      "sd": 2.012,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 74216,
+      "draws": 20000000,
+      "sampled_rtp": 96.5785,
+      "ci95": [
+        96.4904,
+        96.6667
+      ],
+      "sampled_hit": 100.0,
+      "sampled_recovery": 32.8493
+    },
+    "super": {
+      "cost": 250,
+      "rtp": 96.6,
+      "hit": 100.0,
+      "recovery": 38.504,
+      "median": 186.0,
+      "mean_boards": 14.145,
+      "merge": 93.905,
+      "upgrade": 87.652,
+      "sd": 1.605,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 74217,
+      "draws": 20000000,
+      "sampled_rtp": 96.6141,
+      "ci95": [
+        96.5437,
+        96.6844
+      ],
+      "sampled_hit": 100.0,
+      "sampled_recovery": 38.5009
+    },
+    "extreme": {
+      "cost": 1000,
+      "rtp": 96.6,
+      "hit": 79.087,
+      "recovery": 37.892,
+      "median": 800.8,
+      "mean_boards": 1.0,
+      "merge": 0.0,
+      "upgrade": 0.0,
+      "sd": 1.516,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 74218,
+      "draws": 20000000,
+      "sampled_rtp": 96.6315,
+      "ci95": [
+        96.5651,
+        96.698
+      ],
+      "sampled_hit": 79.0809,
+      "sampled_recovery": 37.8909
+    }
+  },
+  "controls": {
+    "feature": {
+      "cost": 20,
+      "rtp": 96.6,
+      "hit": 56.531,
+      "recovery": 34.824,
+      "median": 4.2,
+      "mean_boards": 2.289,
+      "merge": 18.445,
+      "upgrade": 0.0,
+      "sd": 4.112,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 84312,
+      "draws": 20000000,
+      "sampled_rtp": 96.5955,
+      "ci95": [
+        96.4153,
+        96.7757
+      ],
+      "sampled_hit": 56.536,
+      "sampled_recovery": 34.8235
+    },
+    "super": {
+      "cost": 250,
+      "rtp": 96.6,
+      "hit": 100.0,
+      "recovery": 39.464,
+      "median": 202.5,
+      "mean_boards": 15.273,
+      "merge": 97.11,
+      "upgrade": 93.927,
+      "sd": 1.542,
+      "bands": 28,
+      "cap_grids": 20,
+      "seed": 84313,
+      "draws": 20000000,
+      "sampled_rtp": 96.6327,
+      "ci95": [
+        96.5652,
+        96.7003
+      ],
+      "sampled_hit": 100.0,
+      "sampled_recovery": 39.4872
+    },
+    "extreme": {
+      "cost": 1000,
+      "rtp": 96.6,
+      "hit": 100.0,
+      "recovery": 28.249,
+      "median": 679.6,
+      "mean_boards": 1.0,
+      "merge": 0.0,
+      "upgrade": 0.0,
+      "sd": 1.474,
+      "bands": 26,
+      "cap_grids": 20,
+      "seed": 84314,
+      "draws": 20000000,
+      "sampled_rtp": 96.5799,
+      "ci95": [
+        96.5153,
+        96.6445
+      ],
+      "sampled_hit": 99.9996,
+      "sampled_recovery": 28.2554
+    }
+  }
+}

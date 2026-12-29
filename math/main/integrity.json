@@ -1,0 +1,97 @@
+{
+  "modes": {
+    "base": {
+      "rows": 16932,
+      "event_count": 408086,
+      "tickets": 10000000000000,
+      "weighted_gross": 966000000000000,
+      "exact_rtp": "483/500",
+      "paying_tickets": 2100000000000,
+      "full_price_tickets": 1401013446876,
+      "cap_tickets": 1250000,
+      "wallet_cases": 101592,
+      "ticket_endpoints": 33864
+    },
+    "enhancer": {
+      "rows": 16929,
+      "event_count": 408582,
+      "tickets": 10000000000000,
+      "weighted_gross": 1932000000000000,
+      "exact_rtp": "483/500",
+      "paying_tickets": 2100000000000,
+      "full_price_tickets": 1006598762615,
+      "cap_tickets": 2500000,
+      "wallet_cases": 101574,
+      "ticket_endpoints": 33858
+    },
+    "feature": {
+      "rows": 9435,
+      "event_count": 103291,
+      "tickets": 10000000000000,
+      "weighted_gross": 19320000000000000,
+      "exact_rtp": "483/500",
+      "paying_tickets": 9675000000079,
+      "full_price_tickets": 3731394255930,
+      "cap_tickets": 25000000,
+      "wallet_cases": 56610,
+      "ticket_endpoints": 18870
+    },
+    "regular": {
+      "rows": 7934,
+      "event_count": 282656,
+      "tickets": 10000000000000,
+      "weighted_gross": 96600000000000000,
+      "exact_rtp": "483/500",
+      "paying_tickets": 10000000000000,
+      "full_price_tickets": 3306021234653,
+      "cap_tickets": 125000000,
+      "wallet_cases": 47604,
+      "ticket_endpoints": 15868
+    },
+    "super": {
+      "rows": 10930,
+      "event_count": 569717,
+      "tickets": 10000000000000,
+      "weighted_gross": 241500000000000000,
+      "exact_rtp": "483/500",
+      "paying_tickets": 10000000000000,
+      "full_price_tickets": 3988853422600,
+      "cap_tickets": 312500000,
+      "wallet_cases": 65580,
+      "ticket_endpoints": 21860
+    },
+    "extreme": {
+      "rows": 7553,
+      "event_count": 45044,
+      "tickets": 10000000000000,
+      "weighted_gross": 966000000000000000,
+      "exact_rtp": "483/500",
+      "paying_tickets": 9350000000014,
+      "full_price_tickets": 3903179383185,
+      "cap_tickets": 1250000000,
+      "wallet_cases": 45318,
+      "ticket_endpoints": 15106
+    }
+  },
+  "rejected_mutations": 16,
+  "risk_groups": [
+    "Top win",
+    "Cost multiplier",
+    "Volatility",
+    "Worst 0.1% of rounds",
+    "Tail liability",
+    "Big win frequency"
+  ],
+  "sdk_sha256": "de65402032f1d54fa8583240e6f53611dfadb1daeef6462bf362938030e3f351",
+  "stats_summary_sha256": "eb9d15b25c50189ce38948a43a5c8a94d645a5e496eb88701c402f03df775986",
+  "bet_levels": [
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    5000
+  ],
+  "local_sdk": "PASS",
+  "spread_percentage_points": 0
+}

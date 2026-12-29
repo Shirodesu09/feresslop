@@ -1,0 +1,671 @@
+{
+  "inventory": [
+    "Masque-of-Blood-Math.zip!/math/fixtures/base.csv",
+    "Masque-of-Blood-Math.zip!/math/fixtures/base.jsonl.zst",
+    "Masque-of-Blood-Math.zip!/math/fixtures/enhancer.csv",
+    "Masque-of-Blood-Math.zip!/math/fixtures/enhancer.jsonl.zst",
+    "Masque-of-Blood-Math.zip!/math/fixtures/extreme.csv",
+    "Masque-of-Blood-Math.zip!/math/fixtures/extreme.jsonl.zst",
+    "Masque-of-Blood-Math.zip!/math/fixtures/feature.csv",
+    "Masque-of-Blood-Math.zip!/math/fixtures/feature.jsonl.zst",
+    "Masque-of-Blood-Math.zip!/math/fixtures/index.json",
+    "Masque-of-Blood-Math.zip!/math/fixtures/regular.csv",
+    "Masque-of-Blood-Math.zip!/math/fixtures/regular.jsonl.zst",
+    "Masque-of-Blood-Math.zip!/math/fixtures/super.csv",
+    "Masque-of-Blood-Math.zip!/math/fixtures/super.jsonl.zst",
+    "backups/banishment/candidate/fixtures/base.csv",
+    "backups/banishment/candidate/fixtures/base.jsonl.zst",
+    "backups/banishment/candidate/fixtures/enhancer.csv",
+    "backups/banishment/candidate/fixtures/enhancer.jsonl.zst",
+    "backups/banishment/candidate/fixtures/extreme.csv",
+    "backups/banishment/candidate/fixtures/extreme.jsonl.zst",
+    "backups/banishment/candidate/fixtures/feature.csv",
+    "backups/banishment/candidate/fixtures/feature.jsonl.zst",
+    "backups/banishment/candidate/fixtures/index.json",
+    "backups/banishment/candidate/fixtures/regular.csv",
+    "backups/banishment/candidate/fixtures/regular.jsonl.zst",
+    "backups/banishment/candidate/fixtures/super.csv",
+    "backups/banishment/candidate/fixtures/super.jsonl.zst",
+    "backups/banishment/prior/math/fixtures/base.csv",
+    "backups/banishment/prior/math/fixtures/base.jsonl.zst",
+    "backups/banishment/prior/math/fixtures/enhancer.csv",
+    "backups/banishment/prior/math/fixtures/enhancer.jsonl.zst",
+    "backups/banishment/prior/math/fixtures/extreme.csv",
+    "backups/banishment/prior/math/fixtures/extreme.jsonl.zst",
+    "backups/banishment/prior/math/fixtures/feature.csv",
+    "backups/banishment/prior/math/fixtures/feature.jsonl.zst",
+    "backups/banishment/prior/math/fixtures/index.json",
+    "backups/banishment/prior/math/fixtures/regular.csv",
+    "backups/banishment/prior/math/fixtures/regular.jsonl.zst",
+    "backups/banishment/prior/math/fixtures/super.csv",
+    "backups/banishment/prior/math/fixtures/super.jsonl.zst",
+    "backups/banishment/trial/fixtures/base.csv",
+    "backups/banishment/trial/fixtures/base.jsonl.zst",
+    "backups/banishment/trial/fixtures/enhancer.csv",
+    "backups/banishment/trial/fixtures/enhancer.jsonl.zst",
+    "backups/banishment/trial/fixtures/feature.csv",
+    "backups/banishment/trial/fixtures/feature.jsonl.zst",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/base.csv",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/base.jsonl.zst",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/enhancer.csv",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/enhancer.jsonl.zst",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/extreme.csv",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/extreme.jsonl.zst",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/feature.csv",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/feature.jsonl.zst",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/index.json",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/regular.csv",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/regular.jsonl.zst",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/super.csv",
+    "backups/masque-before-release-pass-20261228-141620.zip!/math/fixtures/super.jsonl.zst",
+    "backups/pricing-20261229/control/fixtures/base.csv",
+    "backups/pricing-20261229/control/fixtures/base.jsonl.zst",
+    "backups/pricing-20261229/control/fixtures/enhancer.csv",
+    "backups/pricing-20261229/control/fixtures/enhancer.jsonl.zst",
+    "backups/pricing-20261229/control/fixtures/extreme.csv",
+    "backups/pricing-20261229/control/fixtures/extreme.jsonl.zst",
+    "backups/pricing-20261229/control/fixtures/feature.csv",
+    "backups/pricing-20261229/control/fixtures/feature.jsonl.zst",
+    "backups/pricing-20261229/control/fixtures/index.json",
+    "backups/pricing-20261229/control/fixtures/regular.csv",
+    "backups/pricing-20261229/control/fixtures/regular.jsonl.zst",
+    "backups/pricing-20261229/control/fixtures/super.csv",
+    "backups/pricing-20261229/control/fixtures/super.jsonl.zst",
+    "backups/pricing-20261229/new/fixtures/base.csv",
+    "backups/pricing-20261229/new/fixtures/base.jsonl.zst",
+    "backups/pricing-20261229/new/fixtures/enhancer.csv",
+    "backups/pricing-20261229/new/fixtures/enhancer.jsonl.zst",
+    "backups/pricing-20261229/new/fixtures/extreme.csv",
+    "backups/pricing-20261229/new/fixtures/extreme.jsonl.zst",
+    "backups/pricing-20261229/new/fixtures/feature.csv",
+    "backups/pricing-20261229/new/fixtures/feature.jsonl.zst",
+    "backups/pricing-20261229/new/fixtures/index.json",
+    "backups/pricing-20261229/new/fixtures/regular.csv",
+    "backups/pricing-20261229/new/fixtures/regular.jsonl.zst",
+    "backups/pricing-20261229/new/fixtures/super.csv",
+    "backups/pricing-20261229/new/fixtures/super.jsonl.zst",
+    "math/fixtures/base.csv",
+    "math/fixtures/base.jsonl.zst",
+    "math/fixtures/enhancer.csv",
+    "math/fixtures/enhancer.jsonl.zst",
+    "math/fixtures/extreme.csv",
+    "math/fixtures/extreme.jsonl.zst",
+    "math/fixtures/feature.csv",
+    "math/fixtures/feature.jsonl.zst",
+    "math/fixtures/index.json",
+    "math/fixtures/regular.csv",
+    "math/fixtures/regular.jsonl.zst",
+    "math/fixtures/super.csv",
+    "math/fixtures/super.jsonl.zst",
+    "skills/convex-optimizer/src/input_files/lookUpTable_base.csv",
+    "skills/math-sdk/games/0_0_cluster/game_config.py",
+    "skills/math-sdk/games/0_0_cluster/gamestate.py",
+    "skills/math-sdk/games/0_0_expwilds/game_config.py",
+    "skills/math-sdk/games/0_0_expwilds/gamestate.py",
+    "skills/math-sdk/games/0_0_lines/game_config.py",
+    "skills/math-sdk/games/0_0_lines/gamestate.py",
+    "skills/math-sdk/games/0_0_lines_feature_match/game_config.py",
+    "skills/math-sdk/games/0_0_lines_feature_match/gamestate.py",
+    "skills/math-sdk/games/0_0_scatter/game_config.py",
+    "skills/math-sdk/games/0_0_scatter/gamestate.py",
+    "skills/math-sdk/games/0_0_ways/game_config.py",
+    "skills/math-sdk/games/0_0_ways/gamestate.py",
+    "skills/math-sdk/games/fifty_fifty/game_config.py",
+    "skills/math-sdk/games/fifty_fifty/gamestate.py",
+    "skills/math-sdk/games/template/game_config.py",
+    "skills/math-sdk/games/template/gamestate.py",
+    "skills/taste-skill/skills/taste-skill/assets/architecture/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/backgrounds/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/effects/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/exemplars/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/grounds/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/icons/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/moments/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/moves/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/objects/_print-core/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/objects/_scenes/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/openings/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/scenes/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/three/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/type/index.json",
+    "skills/taste-skill/skills/taste-skill/assets/ui/index.json"
+  ],
+  "errors": [],
+  "modes": {
+    "base": {
+      "status": "PASS",
+      "cost": 1,
+      "books": 9738,
+      "weight": 10000000000227,
+      "rtp_fraction": "96599999999021/100000000002270",
+      "rtp_pct": 96.59999999682817,
+      "hit_pct": 20.9999999990233,
+      "zero_pct": 79.0000000009767,
+      "below_10pct_price_pct": 79.0000000009767,
+      "recovery_pct": 14.01013446844197,
+      "median_base": 0.0,
+      "sd_cost": 21.765627404391402,
+      "max_base": 30000.0,
+      "max_one_in": 8000000.0001816,
+      "cap_rows": 20,
+      "distinct_cap_grids": 20,
+      "mean_boards": 1.0981330807254723,
+      "bands_2k_to_30k": 28,
+      "routes_2k_plus": [
+        "super"
+      ],
+      "top_point_one_share_pct": 38.36287318849417,
+      "risk_value_limit": {
+        "max": [
+          30000.0,
+          100000
+        ],
+        "cost": [
+          1,
+          5000
+        ],
+        "sd": [
+          21.765627404391402,
+          60
+        ],
+        "cvar": [
+          370.0475761345806,
+          700
+        ],
+        "abs_cvar": [
+          370.0475761345806,
+          50000
+        ],
+        "etl40": [
+          0.5368696341826731,
+          0.9
+        ],
+        "etl10k": [
+          0.0075354709889389445,
+          0.8
+        ],
+        "combined": [
+          0.544405105171612,
+          1.5
+        ],
+        "absolute": [
+          0.544405105171612,
+          10000
+        ],
+        "5000x": [
+          9.93126699977456e-07,
+          0.05
+        ],
+        "10000x": [
+          3.6874789999162943e-07,
+          0.01
+        ],
+        "25000x": [
+          1.4172159999678292e-07,
+          0.005
+        ],
+        "50000x": [
+          0.0,
+          0.001
+        ],
+        "100000x": [
+          0.0,
+          0.0005
+        ]
+      },
+      "warnings": [
+        "top 0.1% supplies over 25% of return"
+      ]
+    },
+    "enhancer": {
+      "status": "PASS",
+      "cost": 3,
+      "books": 9738,
+      "weight": 10000000000378,
+      "rtp_fraction": "289800000001721/300000000011340",
+      "rtp_pct": 96.5999999969222,
+      "hit_pct": 20.9999999983262,
+      "zero_pct": 79.0000000016738,
+      "below_10pct_price_pct": 81.32594794595587,
+      "recovery_pct": 5.149439025815351,
+      "median_base": 0.0,
+      "sd_cost": 15.307634675441458,
+      "max_base": 30000.0,
+      "max_one_in": 2666666.666767467,
+      "cap_rows": 20,
+      "distinct_cap_grids": 20,
+      "mean_boards": 1.2735991757021579,
+      "bands_2k_to_30k": 28,
+      "routes_2k_plus": [
+        "super"
+      ],
+      "top_point_one_share_pct": 34.78488242930361,
+      "risk_value_limit": {
+        "max": [
+          30000.0,
+          100000
+        ],
+        "cost": [
+          3,
+          5000
+        ],
+        "sd": [
+          15.307634675441458,
+          60
+        ],
+        "cvar": [
+          335.26273819746103,
+          700
+        ],
+        "abs_cvar": [
+          1005.788214592383,
+          50000
+        ],
+        "etl40": [
+          0.6403158494186061,
+          0.9
+        ],
+        "etl10k": [
+          0.00860369208166478,
+          0.8
+        ],
+        "combined": [
+          0.6489195415002709,
+          1.5
+        ],
+        "absolute": [
+          1.9467586245008126,
+          10000
+        ],
+        "5000x": [
+          3.759684799857884e-06,
+          0.05
+        ],
+        "10000x": [
+          1.3204625999500864e-06,
+          0.01
+        ],
+        "25000x": [
+          4.394049999833905e-07,
+          0.005
+        ],
+        "50000x": [
+          0.0,
+          0.001
+        ],
+        "100000x": [
+          0.0,
+          0.0005
+        ]
+      },
+      "warnings": [
+        "top 0.1% supplies over 25% of return"
+      ]
+    },
+    "feature": {
+      "status": "PASS",
+      "cost": 20,
+      "books": 3368,
+      "weight": 9999999999901,
+      "rtp_fraction": "1931999999987323/1999999999980200",
+      "rtp_pct": 96.6000000003225,
+      "hit_pct": 85.98191111106122,
+      "zero_pct": 14.01808888893878,
+      "below_10pct_price_pct": 20.231722654180295,
+      "recovery_pct": 35.59488655164239,
+      "median_base": 13.4,
+      "sd_cost": 3.911733832355083,
+      "max_base": 30000.0,
+      "max_one_in": 399999.99999604,
+      "cap_rows": 20,
+      "distinct_cap_grids": 20,
+      "mean_boards": 2.5561825960196063,
+      "bands_2k_to_30k": 28,
+      "routes_2k_plus": [
+        "feature"
+      ],
+      "top_point_one_share_pct": 5.795073836073262,
+      "risk_value_limit": {
+        "max": [
+          30000.0,
+          100000
+        ],
+        "cost": [
+          20,
+          5000
+        ],
+        "sd": [
+          3.911733832355083,
+          60
+        ],
+        "cvar": [
+          55.575304818572064,
+          700
+        ],
+        "abs_cvar": [
+          1111.5060963714413,
+          50000
+        ],
+        "etl40": [
+          0.04077562422057118,
+          0.9
+        ],
+        "etl10k": [
+          0.008062579068840819,
+          0.8
+        ],
+        "combined": [
+          0.048838203289412005,
+          1.5
+        ],
+        "absolute": [
+          0.9767640657882402,
+          10000
+        ],
+        "5000x": [
+          2.2777451600225496e-05,
+          0.05
+        ],
+        "10000x": [
+          8.060237000079796e-06,
+          0.01
+        ],
+        "25000x": [
+          2.882909500028541e-06,
+          0.005
+        ],
+        "50000x": [
+          0.0,
+          0.001
+        ],
+        "100000x": [
+          0.0,
+          0.0005
+        ]
+      },
+      "warnings": [
+        "over 10% return below 10% of price"
+      ]
+    },
+    "regular": {
+      "status": "PASS",
+      "cost": 100,
+      "books": 3244,
+      "weight": 10000000000002,
+      "rtp_fraction": "3220000000003997/3333333333334000",
+      "rtp_pct": 96.6000000001006,
+      "hit_pct": 100.0,
+      "zero_pct": 0.0,
+      "below_10pct_price_pct": 6.78766398789864,
+      "recovery_pct": 32.86021234646343,
+      "median_base": 60.4,
+      "sd_cost": 2.012074927788244,
+      "max_base": 30000.0,
+      "max_one_in": 80000.000000016,
+      "cap_rows": 20,
+      "distinct_cap_grids": 20,
+      "mean_boards": 10.999991875,
+      "bands_2k_to_30k": 28,
+      "routes_2k_plus": [
+        "regular"
+      ],
+      "top_point_one_share_pct": 3.5159818089869272,
+      "risk_value_limit": {
+        "max": [
+          30000.0,
+          100000
+        ],
+        "cost": [
+          100,
+          5000
+        ],
+        "sd": [
+          2.012074927788244,
+          60
+        ],
+        "cvar": [
+          33.27978409706711,
+          700
+        ],
+        "abs_cvar": [
+          3327.9784097067104,
+          50000
+        ],
+        "etl40": [
+          0.016317222810509135,
+          0.9
+        ],
+        "etl10k": [
+          0.008589132040858182,
+          0.8
+        ],
+        "combined": [
+          0.024906354851367316,
+          1.5
+        ],
+        "absolute": [
+          2.4906354851367314,
+          10000
+        ],
+        "5000x": [
+          0.00012626127199997475,
+          0.05
+        ],
+        "10000x": [
+          4.371495669999126e-05,
+          0.01
+        ],
+        "25000x": [
+          1.4627495099997074e-05,
+          0.005
+        ],
+        "50000x": [
+          0.0,
+          0.001
+        ],
+        "100000x": [
+          0.0,
+          0.0005
+        ]
+      },
+      "warnings": []
+    },
+    "super": {
+      "status": "PASS",
+      "cost": 250,
+      "books": 6356,
+      "weight": 10000000000004,
+      "rtp_fraction": "4829999999975393/5000000000002000",
+      "rtp_pct": 96.59999999946922,
+      "hit_pct": 100.0,
+      "zero_pct": 0.0,
+      "below_10pct_price_pct": 10.083293636305967,
+      "recovery_pct": 38.504143769074595,
+      "median_base": 186.0,
+      "sd_cost": 1.6053074302003665,
+      "max_base": 30000.0,
+      "max_one_in": 32000.0000000128,
+      "cap_rows": 20,
+      "distinct_cap_grids": 20,
+      "mean_boards": 14.144562017081743,
+      "bands_2k_to_30k": 28,
+      "routes_2k_plus": [
+        "super"
+      ],
+      "top_point_one_share_pct": 3.562938431185675,
+      "risk_value_limit": {
+        "max": [
+          30000.0,
+          100000
+        ],
+        "cost": [
+          250,
+          5000
+        ],
+        "sd": [
+          1.6053074302003665,
+          60
+        ],
+        "cvar": [
+          33.902225059079115,
+          700
+        ],
+        "abs_cvar": [
+          8475.556264769779,
+          50000
+        ],
+        "etl40": [
+          0.015847138198377103,
+          0.9
+        ],
+        "etl10k": [
+          0.015847138198377103,
+          0.8
+        ],
+        "combined": [
+          0.031694276396754206,
+          1.5
+        ],
+        "absolute": [
+          7.923569099188551,
+          10000
+        ],
+        "5000x": [
+          0.0007153801551997138,
+          0.05
+        ],
+        "10000x": [
+          0.0002262380850999095,
+          0.01
+        ],
+        "25000x": [
+          4.467669469998213e-05,
+          0.005
+        ],
+        "50000x": [
+          0.0,
+          0.001
+        ],
+        "100000x": [
+          0.0,
+          0.0005
+        ]
+      },
+      "warnings": [
+        "over 10% return below 10% of price"
+      ]
+    },
+    "extreme": {
+      "status": "PASS",
+      "cost": 1000,
+      "books": 3420,
+      "weight": 10000000000054,
+      "rtp_fraction": "96599999999985623/100000000000540000",
+      "rtp_pct": 96.59999999946399,
+      "hit_pct": 79.08726656619292,
+      "zero_pct": 20.91273343380707,
+      "below_10pct_price_pct": 22.630743595537794,
+      "recovery_pct": 37.89209195012538,
+      "median_base": 800.8,
+      "sd_cost": 1.5162667167455675,
+      "max_base": 30000.0,
+      "max_one_in": 8000.0000000432,
+      "cap_rows": 20,
+      "distinct_cap_grids": 20,
+      "mean_boards": 1.0,
+      "bands_2k_to_30k": 28,
+      "routes_2k_plus": [
+        "extreme"
+      ],
+      "top_point_one_share_pct": 2.618374905432869,
+      "risk_value_limit": {
+        "max": [
+          30000.0,
+          100000
+        ],
+        "cost": [
+          1000,
+          5000
+        ],
+        "sd": [
+          1.5162667167455675,
+          60
+        ],
+        "cvar": [
+          25.1587242668886,
+          700
+        ],
+        "abs_cvar": [
+          25158.724266888603,
+          50000
+        ],
+        "etl40": [
+          0.0,
+          0.9
+        ],
+        "etl10k": [
+          0.08602793607735863,
+          0.8
+        ],
+        "combined": [
+          0.08602793607735863,
+          1.5
+        ],
+        "absolute": [
+          86.02793607735863,
+          10000
+        ],
+        "5000x": [
+          0.019300553323695777,
+          0.05
+        ],
+        "10000x": [
+          0.00543891724057063,
+          0.01
+        ],
+        "25000x": [
+          0.0004857652757973769,
+          0.005
+        ],
+        "50000x": [
+          0.0,
+          0.001
+        ],
+        "100000x": [
+          0.0,
+          0.0005
+        ]
+      },
+      "warnings": [
+        "over 10% return below 10% of price"
+      ]
+    }
+  },
+  "pairs_pp": {
+    "base-enhancer": 9.400666671100769e-11,
+    "base-feature": 3.4943099999311923e-09,
+    "base-regular": 3.2724099999279797e-09,
+    "base-super": 2.641039999928212e-09,
+    "base-extreme": 2.635802999930894e-09,
+    "enhancer-feature": 3.400303333220185e-09,
+    "enhancer-regular": 3.178403333216972e-09,
+    "enhancer-super": 2.5470333332172042e-09,
+    "enhancer-extreme": 2.5417963332198866e-09,
+    "feature-regular": 2.2190000000321277e-10,
+    "feature-super": 8.532700000029803e-10,
+    "feature-extreme": 8.585070000002981e-10,
+    "regular-super": 6.313699999997675e-10,
+    "regular-extreme": 6.366069999970854e-10,
+    "super-extreme": 5.2369999973178204e-12
+  },
+  "zip_matches": true,
+  "math/audit.json": {
+    "mismatches": []
+  },
+  "math/stats_summary.json": "missing",
+  "math/library/stats_summary.json": "missing",
+  "math/fixtures/stats_summary.json": "missing",
+  "sdk_summary_checked": false,
+  "scope": "Active fixtures only. Archive compared bytewise. SDK examples and historical copies inventoried only.",
+  "checks": "PASS"
+}

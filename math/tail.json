@@ -1,0 +1,488 @@
+{
+  "base": {
+    "books": 9738,
+    "hit_pct": 21.0,
+    "step_count_pct": {
+      "0": 99.5426996,
+      "1": 0.306461,
+      "2": 0.1099389,
+      "3": 0.040888,
+      "4": 1.25e-05
+    },
+    "running_award_before_later_paid_reveal": {
+      "25": {
+        "capped": 19,
+        "uncapped": 130,
+        "pct": 4.83e-05
+      },
+      "50": {
+        "capped": 16,
+        "uncapped": 72,
+        "pct": 1.69e-05
+      },
+      "75": {
+        "capped": 6,
+        "uncapped": 28,
+        "pct": 5.4e-06
+      }
+    },
+    "per_1000_above_2000": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "highest_below_cap_base_x": 29933.2,
+    "near": {
+      "books": 18,
+      "distinct_amounts": 18,
+      "distinct_last_winning_grids": 18,
+      "winning_grids": 238,
+      "distinct_winning_grids": 238
+    },
+    "cap": {
+      "books": 20,
+      "distinct_amounts": 1,
+      "distinct_last_winning_grids": 20,
+      "winning_grids": 246,
+      "distinct_winning_grids": 246
+    },
+    "cap_share_of_payout_pct": 0.3881988,
+    "cap_rtp_points": 0.375,
+    "distinct_paid_amounts": 1339,
+    "top_book_gross_pct": 0.5672195,
+    "top_ten_books_gross_pct": 3.6655019,
+    "top_amount_base_x": 1.2,
+    "top_amount_gross_pct": 2.3128674,
+    "top_ten_amounts_gross_pct": 16.6817945
+  },
+  "enhancer": {
+    "books": 9738,
+    "hit_pct": 21.0,
+    "step_count_pct": {
+      "0": 99.2442931,
+      "1": 0.5711387,
+      "2": 0.1219823,
+      "3": 0.0625484,
+      "4": 3.75e-05
+    },
+    "running_award_before_later_paid_reveal": {
+      "25": {
+        "capped": 20,
+        "uncapped": 127,
+        "pct": 0.0001749
+      },
+      "50": {
+        "capped": 16,
+        "uncapped": 73,
+        "pct": 5.85e-05
+      },
+      "75": {
+        "capped": 7,
+        "uncapped": 33,
+        "pct": 2.11e-05
+      }
+    },
+    "per_1000_above_2000": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "highest_below_cap_base_x": 29984.7,
+    "near": {
+      "books": 18,
+      "distinct_amounts": 18,
+      "distinct_last_winning_grids": 18,
+      "winning_grids": 274,
+      "distinct_winning_grids": 274
+    },
+    "cap": {
+      "books": 20,
+      "distinct_amounts": 1,
+      "distinct_last_winning_grids": 20,
+      "winning_grids": 238,
+      "distinct_winning_grids": 238
+    },
+    "cap_share_of_payout_pct": 0.3881988,
+    "cap_rtp_points": 0.375,
+    "distinct_paid_amounts": 1336,
+    "top_book_gross_pct": 0.755839,
+    "top_ten_books_gross_pct": 6.1792395,
+    "top_amount_base_x": 1742.8,
+    "top_amount_gross_pct": 0.755839,
+    "top_ten_amounts_gross_pct": 6.1837826
+  },
+  "feature": {
+    "books": 3368,
+    "hit_pct": 85.9819111,
+    "step_count_pct": {
+      "0": 99.941924,
+      "1": 0.0482608,
+      "2": 0.0075375,
+      "3": 0.0020277,
+      "4": 0.00025
+    },
+    "running_award_before_later_paid_reveal": {
+      "25": {
+        "capped": 19,
+        "uncapped": 205,
+        "pct": 0.0007264
+      },
+      "50": {
+        "capped": 14,
+        "uncapped": 103,
+        "pct": 0.0002835
+      },
+      "75": {
+        "capped": 2,
+        "uncapped": 25,
+        "pct": 4.14e-05
+      }
+    },
+    "per_1000_above_2000": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "highest_below_cap_base_x": 29884.0,
+    "near": {
+      "books": 36,
+      "distinct_amounts": 36,
+      "distinct_last_winning_grids": 36,
+      "winning_grids": 243,
+      "distinct_winning_grids": 243
+    },
+    "cap": {
+      "books": 20,
+      "distinct_amounts": 1,
+      "distinct_last_winning_grids": 20,
+      "winning_grids": 120,
+      "distinct_winning_grids": 120
+    },
+    "cap_share_of_payout_pct": 0.3881988,
+    "cap_rtp_points": 0.375,
+    "distinct_paid_amounts": 1400,
+    "top_book_gross_pct": 0.204455,
+    "top_ten_books_gross_pct": 1.399871,
+    "top_amount_base_x": 30.5,
+    "top_amount_gross_pct": 0.5799352,
+    "top_ten_amounts_gross_pct": 4.9453506
+  },
+  "regular": {
+    "books": 3244,
+    "hit_pct": 100.0,
+    "step_count_pct": {
+      "0": 99.9647525,
+      "1": 0.030876,
+      "2": 0.0029087,
+      "3": 0.0002127,
+      "4": 0.00125
+    },
+    "running_award_before_later_paid_reveal": {
+      "25": {
+        "capped": 19,
+        "uncapped": 156,
+        "pct": 0.0053934
+      },
+      "50": {
+        "capped": 17,
+        "uncapped": 87,
+        "pct": 0.0018889
+      },
+      "75": {
+        "capped": 7,
+        "uncapped": 30,
+        "pct": 0.0006238
+      }
+    },
+    "per_1000_above_2000": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "highest_below_cap_base_x": 29918.7,
+    "near": {
+      "books": 24,
+      "distinct_amounts": 24,
+      "distinct_last_winning_grids": 24,
+      "winning_grids": 209,
+      "distinct_winning_grids": 209
+    },
+    "cap": {
+      "books": 20,
+      "distinct_amounts": 1,
+      "distinct_last_winning_grids": 20,
+      "winning_grids": 165,
+      "distinct_winning_grids": 165
+    },
+    "cap_share_of_payout_pct": 0.3881988,
+    "cap_rtp_points": 0.375,
+    "distinct_paid_amounts": 1985,
+    "top_book_gross_pct": 0.1042239,
+    "top_ten_books_gross_pct": 0.8524524,
+    "top_amount_base_x": 30000.0,
+    "top_amount_gross_pct": 0.3881988,
+    "top_ten_amounts_gross_pct": 2.3365292
+  },
+  "super": {
+    "books": 6356,
+    "hit_pct": 100.0,
+    "step_count_pct": {
+      "0": 99.9508661,
+      "1": 0.0446662,
+      "2": 0.0013427,
+      "3": 0.003125,
+      "4": 0.0
+    },
+    "running_award_before_later_paid_reveal": {
+      "25": {
+        "capped": 19,
+        "uncapped": 257,
+        "pct": 0.0315091
+      },
+      "50": {
+        "capped": 14,
+        "uncapped": 144,
+        "pct": 0.0078663
+      },
+      "75": {
+        "capped": 5,
+        "uncapped": 54,
+        "pct": 0.0020828
+      }
+    },
+    "per_1000_above_2000": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "highest_below_cap_base_x": 29898.3,
+    "near": {
+      "books": 36,
+      "distinct_amounts": 36,
+      "distinct_last_winning_grids": 36,
+      "winning_grids": 521,
+      "distinct_winning_grids": 521
+    },
+    "cap": {
+      "books": 20,
+      "distinct_amounts": 1,
+      "distinct_last_winning_grids": 20,
+      "winning_grids": 225,
+      "distinct_winning_grids": 225
+    },
+    "cap_share_of_payout_pct": 0.3881988,
+    "cap_rtp_points": 0.375,
+    "distinct_paid_amounts": 5317,
+    "top_book_gross_pct": 0.165003,
+    "top_ten_books_gross_pct": 1.2133544,
+    "top_amount_base_x": 30000.0,
+    "top_amount_gross_pct": 0.3881988,
+    "top_ten_amounts_gross_pct": 1.7828323
+  },
+  "extreme": {
+    "books": 3420,
+    "hit_pct": 79.0872666,
+    "step_count_pct": {
+      "0": 97.5675863,
+      "1": 0.5023584,
+      "2": 1.3861636,
+      "3": 0.5313917,
+      "4": 0.0125
+    },
+    "running_award_before_later_paid_reveal": {
+      "25": {
+        "capped": 0,
+        "uncapped": 0,
+        "pct": 0.0
+      },
+      "50": {
+        "capped": 0,
+        "uncapped": 0,
+        "pct": 0.0
+      },
+      "75": {
+        "capped": 0,
+        "uncapped": 0,
+        "pct": 0.0
+      }
+    },
+    "per_1000_above_2000": [
+      135,
+      25,
+      13,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "highest_below_cap_base_x": 29970.0,
+    "near": {
+      "books": 48,
+      "distinct_amounts": 8,
+      "distinct_last_winning_grids": 48,
+      "winning_grids": 48,
+      "distinct_winning_grids": 48
+    },
+    "cap": {
+      "books": 20,
+      "distinct_amounts": 1,
+      "distinct_last_winning_grids": 20,
+      "winning_grids": 20,
+      "distinct_winning_grids": 20
+    },
+    "cap_share_of_payout_pct": 0.3881988,
+    "cap_rtp_points": 0.375,
+    "distinct_paid_amounts": 2075,
+    "top_book_gross_pct": 0.2127469,
+    "top_ten_books_gross_pct": 1.9735929,
+    "top_amount_base_x": 1240.0,
+    "top_amount_gross_pct": 0.6866615,
+    "top_ten_amounts_gross_pct": 4.4956855
+  }
+}
