@@ -7,60 +7,14 @@ function ease(x:number){
   return p*p*(3-2*p)
 }
 
-// Clip only exposed tails on a copy. The original is still used on a moving
-// reel and in reduced-motion mode. Coordinates are local to the 320 px print.
-function dryPlates(sheet:Texture){
-  const image=document.createElement('canvas')
-  image.width=1280
-  image.height=960
-  const ctx=image.getContext('2d')!
-  ctx.drawImage(sheet.source.resource as CanvasImageSource,0,0)
-  function trim(id:number,path:string){
-    ctx.save()
-    ctx.translate(id%4*320,Math.floor(id/4)*320)
-    ctx.globalCompositeOperation='destination-out'
-    ctx.fill(new Path2D(path))
-    ctx.restore()
-  }
-  trim(0,'M64 239Q156 263 254 239V317H64Z')
-  trim(1,'M18 127H42L47 176H18Z M72 228L92 238V256H72Z M90 258H118V310H90Z '+
-    'M200 258H217V302H200Z M226 230L243 218V259H226Z M267 144H285V187H262Z')
-  trim(2,'M33 46H280V0H33Z M73 151H103V207H73Z M194 165L222 158V249H194Z M222 148L245 140V182H222Z')
-  // Reconnect the narrow back lip under the two removed splash fans.
-  // Moving beads can now leave the surface without a frozen splash behind.
-  ctx.save()
-  ctx.translate(640,0)
-  ctx.fillStyle='#090609'
-  ctx.fill(new Path2D('M61 54C68 23 239 22 260 54L232 59H80Z'))
-  ctx.strokeStyle='#fff4dd'
-  ctx.lineWidth=6
-  ctx.lineCap='round'
-  ctx.stroke(new Path2D('M63 49C91 26 224 22 254 47'))
-  ctx.strokeStyle='#72000b'
-  ctx.lineWidth=2
-  ctx.stroke(new Path2D('M106 38Q126 34 149 34M201 36Q218 36 234 41'))
-  ctx.restore()
-  trim(3,'M31 146H52V169H31Z M60 151H90V216H60Z M146 177L164 188V205H146Z M224 276L242 267V308H224Z')
-  trim(8,'M93 252L111 260V318H93Z M211 261L228 245V314H211Z')
-  const texture=Texture.from(image,true)
-  const clean=[0,1,2,3].map(i=>new Texture({source:texture.source,frame:new Rectangle(i*320,0,320,320)}))
-  return {image,replacement:(id:number)=>clean[id],destroy(){
-    clean.forEach(t=>t.destroy())
-    texture.destroy(true)
-  }}
-}
-
-// Root, pendant length, radius, free-fall travel and cycle in seconds.
-// The droplets originate a few pixels inside the pools left by trim().
+// Pendant roots on the painted spills, wing tips and porcelain tears.
 type Run=[x:number,y:number,length:number,radius:number,fall:number,seconds:number]
 const runs:Partial<Record<number,Run[]>>={
-  0:[[82,237,24,5,43,4.84],[105,239,37,7.4,32,3.51],[150,241,53,10,18,4.37],
-     [193,241,30,6.6,40,2.95],[237,237,20,5.1,43,5.23]],
-  1:[[37,120,43,6.2,56,3.27],[84,223,26,5.6,43,4.13],[105,249,32,6.4,27,3.89],
-     [209,251,25,5.5,26,4.43],[233,217,33,6,41,4.87],[272,135,41,7,64,3.75]],
-  2:[[91,142,45,9,66,3.67],[206,151,71,11,60,3.21],[233,135,37,8,53,4.62]],
-  3:[[43,133,24,6.2,48,4.22],[75,141,54,9,68,3.25],[157,168,29,6.8,46,4.63],[235,259,31,6.8,21,3.56]],
-  8:[[103,243,51,6.8,17,3.41],[218,243,48,6.3,20,4.72]]
+  0:[[194,283,19,4.1,17,4.84],[221,299,14,4.5,22,3.86]],
+  1:[[69,279,22,4.4,25,3.89],[251,279,20,4.5,26,4.43]],
+  2:[[218,141,31,4.8,42,3.27],[240,105,24,4.2,48,4.16]],
+  3:[[95,111,19,4.7,68,4.22]],
+  8:[[111,216,22,4.1,28,6.3],[213,199,20,4,34,4.72]]
 }
 const release=.77
 const levels=88
@@ -147,11 +101,6 @@ function bloodArt(){
     ink('#ffdbc0','M12 13Q3 22 9 29Q7 24 12 13')
     ink('#fff2d2','M19 34Q25 32 27 27Q26 34 19 34')
   })
-  const streak=tile(2,2,24,56,()=>{
-    ink('#f40012','M12 1Q32 47 12 55Q-8 47 12 1')
-    ink('#ff6752','M11 8Q1 47 10 49Q7 35 11 8')
-    ink('#ffe2b9','M8 24Q4 43 8 42Z')
-  })
   const surface=Array.from({length:48},(_,i)=>tile(68+i%6*158,2+Math.floor(i/6)*47,154,44,()=>{
     const a=tau*i/48
     ctx.beginPath()
@@ -182,11 +131,10 @@ function bloodArt(){
     ctx.stroke()
   }))
   atlas.source.update()
-  return {pendant,bead,streak,surface,destroy(){frames.forEach(t=>t.destroy());atlas.destroy(true)}}
+  return {pendant,bead,surface,destroy(){frames.forEach(t=>t.destroy());atlas.destroy(true)}}
 }
 
-export function createBloodMotion(sheet:Texture){
-  const plates=dryPlates(sheet)
+export function createBloodMotion(){
   const art=bloodArt()
   const epoch=performance.now()
   function attach(group:Container,index:number){
@@ -209,19 +157,19 @@ export function createBloodMotion(sheet:Texture){
       s.visible=true
     }
     const released=Array.from({length:6},()=>({x:0,y:0,velocity:0,t:-1,id:-1}))
-    return (id:number,now:number,energy:number,fold:number,impact=0)=>{
+    return (id:number,now:number,energy:number,fold:number,impact=0,beads?:{worldX:number,worldY:number}[])=>{
       const channels=runs[id]
       const time=(now-epoch)*.001
       count=0
       if(id===2){
         const phase=(time*.51+index*.379)%1
-        draw(art.surface[Math.floor(phase*art.surface.length)],159,55,154,38+5*impact,.97,.045*Math.sin(phase*tau))
+        draw(art.surface[Math.floor(phase*art.surface.length)],157,38,142,17+4*impact,.66,.045*Math.sin(phase*tau))
         // A small pair of ballistic splashes at the rim, offset in time.
         for(let j=0;j<2;j++){
           const p=((phase+.13*j)%1)/.36
           if(p>=1)continue
           const size=(j?7:11)*Math.sin(Math.PI*p)
-          draw(art.bead,128+58*j+(2*j-1)*24*p,54-4*p*(1-p)*(29+12*impact),size,size*1.49,1,(2*j-1)*.32)
+          draw(art.bead,128+58*j+(2*j-1)*24*p,38-4*p*(1-p)*(21+10*impact),size,size*1.49,1,(2*j-1)*.32)
         }
       }
       if(id===8){
@@ -229,7 +177,7 @@ export function createBloodMotion(sheet:Texture){
         for(let j=0;j<2;j++){
           const p=(time/(j?3.87:3.14)+index*.337+j*.52)%1
           const q=ease(p),size=(10+4*energy)*ease(p/.12)*(1-ease((p-.83)/.17))
-          draw(art.bead,j?211-3*q:106+7*q,156+(j?75:84)*q,size,size*1.8,.96)
+          draw(art.bead,j?216-3*q:112-2*q,159+(j?42:59)*q,size,size*1.8,.96)
         }
       }
       if(channels)for(let i=0;i<channels.length;i++){
@@ -238,22 +186,13 @@ export function createBloodMotion(sheet:Texture){
         const cycle=Math.floor(phase),p=phase-cycle
         const reach=length*(.94+.06*Math.sin(cycle*2.29+index+i)+.09*impact)
         const width=r*(1+.10*energy+.14*impact)
-        if(id===2){
-          // The printed spill over the bowl feeds each hanging thread.
-          const q=ease(p/.56)
-          const widthAtLip=width*(1.20+.32*impact)
-          draw(art.streak,x+(i===0?2:i===1?-3:3)*(1-q),71+(y-71)*q,
-            widthAtLip,34+13*q,Math.sin(Math.PI*q))
-        }
         const level=p<release?Math.min(67,Math.round(p*levels)):Math.max(68,Math.round(p*levels))
         const sy=reach*pendantDepth(p)/(64*pendantDepth(level/levels))
         let tx=x,ty=y
-        if(id===1&&fold>0){
-          // Attach only the root to the hinge. The body hangs vertically.
-          const left=x<160,angle=fold*(left?.34:-.34),c=Math.cos(angle),s=Math.sin(angle)
-          const dx=(x-160)*(1-fold),dy=y-160
-          tx=160+fold*(left?-11:10)+c*dx-s*dy
-          ty=160-fold*12+s*dx+c*dy
+        if(id===1&&beads){
+          // Follow the actual Spine wing tips until the droplet detaches.
+          tx=160+beads[i].worldX
+          ty=160+beads[i].worldY
         }
         const angle=.041*Math.sin(7*p+index+2*i)+impact*.11*Math.sin(i*3+index)+(x<160?-1:1)*fold*.34
         const h=44*sy
@@ -279,5 +218,5 @@ export function createBloodMotion(sheet:Texture){
       return count>0
     }
   }
-  return {attach,image:plates.image,replacement:plates.replacement,destroy(){art.destroy();plates.destroy()}}
+  return {attach,destroy(){art.destroy()}}
 }

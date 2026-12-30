@@ -3,6 +3,7 @@ import type {Pair} from './types'
 import {fractureLayer} from './shatter'
 import {contact,makeFusion,trajectory} from './fusion'
 import {createRelicMotion} from './relicMotion'
+import {loadRelics} from './reliquary'
 
 const red=0xff0014,ivory=0xfff5e5,black=0x060302
 // No size changes when the new row neighbors a taller symbol or hits the floor.
@@ -47,43 +48,53 @@ function makeInk(){
  return Texture.from(surface)
 }
 
-// Paint each numeral once at 3x resolution. A raked dry-brush stroke sits
-// across the edge of the mask, clear of its eyes. Full Wilds get a red field.
+// A smaller version of the enamel plaques on the Scatter and Seal.
+// The shared mark sits below the mask's eyes, including on the edge reels.
 function makeWildMark(value:number){
  const surface=document.createElement('canvas')
  surface.width=300
  surface.height=198
  const ctx=surface.getContext('2d')!
  ctx.scale(3,3)
- ctx.translate(50,33)
- ctx.rotate(-.105)
+ ctx.translate(47,33)
  const max=value===16
- const brush=new Path2D('M-36 19L-29 11 -36 14 -26 4 -30 6 -21-4 -25-4 -20-14 -22-16 5-18 2-20 40-21 32-16 43-18 27-9 39-12 28-3 37-4 27 4 36 2 29 9 34 8 24 14 32 14 1 17 7 19 -20 19 -31 23 -25 18Z')
+ const plate=new Path2D('M-39 0L-34 -10 -32 -19 -8 -19 0 -21 8 -19 32 -19 34 -10 39 0 34 10 32 19 8 19 0 21 -8 19 -32 19 -34 10Z')
+ const gold=ctx.createLinearGradient(-22,-23,15,23)
+ gold.addColorStop(0,'#ffe4a3')
+ gold.addColorStop(.27,'#b26e2d')
+ gold.addColorStop(.5,'#ffefbb')
+ gold.addColorStop(.72,'#ac5b1a')
+ gold.addColorStop(1,'#ffdd8e')
+ const enamel=ctx.createLinearGradient(0,-18,0,18)
+ enamel.addColorStop(0,max?'#ff4334':'#501a14')
+ enamel.addColorStop(.31,max?'#c80420':'#230b0c')
+ enamel.addColorStop(.74,max?'#810014':'#0e0408')
+ enamel.addColorStop(1,max?'#500010':'#4b1710')
  ctx.lineJoin='round'
- ctx.strokeStyle='#030100'
- ctx.lineWidth=4
- ctx.stroke(brush)
- ctx.fillStyle=max?'#ff0014':'#030100'
- ctx.fill(brush)
- ctx.fillStyle=max?'#ff0014':'#fff5e5'
- ctx.fill(new Path2D('M-19-20L-15-22 6-20ZM-41 19L-25 17 -40 21ZM16 19L29 17 18 20Z'))
- ctx.fillStyle=max?'#030100':'#ff0014'
- ctx.fill(new Path2D('M-35 20L34 14 17 18 31 18 -33 23 -17 20ZM19-19L45-23 29-19Z'))
- for(let i=0;i<27;i++)ctx.fillRect(i%2?23+i*17%18:-20-i*5%7,i*19%43-21,1+i%2,1)
- ctx.font='italic 900 48px "Barlow Condensed", sans-serif'
+ ctx.strokeStyle='#090203'
+ ctx.lineWidth=7
+ ctx.stroke(plate)
+ ctx.strokeStyle=gold
+ ctx.lineWidth=4.2
+ ctx.stroke(plate)
+ ctx.fillStyle=enamel
+ ctx.fill(plate)
+ ctx.fillStyle=gold
+ ctx.fill(new Path2D('M-36 0L-32 -5 -29 0 -32 5Z M36 0L32 -5 29 0 32 5Z'))
+ ctx.font='italic 900 43px "Barlow Condensed",sans-serif'
  ctx.textBaseline='alphabetic'
  ctx.textAlign='center'
- ctx.strokeStyle='#040201'
- ctx.lineWidth=4.5
- if(max)ctx.scale(.82,1)
- ctx.strokeText(String(value),max?-15:-10,15)
- ctx.fillStyle='#fff8eb'
- ctx.fillText(String(value),max?-15:-10,15)
- if(max)ctx.translate(10,0)
- const cross=new Path2D('M3-6L8-10L14-3L24-11L27-6L18 2L24 10L19 14L13 7L4 14L0 9L9 2Z')
- ctx.lineWidth=3.5
- ctx.stroke(cross)
- ctx.fill(cross)
+ ctx.fillStyle='#fff5d9'
+ ctx.strokeStyle='#270507'
+ ctx.lineWidth=2.4
+ const text=String(value),numberX=max?-8:-10
+ ctx.strokeText(text,numberX,14,max?35:23)
+ ctx.fillText(text,numberX,14,max?35:23)
+ ctx.translate(max?18:12,2)
+ ctx.lineWidth=5.2
+ ctx.lineCap='round'
+ ctx.strokeStyle=gold
+ ctx.stroke(new Path2D('M-7 -7L7 7M7 -7L-7 7'))
  return Texture.from(surface)
 }
 
@@ -166,8 +177,9 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
  const app=new Application()
  await app.init({width:700,height:460,resolution:Math.min(2,window.devicePixelRatio+0.5),backgroundAlpha:0,antialias:true,preference:'webgl'})
  host.appendChild(app.canvas)
- const [sheet]=await Promise.all([
+ const [sheet,props]=await Promise.all([
    Assets.load<Texture>('/sprites/gallery-relics.webp'),
+   loadRelics(),
    document.fonts.load('italic 900 43px "Barlow Condensed"','1248').catch(()=>[])
  ])
  const textures=Array.from({length:11},(_,i)=>new Texture({
@@ -201,7 +213,7 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
  }
  const fusion=makeFusion(),stream=fusion.root
  const fracture=reels.map(reel=>fractureLayer(reel,sheet))
- const relics=createRelicMotion(sheet)
+ const relics=createRelicMotion(sheet,props)
  let idle=true
  stream.zIndex=5
  const slots=initial.map((symbol,i)=>{

@@ -1,7 +1,7 @@
-﻿<script lang="ts">
+<script lang="ts">
  import {onMount} from 'svelte'
  import {cells} from './board'
- import type {Cast} from './cast'
+ import {samplePerformer,type Cast} from './cast'
  let {shot,onimpact,ondone}:{shot:Cast,onimpact?:()=>void,ondone?:()=>void}=$props()
  let canvas:HTMLCanvasElement
  const clamp=(x:number)=>Math.max(0,Math.min(1,x))
@@ -30,10 +30,55 @@
    }
    const observer=new ResizeObserver(measure)
    observer.observe(root);measure()
-   const cream='#ffdeb0',red='#f20a26',black='#190008'
-   const trails=shot.merge?1:variant===4?4:variant===2?3:2
+   const cream='#fff0c6',red='#fa0024',wine='#850013',black='#1e0009'
    const speed=duration<460?.6:1
    const seed=variant*17+cell*5
+   const merge=shot.merge
+   const ease=(v:number)=>clamp(v)**2*(3-2*clamp(v))
+
+   // A single liquid profile for the projectile, spray and the droplets that
+   // get pulled into the fist. The trailing point always follows the tangent.
+   function drop(px:number,py:number,r:number,angle:number,stretch:number){
+     if(!ctx||r<.18)return
+     ctx.save()
+     ctx.translate(px,py);ctx.rotate(angle);ctx.scale(r,r)
+     ctx.beginPath();ctx.moveTo(-stretch,0)
+     ctx.bezierCurveTo(-stretch*.35,-.1,-1,-1,0,-1)
+     ctx.bezierCurveTo(1.4,-1,1.4,1,0,1)
+     ctx.bezierCurveTo(-1,1,-stretch*.35,.14,-stretch,0)
+     if(r>2){
+       ctx.strokeStyle=black;ctx.lineWidth=.28;ctx.stroke()
+       ctx.fillStyle=wine;ctx.fill()
+       ctx.beginPath();ctx.ellipse(0,-.16,.96,.78,0,0,tau)
+     }
+     ctx.fillStyle=red;ctx.fill()
+     if(r>1.6){
+       ctx.beginPath();ctx.ellipse(.14,-.55,.52,.14,.24,0,tau)
+       ctx.fillStyle=cream;ctx.fill()
+     }
+     ctx.restore()
+   }
+   function glint(px:number,py:number,r:number,angle:number){
+     if(!ctx||r<.4)return
+     ctx.save()
+     ctx.translate(px,py);ctx.rotate(angle)
+     const k=.08*r
+     ctx.beginPath();ctx.moveTo(-r,0)
+     ctx.quadraticCurveTo(-k,-k,0,-r*.73)
+     ctx.quadraticCurveTo(k,-k,r,0)
+     ctx.quadraticCurveTo(k,k,0,r*.73)
+     ctx.quadraticCurveTo(-k,k,-r,0)
+     ctx.fillStyle=cream;ctx.fill();ctx.restore()
+   }
+   function bloom(px:number,py:number,r:number,alpha:number){
+     if(!ctx||r<1||alpha<=0)return
+     const light=ctx.createRadialGradient(px,py,0,px,py,r)
+     light.addColorStop(0,'rgba(255,76,25,'+alpha+')')
+     light.addColorStop(.36,'rgba(248,0,30,'+alpha*.62+')')
+     light.addColorStop(1,'rgba(216,0,22,0)')
+     ctx.fillStyle=light;ctx.fillRect(px-r,py-r,2*r,2*r)
+   }
+
    function render(now:number){
      const u=clamp((now-started)/duration)
      const impact=clamp((now-started-duration)/(365*speed))
@@ -44,95 +89,131 @@
      ctx.clearRect(0,0,w,h)
      if(reduced.matches)return
      // Read the moving palm every frame, including recoil and screen rotation.
+     samplePerformer.get(hand)?.(now)
      const palm=hand.getBoundingClientRect()
      const x=palm.left-ox,y=palm.top-oy
      const dx=tx-x,dy=ty-y,d=Math.max(1,Math.hypot(dx,dy))
-     const nx=-dy/d,ny=dx/d
+     const nx=-dy/d,ny=dx/d,bearing=Math.atan2(dy,dx)
      const time=u+impact*.55
-     const p=clamp((time-.22)/.78)
-     const head=p*p*(1.8-.8*p)
-     const tail=clamp((time-.84)/.48)**1.95
-     const amp=Math.min(d*.29,145*scale)*(shot.merge?.6:1)
-     // A low surge, a hooked upsweep, a split lash or an opening spiral.
-     function point(t:number,branch=0){
-       const envelope=Math.sin(Math.PI*t)
-       const phase=t*tau-time*4.4
-       const arc=[-.59,.82,-.34,-.97,.64][variant]
-       const ripple=[.18,.28,.32,.12,.3][variant]*Math.sin(phase+1.35*variant+t*2.2)
-       const split=branch===0?0:(branch%2?-1:1)*(.22+.14*branch)*Math.sin(phase*1.36+branch*.74)
-       const shift=envelope*amp*(side*(arc+ripple)+split)
-       const curl=envelope*Math.sin(phase*1.8)*amp*(variant===2?.26:.09)
-       return {x:x+dx*t+nx*shift+dx/d*curl,y:y+dy*t+ny*shift+dy/d*curl}
+     const size=Math.min(scale,d/215)
+     const charge=ease(u/.17)*(1-ease((u-.29)/.23))
+     if(charge>0){
+       bloom(x,y,64*scale,charge*.96)
+       // Loose drops spiral inward, then the fingertips cut across the light.
+       for(let i=0;i<13;i++){
+         const a=i*2.4+u*5
+         const draw=ease((u-.012*(i%5))/.29)
+         const r=scale*(1-draw)*(19+frac(i*.643)*41)
+         drop(x+Math.cos(a)*r,y+Math.sin(a)*r*.82,charge*(1+i%3)*scale,a+2.65,3.1)
+       }
+       drop(x,y,charge*scale*10,bearing,1.12)
+       glint(x,y,scale*(7*charge+26*Math.exp(-(((u-.33)/.07)**2))),bearing+.2)
      }
-     function bead(px:number,py:number,r:number,color:string,stretch=1,angle=0){
-       if(r<=.02||!ctx)return
-       ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(px,py,r*stretch,r,angle,0,tau);ctx.fill()
-     }
-     function bloom(px:number,py:number,r:number,alpha:number){
-       if(!ctx||r<1)return
-       const light=ctx.createRadialGradient(px,py,0,px,py,r)
-       light.addColorStop(0,'rgba(255,45,24,'+alpha+')')
-       light.addColorStop(.34,'rgba(245,0,25,'+alpha*.64+')')
-       light.addColorStop(1,'transparent')
-       ctx.fillStyle=light;ctx.fillRect(px-r,py-r,r*2,r*2)
-     }
-     const charge=clamp(u/.2)*(1-clamp((time-.33)/.36))
-     bloom(x,y,(18+39*charge)*scale,charge*.97)
-     for(let i=0;i<9&&charge>0;i++){
-       const a=tau*i/9+time*6,ring=(13+23*frac(i*.64))*(1-.55*charge)*scale
-       bead(x+Math.cos(a)*ring,y+Math.sin(a)*ring*.7,charge*(1+i%3)*scale,i%4?red:cream,2,a+1.5)
+
+     // Tighten the line on release, then let the severed tail chase the tip.
+     const p=clamp((u-.285)/.715)
+     const head=p*(.54+p*(1.13-.67*p))
+     const tail=ease((time-.795)/.44)
+     const amp=Math.min(d*.25,130*scale)*(merge?.78:1)
+     const arch=[-.59,.82,-.34,-.97,.64][variant]
+     const pitch=[.18,.28,.32,.12,.3][variant]
+     function point(t:number){
+       const phase=t*tau-time*5.1
+       const shift=amp*Math.sin(Math.PI*t)*side*(arch+pitch*Math.sin(phase+1.35*variant+2.2*t))
+       return {x:x+dx*t+nx*shift,y:y+dy*t+ny*shift}
      }
      if(head>tail+.001){
-       for(let j=trails-1;j>=0;j--){
-         const start=Math.min(head,tail+j*.008)
-         const end=Math.max(start,head-.018*j*Math.sin(Math.PI*head))
-         const edges:number[][]=[]
-         for(let k=0;k<=48;k++){
-           const q=k/48,t=start+(end-start)*q
-           const a=point(t,j),b=point(t+.001,j),angle=Math.atan2(b.y-a.y,b.x-a.x)
-           const pulse=1+.24*Math.sin(33*t-10*time+j)+.14*Math.cos(57*t-21*time)
-           const radius=scale*(j?2.4:8)*pulse*Math.sin(Math.PI*q)**.67*(.33+q)*Math.min(1,(end-start)*6)
-           edges.push([a.x,a.y,-Math.sin(angle)*radius,Math.cos(angle)*radius])
-         }
-         // Draw the tapered body, a dark edge and a fine specular streak.
-         for(const [high,low,colour] of [[1.4,-1.4,black],[1,-1,j?'#d90024':red],[.57,.32,j?'#ff7052':'#ffb177']] as const){
-           ctx.beginPath()
-           for(const [px,py,a,b] of edges)ctx.lineTo(px+a*high,py+b*high)
-           for(let k=48;k>=0;k--){
-             const [px,py,a,b]=edges[k];ctx.lineTo(px+a*low,py+b*low)
-           }
-           ctx.closePath();ctx.fillStyle=colour;ctx.fill()
-         }
+       const span=head-tail
+       const flow=Math.min(1,span*d/(64*scale))
+       const tip=point(head),prev=point(head-.005)
+       const angle=Math.atan2(tip.y-prev.y,tip.x-prev.x)
+       const radius=(1-ease(impact/.36))*size*(10+power*2)*(merge?.8:1)
+       bloom(tip.x,tip.y,5*radius,.87)
+       // Sample the moving spine once. Two thinner filaments rotate around
+       // it, crossing in front only on the near half of their revolution.
+       const n=Math.max(28,Math.ceil(span*d/6))
+       const edges:{x:number,y:number,nx:number,ny:number,width:number,twist:number,phase:number,r:number}[]=[]
+       for(let i=0;i<=n;i++){
+         const q=i/n,t=tail+span*q
+         const a=point(t),b=point(t+.002)
+         const angle=Math.atan2(b.y-a.y,b.x-a.x)
+         const phase=t*9.7-time*8.4+variant
+         const pulse=.95+.17*Math.sin(t*24-time*21)+.10*Math.sin(t*46-time*38)
+         const swell=Math.sin(q*Math.PI)**.64
+         const r=size*flow*swell
+         edges.push({x:a.x,y:a.y,nx:-Math.sin(angle),ny:Math.cos(angle),
+           width:r*(merge?9:12)*pulse*(.47+q),
+           twist:Math.sin(phase)*r*(merge?18:26),phase,r})
        }
-       const tip=point(head),prev=point(head-.018),angle=Math.atan2(tip.y-prev.y,tip.x-prev.x)
-       const r=(1-impact)*scale*(5+power*3)*(shot.merge?.76:1)
-       bloom(tip.x,tip.y,6*r,.77)
-       ctx.save()
-       ctx.translate(tip.x,tip.y);ctx.rotate(angle)
-       ctx.fillStyle=red;ctx.strokeStyle=black;ctx.lineWidth=1.45*scale
-       ctx.beginPath();ctx.moveTo(-3.4*r,0)
-       ctx.bezierCurveTo(-1.1*r,-.14*r,-.36*r,-r,.55*r,-r)
-       ctx.bezierCurveTo(2*r,-r,2*r,r,.55*r,r)
-       ctx.bezierCurveTo(-.36*r,r,-1.1*r,.14*r,-3.4*r,0)
-       ctx.fill();ctx.stroke()
-       bead(.54*r,-.42*r,r*.19,cream,2.8,-.2)
-       ctx.restore()
-       for(let j=0;j<32;j++){
-         const t=frac((j+seed)*.61803),age=head-t
-         if(age<0||t<tail*.88||age>.52)continue
-         const pt=point(t),a=j*2.4
-         const f=age*scale
-         bead(pt.x+Math.cos(a)*89*f,pt.y+Math.sin(a)*86*f+112*f*age,(1-age/.52)*scale*(1+j%4),j%4?red:cream,1.7,a)
+       // Offset both edges independently to cut tapered reflections into
+       // the lacquer. Broken ivory lines catch light only on the crests.
+       function ribbon(branch:number,high:number,low:number,color:string,front=false){
+         if(!ctx)return
+         ctx.beginPath()
+         for(const edge of [high,low]){
+           for(let k=0;k<=n;k++){
+             const pt=edges[edge===high?k:n-k]
+             const depth=branch*Math.cos(pt.phase)
+             const offset=branch*pt.twist+(branch
+               ?pt.r*edge*(front?Math.max(0,depth):1)*2.7
+               :pt.width*edge)
+             ctx.lineTo(pt.x+pt.nx*offset,pt.y+pt.ny*offset)
+           }
+         }
+         ctx.closePath();ctx.fillStyle=color;ctx.fill()
+       }
+       const strands=merge?[1]:[-1,1]
+       for(const s of strands){
+         ribbon(s,1.48,-1.48,black)
+         ribbon(s,1,-1,red)
+       }
+       ribbon(0,1.28,-1.28,black)
+       ribbon(0,1.09,-1.09,red)
+       ribbon(0,.94,-.93,wine)
+       ribbon(0,.35,-.82,red)
+       ribbon(0,-.45,-.72,'#ff7547')
+       ribbon(0,.74,.58,'#43000e')
+       for(const s of strands){
+         ribbon(s,1.5,-1.5,black,true)
+         ribbon(s,1,-1,red,true)
+         ribbon(s,-.25,-.68,'#ffbd83',true)
+       }
+       for(let i=1;i<n;i++){
+         const pt=edges[i]
+         const shine=Math.sin(pt.phase*2.32)
+         if(shine<.16)continue
+         ctx.beginPath()
+         ctx.ellipse(pt.x-pt.nx*pt.width*.61,pt.y-pt.ny*pt.width*.61,
+           span*d/n*.8,pt.width*.13*shine,Math.atan2(-pt.nx,pt.ny),0,tau)
+         ctx.fillStyle=cream;ctx.fill()
+       }
+       drop(tip.x,tip.y,radius,angle,Math.min(4,1+flow*3))
+       glint(tip.x+Math.sin(angle)*radius*.62,tip.y-Math.cos(angle)*radius*.62,
+         radius*(.82+.35*Math.sin(18*time)),angle+.4)
+       // The spray falls behind the main stroke with an increasing sag.
+       for(let j=0;j<Math.min(56,d/8);j++){
+         const t=frac((j+seed)*.61803),age=(head-t+impact*.65)/.53
+         if(age<0||age>1||t<tail*.88)continue
+         const pt=point(t),a=2.17*j+seed
+         const f=age*size
+         const px=pt.x+Math.cos(a)*37*f,py=pt.y+Math.sin(a)*48*f+49*f*age
+         if(j%7===0)glint(px,py,size*6*Math.sin(age*Math.PI),a)
+         else drop(px,py,(1-age)*size*(1+j%4),a,2.9-age)
        }
      }
-     if(hit&&!shot.merge){
-       bloom(tx,ty,scale*(32+impact*97),.87*(1-impact))
-       for(let j=0;j<(seal?43:25);j++){
+     if(hit){
+       // Keep the source mask legible when it starts its own merge animation.
+       const s=scale*(merge?.6:1)
+       const fade=1-ease(impact/(merge?.55:1))
+       const spread=1-(1-impact)**3
+       bloom(tx,ty,s*(38+spread*70),.92*fade)
+       glint(tx,ty,s*66*(1-ease(impact/.44)),bearing+.24)
+       for(let j=0;j<(merge?13:seal?39:26)&&fade>0;j++){
          const a=(j+seed)*2.39996
-         const r=scale*(7+(1-(1-impact)**3)*(23+frac(j*.7143)*76))
-         const size=(1-impact)*scale*(1.5+j%5)
-         const px=tx+Math.cos(a)*r,py=ty+Math.sin(a)*r+scale*54*impact**2
-         bead(px,py,size,j%4?red:cream,2.5-impact,a)
+         const r=s*(6+spread*(23+frac(j*.7143)*76))
+         const px=tx+Math.cos(a)*r,py=ty+Math.sin(a)*r+s*54*impact**2
+         if(j%5===0)glint(px,py,s*9*fade,a)
+         else drop(px,py,s*(1.3+j%5)*fade,a,1.3+4.1*(1-spread))
        }
      }
    }

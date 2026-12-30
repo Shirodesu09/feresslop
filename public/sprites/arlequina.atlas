@@ -1,0 +1,21 @@
+arlequina.webp
+size: 2048, 2048
+filter: Linear, Linear
+brocade
+  bounds: 4, 4, 640, 1520
+sleeve
+  bounds: 4, 1540, 150, 460
+puff
+  bounds: 850, 1250, 140, 150
+offer
+  bounds: 184, 1540, 426, 380
+repose
+  bounds: 654, 4, 625, 640
+triumph
+  bounds: 1290, 4, 625, 640
+clench
+  bounds: 652, 660, 490, 570
+command
+  bounds: 1152, 660, 636, 570
+gaze
+  bounds: 656, 1250, 170, 122

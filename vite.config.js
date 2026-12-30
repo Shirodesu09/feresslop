@@ -10,7 +10,7 @@ const publicAssets={
   generateBundle(){
     for(const dir of ['audio','sprites']){
       for(const name of readdirSync('public/'+dir)){
-        if(dir==='sprites'&&legacy.test(name))continue
+        if(dir==='sprites'&&(legacy.test(name)||name==='hostess.webp'))continue
         if(dir==='audio'&&(name.endsWith('.wav')||['gallery.mp3','ritual.mp3'].includes(name)))continue
         const fileName=dir+'/'+name
         this.emitFile({type:'asset',fileName,source:readFileSync('public/'+fileName)})
@@ -21,5 +21,11 @@ const publicAssets={
 export default defineConfig({
   plugins:[svelte(),publicAssets],
   optimizeDeps:{entries:['index.html']},
-  build:{copyPublicDir:false,chunkSizeWarningLimit:850}
+  build:{
+    copyPublicDir:false,chunkSizeWarningLimit:850,
+    // Keep the crowd animation data cacheable across game code changes.
+    rollupOptions:{output:{manualChunks(id){
+      if(id.endsWith('/audience/Guests.json'))return 'guests'
+    }}}
+  }
 })

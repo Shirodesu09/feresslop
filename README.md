@@ -1,14 +1,14 @@
-﻿# Masque of Blood
+# Masque of Blood
 
 Double-click **Play Masque of Blood.cmd** on Windows. The launcher selects Python 3.14 with `py -3.14` and opens http://127.0.0.1:5188. Keep the server window open while playing. The preview uses local demo credits.
 
 ## Try the animation controls
 
-Tap the performer while the reels are idle to invite a blood moth. If the moth is already flying, she winks. The next spin takes priority immediately. Hover a symbol or focus it with the keyboard to animate it. Tapping also shows its details. The system's reduced-motion setting suppresses these idle effects.
+Tap the performer while the reels are idle to invite a blood moth. Tap again to call the moth back to her hand. The next spin takes priority immediately. Hover a symbol or focus it with the keyboard to animate it. Tapping also shows its details. The system's reduced-motion setting suppresses these idle effects.
 
 In **Rules → Preview max win**, tap once during the count to show the final amount, then tap anywhere to close it. If the amount has already landed, a single tap closes the screen. **Continue** still works.
 
-The performer uses a weighted PixiJS mesh with a separate drop and hinged moth wings. The suit symbols carry moving ink. The premiums and Wild have blood trails that pool and fall. Movement responds to landings, taps and wins.
+The original portrait uses a PixiJS costume mesh, an arm with fixed bone lengths, an articulated glove and small patches for the brows, eyes and mouth. The suit symbols carry moving ink. The premiums and Wild have blood trails that pool and fall. Movement responds to landings, taps and wins.
 
 ### Recorded reactions
 
@@ -19,9 +19,9 @@ Open a link with the local server running and press **Play**. Replays use record
 - [Two merges on one drop](http://127.0.0.1:5188/?replay=true&mode=base&event=807) and [a 16× merge](http://127.0.0.1:5188/?replay=true&mode=feature&event=3226) demonstrate the timing with several Wilds. Turn Turbo on before pressing Play for a faster version.
 - [Big win](http://127.0.0.1:5188/?replay=true&mode=base&event=4170) shows the performer presenting the award. The Rules menu also has a maximum preview.
 
-Leave the game idle for one full 14-second cycle to see the performer release a moth, turn her wrist and open her fan. Hover the Wild to see its fangs. The premium drips are drawn from trimmed copies of the original prints, and the drop shapes change as the fluid detaches.
+After loading, let the reels rest for ten seconds. Arlequina beckons, closes her hand around the blood drop and releases a moth. Hover the Wild to see its fangs. The premium drips are drawn from trimmed copies of the original prints, and the drop shapes change as the fluid detaches.
 
-See [the motion timeline](docs/performer-motion.md). With the preview running, run `node tests/fusion.mjs`, `node tests/reactions.mjs`, `node tests/idle.mjs` and `node tests/count-skip.mjs` to check the reactions and controls in Edge.
+See [the motion timeline](docs/performer-motion.md). Run `node tests/arlequina.mjs` in Node 24 to check the Spine poses, arm lengths and attachment changes. With the preview running, run `node tests/fusion.mjs`, `node tests/reactions.mjs`, `node tests/idle.mjs` and `node tests/count-skip.mjs` to check the reactions and controls in Edge.
 
 ## Share the math
 
@@ -109,7 +109,7 @@ Use Python 3.14 and Node 24. Run these commands from the project root.
 
 ## The masquerade theatre
 
-The [stage artwork](artwork/stage-prompts.md) is encoded by stage-assets.mjs. The full-body performer uses a weighted PixiJS mesh with separate controls for the head, casting hand, wrist, elbow, torso, hips, knees and skirt. The moving palm anchors the cast. A shared clock drives the arm, splash and contact. The curve varies with destination, merge direction, multiplier and cast order. Spectators move independently behind balcony rails and chair backs. No character animation determines a result. Reduced motion keeps the pose still.
+The [stage artwork](artwork/stage-prompts.md) is encoded by stage-assets.mjs. Arlequina uses a Spine 4.3 skeleton with weighted meshes for her gown, head and glove. The beam travels from her closed fist to her extended fingertips as she casts. A shared clock drives the arm, splash and contact. The curve varies with destination, merge direction, multiplier and cast order. Spectators move independently behind balcony rails and chair backs. No character animation determines a result. Reduced motion keeps the pose still.
 
 The original music and Foley are packaged under public/audio. Base uses velvet, the second visible Scatter switches to breath, Regular uses dance and Super uses court. Feature and Extreme keep the base track running between spins. Naturally triggered Blood Respins switch after the first Wild locks. A third Scatter sustains the tease until the remaining reels land. The organ plays once at bonus entry. The mix responds only to visible contacts and paid events. Run `node tests/audio.mjs` against the local game to verify the actual Web Audio loop transitions and mute recovery. The optional `artwork/score.py` editor takes the original session WAV folder as its argument. The game already includes the edited MP3 assets.
 
@@ -124,3 +124,4 @@ The four original [award emblems](artwork/awards-prompts.md) were produced with 
 See the [release review and remaining device checks](docs/release-pass.md).
 
 The [review snapshot](docs/star-math.md) predates the rebalance. Use the [current weighted figures](math/main/results.json) for this build. [Control specification](docs/slot_ux_spec.json) covers the main states and interaction targets. Inspect the screenshots in tests at 1024×576, 800×450, 400×225 and 425×812. The small desktop popout uses compact pointer controls. Local tests do not establish Studio approval or production wallet compatibility.
+

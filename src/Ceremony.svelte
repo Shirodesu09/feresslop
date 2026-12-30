@@ -1,41 +1,57 @@
-﻿<script lang="ts">
- import {onMount} from 'svelte'
+<script lang="ts">
+ import {onMount,untrack} from 'svelte'
+ import {bloodWash} from './bloodWash'
  let {spins,superMode,quick,playCue,covered,done}:{
    spins:number,superMode:boolean,quick:boolean,
    playCue:(action:'awaken'|'strike'|'reveal'|'depart',superMode:boolean,quick:boolean)=>void,covered:()=>void,done:()=>void
  }=$props()
  let phase=$state(0)
- let reduced=$state(false)
- const scale=$derived(quick?.6:1)
+ const fast=untrack(()=>quick)
+ const scale=fast?.6:1
  onMount(()=>{
-   reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-   const times=[0,550,1100,3100,3950]
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+   const times=[0,550,1100,3100,4020]
    const cues=['awaken','strike','reveal','depart'] as const
    let index=-1,frame=0,switched=false
+   let wash:ReturnType<typeof bloodWash>|undefined
    const start=performance.now()
    function advance(now:number){
      const time=(now-start)/scale
-     if(!switched&&time>=3500){switched=true;covered()}
-     if(time>=times[4]){done();return}
-     const next=reduced?2:time>=times[3]?3:time>=times[2]?2:time>=times[1]?1:0
+     const next=time>=times[3]?3:time>=times[2]?2:time>=times[1]?1:0
      if(index!==next){
-       phase=index=next
-       playCue(cues[next],superMode,quick)
+       index=next
+       phase=next
+       playCue(cues[next],superMode,fast)
+     }
+     if(next===3){
+       wash??=bloodWash(superMode)
+       // A slow frame can skip the hold. Always present one fully opaque
+       // frame before the new board is allowed to show through.
+       if(!switched&&time>=3500){
+         wash.draw(400)
+         switched=true
+         phase=4
+         covered()
+       }else if(time>=times[4]){
+         done()
+         return
+       }else wash.draw(time-times[3])
      }
      frame=requestAnimationFrame(advance)
    }
    if(reduced){
-     phase=2;playCue('reveal',superMode,quick)
-     const timer=setTimeout(done,quick?1450:2600)
+     phase=2;playCue('reveal',superMode,fast)
+     const timer=setTimeout(()=>{covered();done()},fast?1450:2600)
      return ()=>clearTimeout(timer)
    }
    advance(start)
-   return ()=>cancelAnimationFrame(frame)
+   return ()=>{cancelAnimationFrame(frame);wash?.destroy()}
  })
 </script>
 
-<div class={['ceremony',{royal:superMode,breaking:phase===3}]} data-phase={phase} style:--pace={scale}
+<div class={['ceremony',{royal:superMode,breaking:phase>=3}]} data-phase={phase} style:--pace={scale}
  role="status" aria-label={(superMode?'Super':'Regular')+' bonus, '+spins+' free spins with sticky Wilds'+(superMode?', remove low symbols':'')}>
+ {#if phase<4}
  {#if phase>=1}
    <div class="fallout" aria-hidden="true">
      {#each Array(28) as _,i}
@@ -53,12 +69,6 @@
      <div class="tier">{superMode?'Super':'Regular'} Bonus</div>
    {/if}
  </div>
- {#if phase===3}
-   <div class="wash" aria-hidden="true">
-    {#each Array(17) as _,i}
-      <div style:--delay={((i*37)%9)*12+'ms'} style:--turn={i%2?'-3deg':'3deg'}></div>
-    {/each}
-   </div>
  {/if}
 </div>
 <style>
@@ -79,15 +89,10 @@
  .fallout i:nth-child(3n){background:#fc001a}
  @keyframes scatter{0%{transform:scale(.1);opacity:0}26%{opacity:1;transform:translate(calc(var(--x)*.7),-10cqw) rotate(98deg)}100%{opacity:0;transform:translate(var(--x),32cqw) rotate(340deg)}}
  .ceremony:not(.breaking){mask-image:radial-gradient(ellipse 48% 58% at 52% 40%,black 65%,transparent 96%)}
- .wash{position:absolute;inset:-10%;display:flex;filter:drop-shadow(0 -4px 0 var(--cream))}
- .wash div{position:relative;flex:1}
- .wash div:before{content:'';position:absolute;inset:-35% -65%;background:var(--red);border-radius:55% 50% 44% 43%;animation:flood calc(.72s * var(--pace)) cubic-bezier(.53,.03,.53,.93) calc(var(--delay)*var(--pace)) both}
- .breaking .emblem,.breaking .fallout,.breaking:before{animation:close calc(.25s * var(--pace)) calc(.32s * var(--pace)) both}
+ .ceremony[data-phase="4"]:before{display:none}
  @keyframes veil{from{opacity:0}}
  @keyframes stamp{0%{opacity:0;transform:scale(.23) rotate(12deg);clip-path:circle(8%)}70%{transform:scale(1.05) rotate(-2deg);clip-path:circle(80%)}100%{transform:none;clip-path:circle(80%)}}
  @keyframes number{from{transform:scale(2.6) rotate(10deg);opacity:0}}
- @keyframes close{to{opacity:0}}
- @keyframes flood{from{transform:translateY(-110%) rotate(var(--turn))}to{transform:translateY(110%) rotate(var(--turn))}}
  @media(orientation:portrait){.emblem{width:98cqw;top:44%;left:50%}.tier{font-size:6cqw}.numbers span{font-size:4.2cqw}}
  @media(orientation:portrait){.ceremony:not(.breaking){mask-image:linear-gradient(transparent 6%,black 26% 61%,transparent 75%)}}
  @media(prefers-reduced-motion:reduce){.fallout{opacity:.65}}

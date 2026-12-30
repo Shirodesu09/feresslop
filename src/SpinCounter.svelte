@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
   let {remaining, tier, removed}: {
     remaining: number
     removed: number
@@ -11,6 +11,28 @@
   <div class="layout">
     <div class="tier">{tier}</div>
     <div class="figure">
+      <svg class="plaque" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="counter-rim" x1=".1" y1="0" x2=".32" y2="1">
+            <stop stop-color="#ffeac2"/><stop offset=".23" stop-color="#ad6731"/>
+            <stop offset=".54" stop-color="#f0c278"/><stop offset=".78" stop-color="#8a421e"/>
+            <stop offset="1" stop-color="#ffd993"/>
+          </linearGradient>
+          <linearGradient id="counter-wine" x2="0" y2="1">
+            <stop stop-color="#6d1023"/><stop offset=".41" stop-color="#30040e"/>
+            <stop offset=".78" stop-color="#15080b"/><stop offset="1" stop-color="#490915"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 4Q123 12 175 9Q177 23 192 24L190 41 198 50 190 59 192 76Q177 77 175 91Q123 88 100 96Q77 88 25 91Q23 77 8 76L10 59 2 50 10 41 8 24Q23 23 25 9Q77 12 100 4Z" stroke="#150408" stroke-width="7"/>
+        <path d="M100 4Q123 12 175 9Q177 23 192 24L190 41 198 50 190 59 192 76Q177 77 175 91Q123 88 100 96Q77 88 25 91Q23 77 8 76L10 59 2 50 10 41 8 24Q23 23 25 9Q77 12 100 4Z" fill="url(#counter-wine)" stroke="url(#counter-rim)" stroke-width="3"/>
+        {#each [false,true] as reverse}
+          <g transform={reverse?'translate(0 100) scale(1 -1)':''}>
+            <path d="M14 44L14 28Q25 26 29 15Q76 18 100 9Q124 18 171 15Q175 26 186 28V44" stroke="#e0ae68" stroke-width="1.5" fill="none"/>
+            <path d="M70 10Q81 8 85 4L91 5 100 0 109 5 115 4Q119 8 130 10L108 9 100 15 92 9Z" fill="url(#counter-rim)" stroke="#350806"/>
+            <path d="M100 2L106 7 100 12 94 7Z" fill="#f7112a" stroke="#59030c"/>
+          </g>
+        {/each}
+      </svg>
       {#if remaining===0}
         <span class="last">Final spin</span>
       {:else}
@@ -32,64 +54,29 @@
 </div>
 
 <style>
-  .tracker {width:100%;height:100%;container-type:size}
-  .layout {
-    display:grid;
-    width:100%;height:100%;
+  .tracker{width:100%;height:100%;container-type:size}
+  .layout{
+    display:grid;width:100%;height:100%;
     grid-template-areas:"tier" "figure" "boost";
     grid-template-columns:100%;
     grid-template-rows:16% 52% 32%;
     align-items:center;
-    font:900 8cqw/1 var(--display);
-    font-variant-numeric:tabular-nums;
-    text-align:center;
-    text-transform:uppercase;
-    color:var(--cream);
-    text-shadow:0 .06em .07em black;
-    -webkit-text-stroke:.12em black;
-    paint-order:stroke fill;
+    font:800 8cqw/1 var(--display);font-variant-numeric:tabular-nums;
+    text-align:center;text-transform:uppercase;
+    color:#fff1d4;text-shadow:0 .09em .13em #070205;
   }
-  .tier {
-    grid-area:tier;
-    font-size:10.5cqw;
-    letter-spacing:.025em;
-    white-space:nowrap;
-  }
-  .figure {
-    grid-area:figure;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:5cqw;
-    transform:rotate(-4deg);
-  }
-  strong {
-    font:italic 900 50cqw/.85 var(--display);
-    letter-spacing:.02em;
-    -webkit-text-stroke:.09em #000;
-    animation:stamp .23s cubic-bezier(.18,.7,.2,1);
-  }
-  .figure span {
-    position:relative;
-    isolation:isolate;
-    color:#050505;
-    -webkit-text-stroke:0;
-    text-shadow:none;
-    font:italic 900 16cqw/.83 var(--display);
-    padding:4cqw 3cqw;
-  }
-  .figure .last {font-size:19cqw;line-height:1;white-space:nowrap;padding-inline:7cqw}
-  .figure span::before {
-    content:"";position:absolute;inset:0 -1.6cqw;
-    z-index:-1;
-    background:var(--red);
-    clip-path:polygon(4% 11%,16% 8%,10% 5%,64% 3%,59% 5%,98% 0,93% 14%,100% 11%,94% 29%,96% 25%,95% 58%,99% 55%,93% 84%,99% 82%,90% 93%,55% 97%,59% 94%,0 100%,6% 84%,0 86%,4% 70%,0 73%,4% 51%,1% 55%,5% 26%,1% 26%);
-  }
-  .boost {grid-area:boost;display:flex;align-items:center;justify-content:center;gap:5cqw;transform:rotate(-4deg)}
-  .boost i {width:16cqw;aspect-ratio:1;position:relative;animation:stamp .38s ease-out}
-  .boost i::after{content:'';position:absolute;top:40%;width:128%;height:17%;left:-14%;background:#ff1427;box-shadow:0 0 2cqw #000;transform:rotate(-37deg)}
-  .boost span {font-size:10cqw;white-space:nowrap}
-  @keyframes stamp {from {transform:scale(1.1) rotate(-3deg)}}
-  @container (max-width:150px) {.tier {font-size:12.5cqw}}
-  @media (prefers-reduced-motion:reduce) {strong {animation:none}}
+  .tier,.boost{white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.17em #0c0406}
+  .tier{grid-area:tier;font-size:10.5cqw;letter-spacing:.045em;color:#ffdaa0}
+  .figure{position:relative;isolation:isolate;grid-area:figure;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:4cqw}
+  .plaque{position:absolute;inset:2% 0;width:100%;height:96%;z-index:-1;filter:drop-shadow(0 1cqw 2cqw #000);overflow:visible}
+  strong{font:900 min(43cqw,46cqh)/.84 var(--display);letter-spacing:-.035em;animation:stamp .23s cubic-bezier(.18,.7,.2,1)}
+  .figure span{font:800 min(13cqw,15cqh)/.92 var(--display);letter-spacing:.018em;color:#ffd89a}
+  .figure .last{font:900 17.5cqw/1 var(--display);white-space:nowrap;color:#fff0cc}
+  .boost{grid-area:boost;display:flex;align-items:center;justify-content:center;gap:5cqw}
+  .boost i{width:16cqw;aspect-ratio:1;position:relative;animation:stamp .38s ease-out}
+  .boost i::after{content:'';position:absolute;top:43%;width:124%;height:12%;left:-12%;background:linear-gradient(#ff6262,#e90a28);box-shadow:0 0 2cqw #000;transform:rotate(-37deg)}
+  .boost span{font-size:10cqw;letter-spacing:.04em}
+  @keyframes stamp{from{transform:scale(1.1)}}
+  @container (max-width:150px){.tier{font-size:11cqw}}
+  @media(prefers-reduced-motion:reduce){strong,.boost i{animation:none}}
 </style>

@@ -7,7 +7,7 @@
  </div>
 </div>
 <style>
- .marquee{pointer-events:none;position:absolute;right:.45%;top:15%;width:14.45%;height:24%;display:grid;place-items:center;transition:opacity .45s,transform .6s}
+ .marquee{pointer-events:none;position:absolute;right:4.25%;top:9.4%;width:15.1%;height:19%;display:grid;place-items:center;transition:opacity .45s,transform .6s}
  .marquee:before{content:'';position:absolute;inset:-26% -18%;background:radial-gradient(ellipse closest-side,#180c09e8,#160506aa 49%,transparent);pointer-events:none}
  .emblem-art{position:relative;width:100%}
  img{width:100%;display:block;filter:drop-shadow(0 3px 2px black) drop-shadow(0 0 10px #67000b99)}
@@ -21,6 +21,6 @@
  @media(prefers-reduced-motion:reduce){.gold,i{display:none}}
  :global(.bonus) .marquee,:global(.entering) .marquee{opacity:0;transform:translateY(-4%)}
  @media(orientation:portrait){
-   .marquee{width:min(45vw,26dvh);right:4%;height:22%;top:9.3%}
+   .marquee{width:min(41vw,24dvh);right:6.5%;height:20%;top:9.5%}
  }
 </style>

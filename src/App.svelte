@@ -540,11 +540,6 @@
      {/if}
    </header>
    <div class="board">
-     {#each [3,4,4,4,3] as rows,c}
-       <div class={['reel',{short:rows===3}]} style:left={c*20+'%'}>
-         {#each Array(rows-1) as _,j}<div class="line" style:top={(j+1)*100/rows+'%'}></div>{/each}
-       </div>
-     {/each}
      <div class="canvas" bind:this={host}></div>
      {#if tense>=0}
        {#key tense}<div class={['anticipation',{short:tense===0||tense===4}]} data-reel={tense+1} style:left={tense*20+'%'}></div>{/key}

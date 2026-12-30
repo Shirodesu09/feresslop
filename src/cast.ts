@@ -1,5 +1,9 @@
 ﻿import {cells} from './board'
 
+// Canvas and WebGL have independent RAF callbacks. Whichever runs first
+// samples the hand once for both renderers at the same browser timestamp.
+export const samplePerformer=new WeakMap<HTMLElement,(now:number)=>void>()
+
 export type Cast={
   cell:number,variant:number,power:number,side:number,
   started:number,duration:number,seal:boolean,merge:boolean

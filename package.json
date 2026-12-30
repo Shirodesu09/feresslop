@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@esotericsoftware/spine-pixi-v8": "4.3.17",
     "@fontsource/barlow-condensed": "^6.0.0",
     "@fontsource/cinzel": "^6.0.0",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
@@ -16,6 +17,10 @@
     "build": "vite build",
     "start": "python preview.py",
     "check": "svelte-check --tsconfig ./tsconfig.json --config ./vite.config.js",
-    "art": "node encode.mjs"
+    "art": "npm run props && npm run audience && node encode.mjs",
+    "rig": "node artwork/arlequina/rig.mjs",
+    "rehearsal": "node artwork/arlequina/preview.mjs",
+    "props": "node artwork/reliquary/rig.mjs",
+    "audience": "node artwork/audience/pack.mjs"
   }
 }

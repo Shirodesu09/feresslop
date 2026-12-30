@@ -1,7 +1,12 @@
-﻿# Masque of Ink · Theatre art
+# Masque of Blood · Theatre art
 
-Built-in imagegen. Original art, no reference footage used as input.
+## opera-house.png
 
+Current background. Created with image generation using the previous theatre for the camera and the Arlequina rehearsal for color and materials. View from the stage of a gothic Venetian opera house, with ruby velvet swags, gilded bat wings and harlequin diamonds, moonlit blue lancet windows, two tiers of curved boxes, candle sconces, banks of red seats and a reflective dark stage. Keep the seats empty for the animated masks.
+
+The stage encoder writes this painting to `public/sprites/auditorium.webp`. The SVG in `src/Spectators.svelte` seats the original 35 guests, clips their silhouettes at the new railings and aligns the animated flames to the sconces. Coordinates use a 720 × 405 view box. Run `node tests/auditorium.mjs` with the preview running to check normal and Super modes.
+
+## Previous artwork
 ## stage-0.png
 
 Original gothic masquerade theatre game artwork, bold graphic novel woodcut ink illustration, hand-inked pulp horror opera, dramatic jagged silhouettes, halftone, expressive tapering strokes, rich textured black shadows, warm bone ivory, very limited red accents. No words, letters, numbers, logos, reels, symbols, interface or borders. Widescreen 16:9 full bleed theatre environment seen from center stage looking out over the auditorium. Almost all dark charcoal black with detailed bone white etched highlights, dark wine velvet and splashes of crimson. A grand abandoned theatrical auditorium, sweeping stacked rows of curving ornate rococo opera boxes and balconies on BOTH sides receding to a dark central vanishing point. A great gothic chandelier hangs under cracked painted ceiling center at top. Dim candle sconces, torn harlequin patterned velvet banners, empty red seats, railing carvings, gilt skulls, thin red haze, wooden stage floor, torn blank posters. The leftmost and rightmost quarters have especially beautiful rich detail of the side balconies and seats. Center dark quiet for overlaying gameplay. No people. Dramatic depths, silhouette-rich environment with subtle atmospheric perspective, no bright central light. No foreground curtains.
@@ -17,3 +22,4 @@ Original gothic masquerade theatre game artwork, bold graphic novel woodcut ink 
 ## stage-3.png
 
 Original gothic masquerade theatre game artwork, bold graphic novel woodcut ink illustration, hand-inked pulp horror opera, dramatic jagged silhouettes, halftone, expressive tapering strokes, rich textured black shadows, warm bone ivory, very limited red accents. No words, letters, numbers, logos, reels, symbols, interface or borders. One long row of anonymous ghostly masked spectators as a single transparent cutout asset in widescreen 3:1 ratio. 11 different stylized sinister theatre goers wearing distinct ivory grotesque domino and Venetian masks with small red eye slits and black cloaks, feathers, top hats, beaks and horns. Heads, hats and shoulders only. All facing forward, peering out from dark. They are all standing in one long horizontal line touching shoulders. A black ragged lower edge ending in dripping ink. Transparent above and below and around, no environment, no railing. Each face should read tiny. Black clothing, ivory masks, very few red details.
+

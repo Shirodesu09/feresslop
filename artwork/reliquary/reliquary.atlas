@@ -1,0 +1,11 @@
+reliquary.webp
+size: 1254, 1254
+filter: MipMapLinearLinear, Linear
+forewing
+  bounds: 47, 9, 556, 586
+train
+  bounds: 67, 641, 458, 598
+deathshead
+  bounds: 680, 10, 522, 574
+garnet
+  bounds: 761, 631, 360, 608

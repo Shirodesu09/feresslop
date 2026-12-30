@@ -1,0 +1,75 @@
+guests.webp
+size: 1368, 1368
+filter: Linear, Linear
+capriccio
+  bounds: 2, 2, 224, 224
+lament
+  bounds: 230, 2, 224, 224
+pierrot
+  bounds: 458, 2, 224, 224
+hart
+  bounds: 686, 2, 224, 224
+pontiff
+  bounds: 914, 2, 224, 224
+silk
+  bounds: 1142, 2, 224, 224
+tragedy
+  bounds: 2, 230, 224, 224
+hare
+  bounds: 230, 230, 224, 224
+surgeon
+  bounds: 458, 230, 224, 224
+fool
+  bounds: 686, 230, 224, 224
+corvid
+  bounds: 914, 230, 224, 224
+rosalia
+  bounds: 1142, 230, 224, 224
+abbess
+  bounds: 2, 458, 224, 224
+nocturne
+  bounds: 230, 458, 224, 224
+bloodrose
+  bounds: 458, 458, 224, 224
+cheshire
+  bounds: 686, 458, 224, 224
+faun
+  bounds: 914, 458, 224, 224
+asp
+  bounds: 1142, 458, 224, 224
+voivode
+  bounds: 2, 686, 224, 224
+admiral
+  bounds: 230, 686, 224, 224
+eclipse
+  bounds: 458, 686, 224, 224
+wolf
+  bounds: 686, 686, 224, 224
+boar
+  bounds: 914, 686, 224, 224
+cardinal
+  bounds: 1142, 686, 224, 224
+comedy
+  bounds: 2, 914, 224, 224
+harpy
+  bounds: 230, 914, 224, 224
+regent
+  bounds: 458, 914, 224, 224
+grin
+  bounds: 686, 914, 224, 224
+swan
+  bounds: 914, 914, 224, 224
+vixen
+  bounds: 1142, 914, 224, 224
+billy
+  bounds: 2, 1142, 224, 224
+corsair
+  bounds: 230, 1142, 224, 224
+porcelain
+  bounds: 458, 1142, 224, 224
+solstice
+  bounds: 686, 1142, 224, 224
+sentinel
+  bounds: 914, 1142, 224, 224
+ember
+  bounds: 1142, 1142, 64, 36

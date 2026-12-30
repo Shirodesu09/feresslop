@@ -1,76 +1,150 @@
-﻿<script lang="ts">
- // Stroke the 700 × 460 reel aperture once. Each run has a slightly different
- // width, a dry outer edge and sparse cutouts in the painted surface.
- const corners=[
-   [121,54],[128,5],[136,-3],[263,-2],[412,-3],[562,-3],[570,4],[582,52],
-   [589,54],[693,54],[704,71],[703,194],[704,297],[703,393],[692,407],
-   [580,406],[574,411],[566,454],[560,463],[408,462],[289,463],[135,463],
-   [128,456],[121,413],[114,407],[9,408],[-4,396],[-3,273],[-4,177],
-   [-3,75],[8,54]
- ]
- const rim='M'+corners.join('L')+'Z'
- const separators=[[140,2,456],[280,2,456],[420,2,456],[560,2,456]]
- const line=(x:number,y:number)=>x.toFixed(1)+' '+y.toFixed(1)
- function stroke([x,y]:number[],[endX,endY]:number[],index:number){
-   const length=Math.hypot(endX-x,endY-y)
-   const angle=Math.atan2(endY-y,endX-x)*180/Math.PI
-   let bristles='',scuffs='',flecks=''
-   for(let i=0;i<length;i+=3){
-     const n=index*367+i
-     const side=n%2===0?-1:1
-     const tip=side*(3.4+((n*11)%17)*.13)
-     const w=.42+(n*23%13)*.12
-     const span=1+(n*19%15)
-     bristles+='M'+line(i,tip)+'l'+line(span,w*.36)+'l'+line(1-span,-w*side)+'Z'
-     if(n%5<2){
-       const y0=side*((n*31)%23)*.175
-       scuffs+='M'+line(i,y0)+'l'+line(.4,-w*.69)+'l'+line(1+span*.28,w*.35)+'Z'
-     }
-     if(n%7<3){
-       flecks+='M'+line(i,tip+side*((n*47)%19)*.18)+'l'+line(w,.2)+'l'+line(-w*.55,w)+'Z'
-     }
-   }
-   return {transform:'translate('+x+' '+y+') rotate('+angle+')',bristles,scuffs,flecks}
- }
- const strokes=corners.map((point,i)=>stroke(point,corners[(i+1)%corners.length],i))
+<script lang="ts">
+ // Mirror the shoulders around the 700 × 460 aperture. The same contour
+ // closes the black backing behind the canvas and guides every metal rail.
+ const rim='M141 -3H559L570 7 578 43Q580 54 591 54H690L704 68V392L690 406H591Q580 406 578 417L570 453 559 463H141L130 453 122 417Q120 406 109 406H10L-4 392V68L10 54H109Q120 54 122 43L130 7Z'
+ const ends=['','translate(0 460) scale(1 -1)']
+ const sides=['','translate(700 0) scale(-1 1)']
 </script>
 
-<svg class="frame" viewBox="0 0 700 460" preserveAspectRatio="none" aria-hidden="true" fill="#fff5e5">
- <g fill="none" stroke-linejoin="round">
-   <path d={rim} stroke="#050303" stroke-width="10"/>
-   <path d={rim} stroke="#fff5e5" stroke-width="6.6"/>
-   {#each separators as [x,top,bottom],i}
-     <path d={'M'+x+' '+top+'q'+(i%2?-.8:.7)+' 113 0 225T'+x+' '+bottom} stroke="#fff7ed" stroke-width="2.1"/>
-   {/each}
+<svg class="backing" viewBox="0 0 700 460" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+   <linearGradient id="reel-velvet" x1="0" y1="0" x2="0" y2="1">
+     <stop stop-color="var(--upper)"/>
+     <stop offset=".45" stop-color="#0b0609"/>
+     <stop offset="1" stop-color="var(--lower)"/>
+   </linearGradient>
+ </defs>
+ <path d={rim} fill="url(#reel-velvet)"/>
+</svg>
+
+<svg class="frame" viewBox="0 0 700 460" preserveAspectRatio="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+   <linearGradient id="cast-gold" gradientUnits="userSpaceOnUse" x1="-12" y1="51" x2="98" y2="174" spreadMethod="reflect">
+     <stop stop-color="#ffedb3"/><stop offset=".14" stop-color="#cf9354"/>
+     <stop offset=".37" stop-color="#92512b"/><stop offset=".55" stop-color="#deab63"/>
+     <stop offset=".67" stop-color="#ffedb0"/><stop offset=".8" stop-color="#dda451"/>
+     <stop offset="1" stop-color="#a86534"/>
+   </linearGradient>
+   <linearGradient id="frame-leaf" x2=".35" y2="1">
+     <stop stop-color="#fff3ce"/><stop offset=".33" stop-color="#dc9d50"/>
+     <stop offset=".6" stop-color="#80401c"/><stop offset=".83" stop-color="#eac479"/>
+     <stop offset="1" stop-color="#915329"/>
+   </linearGradient>
+   <linearGradient id="frame-ivory" x2="0" y2="1">
+     <stop stop-color="#ffda93"/><stop offset=".19" stop-color="#fff6de"/>
+     <stop offset=".49" stop-color="#c39265"/><stop offset=".79" stop-color="#f7e1b8"/>
+     <stop offset="1" stop-color="#eeb868"/>
+   </linearGradient>
+   <radialGradient id="frame-ruby" cx=".4" cy=".3" r=".75">
+     <stop stop-color="#ff7360"/><stop offset=".28" stop-color="#ff0925"/>
+     <stop offset=".74" stop-color="#960018"/><stop offset="1" stop-color="#370009"/>
+   </radialGradient>
+ </defs>
+
+ <!-- Dark keyline, gilded bevel, recessed enamel and a milled centre. -->
+ <g fill="none">
+   <path d={rim} stroke="#070205" stroke-width="15"/>
+   <path d={rim} stroke="url(#cast-gold)" stroke-width="12.3"/>
+   <path d={rim} stroke="#38160c" stroke-width="9.3"/>
+   <path d={rim} stroke="url(#frame-ivory)" stroke-width="7.1"/>
+   <path d={rim} stroke="#431a0b" stroke-width="5.5"/>
+   <path d={rim} stroke="#1b0809" stroke-width="3.6"/>
+   <path d={rim} stroke="url(#cast-gold)" stroke-width="2.3" stroke-dasharray=".65 4.8"/>
  </g>
- {#each strokes as brush}
-   <g transform={brush.transform}>
-     <path d={brush.bristles}/>
-     <path d={brush.flecks}/>
-     <path d={brush.scuffs} fill="#090603"/>
+
+ <defs>
+   <!-- A faceted garnet in a lozenge setting. -->
+   <g id="frame-garnet">
+     <path d="M0 -13Q3 -6 9 0Q3 6 0 13Q-3 6 -9 0Q-3 -6 0 -13Z" fill="url(#frame-leaf)" stroke="#1a0604" stroke-width="1.7"/>
+     <path d="M0 -9 5.7 0 0 9 -5.7 0Z" fill="url(#frame-ruby)" stroke="#4a0a07" stroke-width="1.4"/>
+     <path d="M0 -7.5 -4 0 -1 -3Z" fill="#ffe9bb"/>
+     <path d="M4 0 0 7.5 1 3Z" fill="#ff5a47"/>
+   </g>
+   <!-- Mirrored acanthus scrolls carved into the shoulder of the box. -->
+   <g id="frame-scroll">
+     <path d="M2 5C13 0 15 -12 29 -10Q39 -9 48 -3Q34 -6 28 -1Q22 5 10 4L3 8Z"
+       fill="#290b09" stroke="#140604" stroke-width="3"/>
+     <path d="M2 5C13 0 15 -12 29 -10Q39 -9 48 -3Q34 -6 28 -1Q22 5 10 4L3 8Z"
+       fill="#240a06" stroke="url(#frame-leaf)" stroke-width="1.6"/>
+     <path d="M4 5C11 2 17 -8 24 -7C29 -7 29 0 24 1Q19 2 20 -3Q21 0 24 -1C27 -3 23 -7 18 -2Q12 5 4 5ZM29 -7Q35 -8 42 -5Q34 -6 29 -3Z" fill="url(#frame-leaf)"/>
+     <path d="M7 1C22 -15 10 -18 9 -11Q8 -8 13 -9C8 -3 3 -10 8 -15Q15 -21 18 -13Q20 -7 7 1Z"
+       fill="url(#frame-leaf)" stroke="#3c190e" stroke-width=".7"/>
+     <path d="M5 1Q6 -7 1 -15Q-2 -5 5 1Z" fill="url(#frame-leaf)" stroke="#310e06"/>
+   </g>
+   <g id="frame-pin">
+     <path d="M-6 1L-3 10 0 21 3 10 6 1Z" stroke="#250d09" fill="url(#frame-leaf)" stroke-width="1.3"/>
+     <path d="M0 3L2 8 0 14 -2 8Z" fill="#410c0a"/>
+     <path d="M-4 2H4" stroke="#ffedbb" stroke-width="1.5"/>
+   </g>
+   <g id="frame-corner">
+     <path d="M-9 98Q-7 65 -18 47Q2 58 35 49Q6 55 4 76Q1 89 -9 98Z"
+       fill="#19090a" stroke="#0b0304" stroke-width="2"/>
+     <path d="M-9 98Q-7 65 -18 47Q2 58 35 49Q6 55 4 76Q1 89 -9 98Z"
+       fill="none" stroke="url(#frame-leaf)" stroke-width="1.8"/>
+     <path d="M-14 51Q2 62 25 53Q6 54 -2 72L-8 91Q-5 62 -14 51Z"
+       fill="url(#frame-leaf)" stroke="#9e5b29" stroke-width=".8"/>
+     <path d="M6 74C1 67 14 55 20 62C24 67 17 71 15 66C21 66 15 58 10 67Q8 71 6 74Z"
+       fill="url(#frame-leaf)" stroke="#1b0605"/>
+     <use href="#frame-garnet" transform="translate(-3 63) rotate(-36) scale(.82)"/>
+   </g>
+   <g id="frame-shoulder">
+     <use href="#frame-scroll" transform="translate(121 53) scale(-.97 1)"/>
+     <use href="#frame-scroll" transform="translate(121 53) rotate(-77) scale(.86 .82)"/>
+     <use href="#frame-garnet" transform="translate(120 52) rotate(43)"/>
+   </g>
+   <g id="frame-pendant">
+     <path d="M-15 -1Q-5 -4 -2 2C0 8 -3 10 -2 17C-1 24 -7 28 -6 34C-5 42 6 41 6 34C6 29 1 25 1 18C1 8 2 5 5 4C7 4 9 4 10 7C11 10 8 13 11 15C16 16 13 10 13 8Q12 3 20 -1Q9 3 3 -1Q-4 -5 -15 -1Z"
+       fill="url(#frame-ruby)" stroke="#37010d" stroke-width="1.2"/>
+     <path d="M-2 27Q-7 33 -3 36L-3 32ZM-2 3Q-1 8 -2 13Q1 5 -2 3Z" fill="#ffe6bf"/>
+   </g>
+ </defs>
+
+ {#each [140,280,420,560] as x}
+   <path d={'M'+x+' 1v458'} stroke="#4e2b21" stroke-width="3"/>
+   <!-- Give the gradient a finite width even on a perfectly vertical shaft. -->
+   <rect x={x-.77} y="1" width="1.54" height="458" fill="url(#frame-ivory)"/>
+ {/each}
+
+ {#each ends as end}
+   <g transform={end}>
+     {#each [140,280,420,560] as x}
+       <use href="#frame-pin" x={x}/>
+     {/each}
+     {#each sides as side}
+       <g transform={side}>
+         <use href="#frame-corner"/>
+         <use href="#frame-shoulder"/>
+         <use href="#frame-scroll" transform="translate(350 -3) scale(.94 .64)"/>
+         {#each [210,490] as x}
+           <!-- One alternating half of each engraved diamond chain. -->
+           <path d={'M'+(x-21)+' -3l9 -3 4 3 -4 3Z'} fill="url(#frame-leaf)" stroke="#44210d"/>
+         {/each}
+       </g>
+     {/each}
+     {#each [210,490] as x}
+       <path d={'M'+x+' -8l5 5 -5 5 -5 -5Z'} fill="#270d0b" stroke="#e8ba68" stroke-width="1.1"/>
+     {/each}
+     <use href="#frame-garnet" transform="translate(350 -3) scale(1.1 .94)"/>
    </g>
  {/each}
- <!-- Long bristles where the brush lifted and doubled back. -->
- <path d="M132 -8L168 -8 143 -7 125 2ZM232 -8L313 -9 350 -7 282 -6ZM293 -10L306 -10 309 -9 285 -9ZM407 -8L484 -7 444 -6ZM531 -9L557 -8 569 -3 551 -7ZM-8 110L-7 171 -10 187ZM-8 208L-10 288 -8 262ZM710 118L708 193 707 151ZM709 332L710 369 708 395ZM19 414L86 412 55 414ZM181 469L288 468 244 470 209 469ZM409 468L501 470 530 469 466 468ZM549 467L562 468 571 461 566 468Z"/>
- <path fill="#090603" d="M147 -4L188 -5 205 -4 178 -4ZM228 -1L347 -1 279 -2ZM456 0L492 -2 553 -1ZM-4 138L-4 177 -6 156ZM701 223L702 275 703 220ZM177 461L195 462 254 461ZM334 464L366 462 392 463ZM466 461L560 461 499 462Z"/>
- <g fill="#ff0014">
-   <!-- Ink catches on the upper shoulders just outside the first and last columns. -->
-   <path d="M102 57Q118 56 121 52L126 37Q123 50 130 53Q135 54 134 61L135 75C136 81 130 82 130 75Q132 55 125 56L118 57Q113 57 114 63C115 68 110 68 111 63Q112 56 102 57Z"/>
-   <path d="M576 38L582 50Q583 55 594 57Q585 56 587 72C588 81 581 81 583 72C585 57 580 57 579 54ZM699 65L701 88 697 71Z"/>
-   <!-- Lower paint pools stay on the projecting shelves, clear of the HUD. -->
-   <path d="M6 408L15 410Q19 408 21 412L24 411Q25 416 28 411L33 413Q34 409 39 411C42 413 45 406 52 408Q43 411 44 421C44 426 40 425 41 421Q42 414 39 414C34 414 36 440 38 451C40 464 29 464 31 452Q35 418 31 417Q28 416 29 431C30 439 25 439 26 431C28 417 23 413 22 422C22 425 18 425 19 421Q21 412 14 413Z"/>
-   <path d="M651 408Q660 409 665 411L668 409 671 410Q674 416 678 410Q682 412 684 409Q689 412 696 406C686 414 694 427 689 428S691 414 684 415Q679 414 682 441C684 449 687 462 681 464C676 466 674 458 676 448Q680 417 675 416C672 415 674 424 671 424S672 415 667 415Q663 415 664 432C666 440 658 440 660 431Q664 411 654 410Z"/>
-   <path d="M126 42L127 34 127 41ZM8 413L11 413 10 415ZM14 416L16 416 15 419ZM19 408L21 407 20 410ZM34 411L36 406 37 410ZM662 408L665 406 664 410ZM681 409L682 406 683 409ZM692 413L694 411 693 415Z"/>
- </g>
- <path fill="#fff4e6" d="M131 76l1-3 .4 4ZM32 455l1-4 .5 6ZM27 433l.6-2 .4 2ZM584 76l.4-3 .4 3ZM677 457l1-4 .4 6ZM661 434l1-3 .2 4Z"/>
- {#each [34,679] as x,i}
-   <g transform={'translate('+x+' '+(i?459:455)+')'}>
-     <path class="run" style:animation-delay={i?'-3.7s':'0s'} fill="#ff0014"
-       d="M-2 -5Q-1 1 -3 6C-8 17 8 17 3 6Q1 1 2 -5Z"/>
+ {#each sides as side,i}
+   <g transform={side}>
+     <use href="#frame-scroll" transform="translate(-4 230) rotate(-90) scale(.96 .7)"/>
+     <use href="#frame-scroll" transform="translate(-4 230) rotate(-90) scale(-.96 .7)"/>
+     <use href="#frame-garnet" transform="translate(-4 230) scale(1.08 1.15)"/>
+     <g transform="translate(48 410)">
+       <use href="#frame-pendant"/>
+       <g transform="translate(0 37)">
+         <path class="run" style:animation-delay={i?'-3.7s':'0s'} fill="url(#frame-ruby)"
+           d="M-2 -5Q-1 1 -3 6C-8 17 8 17 3 6Q1 1 2 -5Z"/>
+       </g>
+     </g>
    </g>
  {/each}
 </svg>
 <style>
+ .backing{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;--upper:#060305;--lower:#040304}
+ :global(.free) .backing{--upper:#1b0006;--lower:#220106}
  .run{transform-origin:0 0;animation:drip 7.6s ease-in infinite}
  @keyframes drip{
    0%,42%{transform:scale(.2,.04);opacity:0}
