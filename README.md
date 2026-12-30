@@ -8,7 +8,7 @@ Tap the performer while the reels are idle to invite a blood moth. Tap again to 
 
 In **Rules → Preview max win**, tap once during the count to show the final amount, then tap anywhere to close it. If the amount has already landed, a single tap closes the screen. **Continue** still works.
 
-The original portrait uses a PixiJS costume mesh, an arm with fixed bone lengths, an articulated glove and small patches for the brows, eyes and mouth. The suit symbols carry moving ink. The premiums and Wild have blood trails that pool and fall. Movement responds to landings, taps and wins.
+The reel symbols have liquid interiors. The surface responds to reel landings, inspections and wins. The butterfly uses four Spine wing joints and the liquid follows its moving wing gems. The masks have separate eye, jaw and cheek motion.
 
 ### Recorded reactions
 
@@ -19,7 +19,7 @@ Open a link with the local server running and press **Play**. Replays use record
 - [Two merges on one drop](http://127.0.0.1:5188/?replay=true&mode=base&event=807) and [a 16× merge](http://127.0.0.1:5188/?replay=true&mode=feature&event=3226) demonstrate the timing with several Wilds. Turn Turbo on before pressing Play for a faster version.
 - [Big win](http://127.0.0.1:5188/?replay=true&mode=base&event=4170) shows the performer presenting the award. The Rules menu also has a maximum preview.
 
-After loading, let the reels rest for ten seconds. Arlequina beckons, closes her hand around the blood drop and releases a moth. Hover the Wild to see its fangs. The premium drips are drawn from trimmed copies of the original prints, and the drop shapes change as the fluid detaches.
+After loading, let the reels rest for ten seconds. Arlequina beckons, closes her hand around the blood drop and releases a moth. Hover the Wild to see its fangs. For the Regular and Super reveals, open the [Regular trigger](http://127.0.0.1:5188/?replay=true&mode=base&event=10) or [Super trigger](http://127.0.0.1:5188/?replay=true&mode=base&event=0) and choose Play.
 
 See [the motion timeline](docs/performer-motion.md). Run `node tests/arlequina.mjs` in Node 24 to check the Spine poses, arm lengths and attachment changes. With the preview running, run `node tests/fusion.mjs`, `node tests/reactions.mjs`, `node tests/idle.mjs` and `node tests/count-skip.mjs` to check the reactions and controls in Edge.
 

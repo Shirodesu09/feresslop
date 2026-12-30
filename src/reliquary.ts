@@ -31,5 +31,5 @@ export function makeMoth(data:Relics){
     for(const [i,wing] of wings.entries())wing.scaleX*=1+(i%2?-1:1)*bank*.31
     view.update(0)
   }
-  return {view,sample,beads,wings:['train-L','train-R'].map(n=>rig.findBone(n)!.appliedPose)}
+  return {view,sample,beads,wings:['train-L','train-R','fan-L','fan-R'].map(n=>rig.findBone(n)!.appliedPose)}
 }

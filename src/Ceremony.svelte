@@ -52,48 +52,79 @@
 <div class={['ceremony',{royal:superMode,breaking:phase>=3}]} data-phase={phase} style:--pace={scale}
  role="status" aria-label={(superMode?'Super':'Regular')+' bonus, '+spins+' free spins with sticky Wilds'+(superMode?', remove low symbols':'')}>
  {#if phase<4}
- {#if phase>=1}
-   <div class="fallout" aria-hidden="true">
-     {#each Array(28) as _,i}
-      <i style:left={19+(i*59%63)+'%'} style:top={14+(i*47%32)+'%'} style:--x={(i%2?-1:1)*(4+i*9%21)+'cqw'} style:--wait={i%7*40+'ms'}></i>
-     {/each}
+   <div class="origin" aria-hidden="true">
+     <div class="seal"><i class="sprite s10"></i></div>
+     {#if phase>=1}
+       <div class="halo"></div>
+       <div class="flash"></div>
+       {#each Array(38) as _,i}
+         <div class="ray" style:--a={(i*137.51)+'deg'} style:--reach={(25+(i*37%29))+'cqw'} style:--delay={(i%6*34)+'ms'}>
+           <i></i>
+         </div>
+       {/each}
+     {/if}
+   </div>
+   <div class="emblem">
+    <div class={['plaque',{open:phase>=1}]}>
+     <img src="/sprites/seal-reveal.webp" alt=""/>
+     {#if phase>=1}
+       <i class="shine"></i>
+       <div class="tier">{superMode?'Super':'Regular'} Bonus</div>
+       {#each [[49.6,15],[19.5,27],[86,49],[68,79],[9,65],[52,82]] as pos,i}
+        <i class="star" style:left={pos[0]+'%'} style:top={pos[1]+'%'} style:--delay={i*267+'ms'}></i>
+       {/each}
+     {/if}
+     {#if phase>=2}
+       <div class="numbers"><b>{spins}</b><span>Free Spins</span></div>
+       <div class="rule">{superMode?'Sticky Wilds · Banish low symbols':'Sticky Wilds'}</div>
+     {/if}
+    </div>
    </div>
  {/if}
- <div class="emblem">
-   <img src="/sprites/seal-reveal.webp" alt="" class={{visible:phase>=1}}/>
-   {#if phase>=2}
-     <div class="numbers">
-       <b>{spins}</b>
-       <span>{superMode?'Banish low symbols':'Sticky Wilds'}</span>
-     </div>
-     <div class="tier">{superMode?'Super':'Regular'} Bonus</div>
-   {/if}
- </div>
- {/if}
 </div>
+
 <style>
- .ceremony{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;isolation:isolate}
- .ceremony:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 51% 44%,#0b0001ee,#0a0002b0 34%,transparent 71%);animation:veil calc(.58s * var(--pace)) both}
- .emblem{width:min(52cqw,94cqh);position:absolute;left:54%;top:42%;transform:translate(-50%,-50%);aspect-ratio:1.5;container-type:inline-size}
- img{width:100%;display:block;visibility:hidden;filter:drop-shadow(0 4px 3px #000)}
- img.visible{visibility:visible;animation:stamp calc(.58s * var(--pace)) cubic-bezier(.18,.82,.23,1.18) both}
- .numbers{position:absolute;inset:24% 29% 34%;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-5deg);animation:number calc(.48s * var(--pace)) cubic-bezier(.2,.86,.31,1.22) both}
- b{font:italic 900 24cqw/.84 var(--display);padding-right:2cqw;color:#fff5e0;paint-order:stroke fill;-webkit-text-stroke:1.6cqw #080201;text-shadow:.8cqw 1.1cqw black}
- span,.tier{background:var(--cream);color:#080405;text-transform:uppercase;font:italic 900 4.2cqw/1 var(--display);padding:.55cqw 2.4cqw 1cqw;clip-path:polygon(2% 8%,98% 0,96% 14%,100% 16%,95% 94%,0 100%,3% 77%,0 71%);white-space:nowrap}
- span{background:#080301;color:var(--cream);margin-top:1cqw;font-size:3.6cqw}
- .tier{position:absolute;top:99%;left:50%;transform:translateX(-50%) rotate(-3deg);font-size:4.5cqw;padding-inline:4cqw}
- .royal .tier{background:var(--red)}
- .royal span{background:#fff5de;color:black}
- .fallout{position:absolute;inset:0;overflow:hidden}
- .fallout i{position:absolute;width:.72cqw;height:1.32cqw;clip-path:polygon(50% 0,100% 45%,52% 100%,0 55%);background:var(--cream);animation:scatter calc(2.1s * var(--pace)) var(--wait) ease-out both}
- .fallout i:nth-child(3n){background:#fc001a}
- @keyframes scatter{0%{transform:scale(.1);opacity:0}26%{opacity:1;transform:translate(calc(var(--x)*.7),-10cqw) rotate(98deg)}100%{opacity:0;transform:translate(var(--x),32cqw) rotate(340deg)}}
- .ceremony:not(.breaking){mask-image:radial-gradient(ellipse 48% 58% at 52% 40%,black 65%,transparent 96%)}
+ .ceremony{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;isolation:isolate;--glow:#af092b;--gold:#ffe19a}
+ .ceremony:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 52% 47%,#270307c9,#080208b0 58%,#07020886);animation:veil calc(.76s * var(--pace)) both}
  .ceremony[data-phase="4"]:before{display:none}
+ .royal{--glow:#ff061d;--gold:#fff0bb}
+ .origin{position:absolute;left:54%;top:42%;width:0;height:0}
+ .seal{position:absolute;translate:-50% -50%;width:min(14cqw,23cqh);aspect-ratio:1;filter:drop-shadow(0 0 1.4cqw var(--glow));animation:offer calc(.55s * var(--pace)) both}
+ .seal i{width:100%;height:100%}
+ .ceremony:not([data-phase="0"]) .seal{opacity:0;transition:opacity calc(.12s * var(--pace))}
+ .halo,.flash{position:absolute;translate:-50% -50%;border-radius:50%;aspect-ratio:1}
+ .halo{width:89cqw;background:repeating-conic-gradient(from 0deg,#ffdf961c 0deg,transparent 3deg 9deg,#fb183824 10deg 11deg,transparent 14deg 22deg);mask-image:radial-gradient(black 24%,transparent 67%);animation:light calc(3s * var(--pace)) both}
+ .flash{width:54cqw;background:radial-gradient(ellipse,#fff3cd,#ffc467aa 9%,var(--glow) 26%,transparent 67%);animation:blast calc(.72s * var(--pace)) both}
+ .ray{position:absolute;transform:rotate(var(--a))}
+ .ray i{display:block;width:.64cqw;height:1.2cqw;background:linear-gradient(110deg,#fff9c4 23%,#e39831 41%,#fffddf 64%,#984108 65%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:shard calc(2.05s * var(--pace)) calc(var(--delay) * var(--pace)) cubic-bezier(.13,.69,.27,1) both}
+ .ray:nth-child(3n) i{background:linear-gradient(90deg,#88000b,#ff4759,#ad0006)}
+ .emblem{width:min(61cqw,115cqh);position:absolute;left:50%;top:46%;translate:-50% -50%;aspect-ratio:1.5;container-type:inline-size}
+ .plaque{position:absolute;inset:0;visibility:hidden;filter:drop-shadow(0 1.4cqw 1.2cqw #030102)}
+ img{display:block;width:100%}
+ .open{visibility:visible;animation:unfold calc(.64s * var(--pace)) cubic-bezier(.21,.7,.18,1) both}
+ .breaking .emblem{animation:withdraw calc(.4s * var(--pace)) cubic-bezier(.62,0,.87,.36) both}
+ .tier,.numbers,.rule{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:center;text-transform:uppercase;white-space:nowrap}
+ .tier{top:34.5%;height:10%;font:900 4.3cqw/1 'Cinzel',serif;letter-spacing:.065em;color:var(--gold);text-shadow:0 .25cqw #720800;animation:engrave calc(.46s * var(--pace)) calc(.17s * var(--pace)) both}
+ .tier:before,.tier:after{content:'';height:.12cqw;width:6cqw;background:linear-gradient(90deg,transparent,#ffcd6d);margin:0 1.7cqw}
+ .tier:after{transform:rotate(180deg)}
+ .numbers{top:44%;height:20%;gap:1.6cqw;filter:drop-shadow(0 .48cqw 0 #630714) drop-shadow(0 .28cqw .27cqw black);animation:land calc(.45s * var(--pace)) cubic-bezier(.17,.77,.23,1.1) both}
+ .numbers b,.numbers span{background:linear-gradient(#fff3c9 18%,#fffcef 37%,#ffdc8c 52%,#cb802d 55%,#ffe4a2 76%);background-clip:text;color:transparent}
+ .numbers b{font:900 15cqw/1 'Barlow Condensed',sans-serif;letter-spacing:.012em}
+ .numbers span{font:900 6.7cqw/1.28 'Cinzel',serif;letter-spacing:-.045em;padding-top:.68cqw}
+ .rule{top:64%;height:7%;color:#fff5dd;font:600 3cqw/1 var(--display);letter-spacing:.095em;animation:engrave calc(.38s * var(--pace)) calc(.14s * var(--pace)) both}
+ .shine{position:absolute;inset:0;mask:url(/sprites/seal-reveal.webp) center / contain no-repeat;background:linear-gradient(108deg,transparent 40%,#ffecae44 49%,transparent 56%) 100% 0/280% 100%;animation:sweep calc(1.25s * var(--pace)) calc(.37s * var(--pace)) both}
+ .star{position:absolute;width:6%;aspect-ratio:1;translate:-50% -50%;background:#fffad9;clip-path:polygon(50% 0,56% 43%,100% 50%,56% 57%,50% 100%,44% 57%,0 50%,44% 43%);animation:glint calc(.74s * var(--pace)) calc((.48s + var(--delay)) * var(--pace)) both}
+ @keyframes offer{0%{transform:scale(.14) rotate(-66deg);opacity:0}65%{transform:scale(1.1) rotate(5deg)}100%{transform:scale(.89)}}
  @keyframes veil{from{opacity:0}}
- @keyframes stamp{0%{opacity:0;transform:scale(.23) rotate(12deg);clip-path:circle(8%)}70%{transform:scale(1.05) rotate(-2deg);clip-path:circle(80%)}100%{transform:none;clip-path:circle(80%)}}
- @keyframes number{from{transform:scale(2.6) rotate(10deg);opacity:0}}
- @media(orientation:portrait){.emblem{width:98cqw;top:44%;left:50%}.tier{font-size:6cqw}.numbers span{font-size:4.2cqw}}
- @media(orientation:portrait){.ceremony:not(.breaking){mask-image:linear-gradient(transparent 6%,black 26% 61%,transparent 75%)}}
- @media(prefers-reduced-motion:reduce){.fallout{opacity:.65}}
+ @keyframes blast{from{transform:scale(.12)}to{opacity:0;transform:scale(1.42)}}
+ @keyframes light{0%{opacity:0}18%{opacity:1}100%{transform:rotate(27deg);opacity:.48}}
+ @keyframes shard{0%{transform:translateX(4cqw) rotate(0deg);opacity:0}16%{opacity:1}100%{transform:translateX(var(--reach)) rotate(425deg);opacity:0}}
+ @keyframes unfold{0%{transform:translate(6%,-8%) scale(.22);clip-path:inset(0 43%);opacity:0}35%{clip-path:inset(0 16%);opacity:1}72%{transform:scale(1.055);clip-path:inset(0)}100%{transform:none;clip-path:inset(0)}}
+ @keyframes land{0%{transform:scale(1.55);opacity:0}65%{transform:scale(.95)}100%{transform:none}}
+ @keyframes engrave{from{opacity:0;transform:translateY(35%)}}
+ @keyframes glint{0%,100%{opacity:0;transform:rotate(-28deg) scale(.08)}42%{opacity:1;transform:scale(1)}}
+ @keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+ @keyframes withdraw{to{transform:scale(.84) translateY(12%);opacity:0}}
+ @media(orientation:portrait){.origin{left:50%;top:44%}.emblem{width:99cqw;top:45%}.seal{width:30cqw}.rule{font-size:3.25cqw}.halo{width:165cqw}}
+ @media(prefers-reduced-motion:reduce){.ceremony *,.ceremony:before{animation:none!important;transition:none!important}.origin,.shine,.star{display:none}}
 </style>

@@ -103,7 +103,7 @@ export function createRelicMotion(sheet:Texture,relics:Relics){
       const accent=awake?1:land?.44:.68
       const lift=bell(t)
       const energy=Math.max(lift*accent,Math.abs(merge))
-      let fold=0
+      let fold=0,swing=0
       used=0
       group.rotation=icon.rotation
       switch(id){
@@ -144,8 +144,9 @@ export function createRelicMotion(sheet:Texture,relics:Relics){
           icon.visible=false
           wild.view.visible=true
           const reaction=wild.move(index,age,now-landed,hitAge,rest?inspectAge:Infinity,merge)
-          glint(119,153,reaction,.55)
-          glint(202,153,reaction,.55)
+          swing=reaction.swing
+          glint(119,153,reaction.react,.55)
+          glint(202,153,reaction.react,.55)
           glint(159,55,energy,.7)
           break
         }
@@ -157,7 +158,7 @@ export function createRelicMotion(sheet:Texture,relics:Relics){
           glint(141,145,energy,.74)
           break
       }
-      const fluid=liquid(id,now,hitAge,rest?inspectAge:Infinity,now-landed,id===1?moth?.wings:undefined)
+      const fluid=liquid(id,now,hitAge,rest?inspectAge:Infinity,now-landed,id===1?moth?.wings:undefined,swing)
       stamp(fluid,160,160,320/fluid.width,320/fluid.height)
       for(let j=used;j<sprites.length;j++)sprites[j].visible=false
       const wet=flow(id,now,energy,fold,awake||land||merge?energy:0,moth?.beads)

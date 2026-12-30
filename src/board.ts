@@ -15,14 +15,19 @@ const smooth=(u:number)=>{
   return v*v*(3-2*v)
 }
 
-// Stamp a shared screen-print splatter. The surrounding flecks and cut-outs
-// are baked once, so a hit needs no filter, blur pass or per-frame texture work.
+// Bake the reflected footlights into the red pool once for all winning cells.
 function makeInk(){
  const surface=document.createElement('canvas')
  surface.width=surface.height=300
  const ctx=surface.getContext('2d')!
  ctx.translate(150,150)
- ctx.fillStyle='#ff0014'
+ const blood=ctx.createRadialGradient(-25,-22,12,0,0,127)
+ blood.addColorStop(0,'#ff962a')
+ blood.addColorStop(.45,'#ec0026')
+ blood.addColorStop(.75,'#830016')
+ blood.addColorStop(.84,'#ff3042')
+ blood.addColorStop(1,'#5c031c')
+ ctx.fillStyle=blood
  ctx.beginPath()
  for(let i=0;i<160;i++){
    const a=i*Math.PI/80
@@ -33,13 +38,13 @@ function makeInk(){
  ctx.fill()
  for(let j=0;j<85;j++){
    ctx.rotate(2.4)
-   ctx.fillStyle=j%7===0?'#fff2da':'#ff0014'
+   ctx.fillStyle=j%7===0?'#ffd178':j%3?'#d60026':'#8a0319'
    ctx.beginPath()
    ctx.ellipse(91+(j*37)%45,0,1+j%9,1+j%4,.1,0,Math.PI*2)
    ctx.fill()
  }
  ctx.globalCompositeOperation='destination-out'
- for(let i=0;i<430;i++){
+ for(let i=0;i<93;i++){
    ctx.rotate(2.399+.7*Math.sin(i*13))
    ctx.beginPath()
    ctx.arc(35+(i*67)%83,0,1+(i%5)*.48,0,Math.PI*2)
@@ -110,7 +115,13 @@ function makeRibbons(){
  for(const dir of [-1,1]){
    ctx.save()
    ctx.scale(dir,1)
-   ctx.fillStyle='#ff0014'
+   const wine=ctx.createLinearGradient(0,-49,0,48)
+   wine.addColorStop(0,'#5e0615')
+   wine.addColorStop(.26,'#ff1532')
+   wine.addColorStop(.48,'#8e0010')
+   wine.addColorStop(.7,'#f3142f')
+   wine.addColorStop(1,'#5e0615')
+   ctx.fillStyle=wine
    ctx.fill(new Path2D('M25 33C49 23 40 5 51 -7C63 -19 62 -31 54 -38C70 -30 65 -12 56 -4C43 7 51 30 25 33Z'))
    ctx.fill(new Path2D('M29 39C44 33 48 15 58 9C63 6 64 0 63 -3C68 6 61 12 55 16C48 21 46 35 29 39Z'))
    ctx.fill(new Path2D('M20-36C37-55 58-46 55-26C52-41 36-46 20-36ZM42 31Q52 24 54 18Q53 26 42 31Z'))
@@ -120,7 +131,7 @@ function makeRibbons(){
    ctx.moveTo(62.5,-38)
    ctx.arc(61,-38,1.5,0,Math.PI*2)
    ctx.fill()
-   ctx.fillStyle='#fff4de'
+   ctx.fillStyle='#ffc599'
    ctx.fill(new Path2D('M46 12C46 -4 61 -10 61 -22C62 -8 49 -4 46 12ZM56 13Q64 7 64 3Q64 9 56 13Z'))
    ctx.restore()
  }
@@ -175,13 +186,15 @@ type Stop={c:number,at:number,tense:boolean,eyes:number}
 
 export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:ReelStop,onAnticipation?:(column:number)=>void){
  const app=new Application()
- await app.init({width:700,height:460,resolution:Math.min(2,window.devicePixelRatio+0.5),backgroundAlpha:0,antialias:true,preference:'webgl'})
+ await app.init({width:700,height:460,resolution:2,backgroundAlpha:0,antialias:true,preference:'webgl'})
  host.appendChild(app.canvas)
  const [sheet,props]=await Promise.all([
    Assets.load<Texture>('/sprites/gallery-relics.webp'),
    loadRelics(),
    document.fonts.load('italic 900 43px "Barlow Condensed"','1248').catch(()=>[])
  ])
+ sheet.source.autoGenerateMipmaps=true
+ sheet.source.style.mipmapFilter='linear'
  const textures=Array.from({length:11},(_,i)=>new Texture({
    source:sheet.source,frame:new Rectangle(i%4*320,Math.floor(i/4)*320,320,320)
  }))

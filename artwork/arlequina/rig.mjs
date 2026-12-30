@@ -80,17 +80,18 @@ function mesh(slot,name,left,top,scale,cols,rows,weights){
 
 slot('arm','shoulder','sleeve')
 region('arm','sleeve',67,-118,.717,32)
+attachments.arm.sleeve.scaleX=1.29
 slot('silk','shoulder','puff')
-region('silk','puff',25,-17,.96,14)
+region('silk','puff',25,-17,1.19,14)
 attachments.silk.puff.scaleX=-1
 slot('dress','hips','brocade')
-mesh('dress','brocade',0,0,1,21,42,(x,y)=>{
-  const upper=fade(455,240,y)
+mesh('dress','brocade',0,0,1,25,46,(x,y)=>{
+  const upper=fade(498,258,y)
   const plumes=fade(200,62,y)*fade(55,180,Math.abs(x-343))
-  const breath=.66*bell(x,395,106)*bell(y,272,75)
-  const train=fade(451,738,y)*fade(345,193,x)
+  const breath=.66*bell(x,425,126)*bell(y,310,84)
+  const train=fade(503,738,y)*fade(274,139,x)
   const velvet=fade(686,1010,y),hem=fade(1050,1410,y)
-  const side=fade(456,673,y)*fade(477,561,x)*fade(1156,841,y)
+  const side=fade(509,700,y)*fade(541,626,x)*fade(1208,872,y)
   const feet=fade(624,1336,y)
   const legs=1-upper-train-side
   return {root:feet*legs,hips:legs*(1-feet),ribs:upper*(1-plumes-breath),breath:upper*breath,
@@ -118,6 +119,11 @@ for(const [name,cx,cy,scale] of [['offer',62,310,.793],['clench',96,473,.502],['
     return {elbow:1-palm,wrist:palm*(1-tip),fingers:palm*tip}
   })
 }
+// Re-seat the complete casting chain on the new shoulder. All local
+// attachment and hand socket offsets stay in the original arm space.
+const shoulder=bones.find(b=>b.name==='shoulder')
+shoulder.x+=29
+shoulder.y-=16
 const rig={skeleton:{spine:'4.3.26',images:'./images/',fps:60,x:-520,y:-40,width:1280,height:1854},
   bones,slots,skins:[{name:'default',attachments}],animations}
 writeFileSync('Arlequina.json',JSON.stringify(rig))

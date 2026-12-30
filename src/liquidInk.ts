@@ -13,15 +13,18 @@ function oval(x:number,y:number,rx:number,ry:number):Vessel{
   return {path,x,y,w:rx,h:ry}
 }
 const vessels:Vessel[][]=[
-  [glass('M162 147L185 185L163 226L137 185Z',161,185,25,40)],
-  [oval(-92,25,10,10),oval(92,25,10,10)],
+  [glass('M162 147L185 185L163 226L137 185Z',161,185,25,40),
+   glass('M97 139Q115 130 150 121Q144 148 128 165L117 165L121 179L115 192Q91 184 97 139Z M175 121Q208 129 228 140Q234 182 211 191L204 179L209 165L197 165Q179 145 175 121Z',162,154,71,36)],
+  [oval(-83,27,8,8),oval(83,27,8,8),
+   glass('M-27 -19Q-50 -36 -70 -54Q-69 -36 -27 -19Z M-24 -14Q-40 -35 -59 -28Q-49 -18 -24 -14Z',-47,-30,24,18),
+   glass('M27 -19Q50 -36 70 -54Q69 -36 27 -19Z M24 -14Q40 -35 59 -28Q49 -18 24 -14Z',47,-30,24,18)],
   [glass('M75 34Q163 14 244 32Q226 52 151 49Q92 48 75 34Z',160,35,84,15),oval(158,93,10,14)],
-  [oval(95,89,19,19)],
+  [oval(95,89,19,19),glass('M150 162L158 154L224 218L214 226Z',187,191,39,36)],
   [glass('M162 272C107 209 43 177 30 111C17 37 99 11 142 70L164 99L183 68C226 9 309 38 294 114C282 169 222 211 162 272Z',162,139,133,132)],
   [glass('M161 43C180 92 239 113 269 150C304 198 257 275 184 229L161 204L138 229C72 271 19 201 52 154C89 109 133 91 161 43Z',161,160,121,116)],
   [glass('M133 140C70 75 110 31 162 31C213 31 252 81 190 141C256 93 312 155 276 209C252 248 195 238 161 195C127 239 58 251 39 197C26 151 74 108 133 140Z',159,146,122,111)],
   [glass('M152 45Q170 89 240 148Q176 207 152 264Q125 200 65 148Q130 91 152 45Z',152,149,85,107)],
-  [glass('M162 43L173 68L162 84L150 68Z',162,64,12,21),oval(120,153,9,5),oval(203,153,9,5)],
+  [glass('M162 43L173 68L162 84L150 68Z',162,64,12,21),oval(37,256,8,8),oval(284,256,8,8)],
   [glass('M106 143Q110 105 160 101Q213 104 215 143Q214 187 160 192Q111 190 106 143Z',160,149,55,47)],
   [glass('M162 70C174 105 207 140 206 178C208 245 112 245 113 179Q113 153 162 70Z',160,155,47,80)]
 ]
@@ -34,7 +37,6 @@ const colors=[
   ruby,ruby,ruby
 ]
 const side=144,pitch=side+4,steps=34
-const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 const impulse=(age:number)=>age>=0&&age<1900?Math.exp(-age*.0026)*Math.sin(age*.014):0
 
 // One atlas upload for all reels. Every cavity has a primary standing wave,
@@ -53,9 +55,9 @@ export function createLiquidInk(){
     textures.push(texture)
     const phase=index*2.39996
     let previous=-1,last=-Infinity
-    return (id:number,now:number,hit:number,touch:number,land:number,wings?:BonePose[])=>{
+    return (id:number,now:number,hit:number,touch:number,land:number,wings?:BonePose[],swing=0)=>{
       const tick=Math.floor(now/32)
-      if(id===previous&&tick===last)return texture
+      if(id===previous&&tick===last&&id!==1&&id!==8)return texture
       last=tick;previous=id;dirty=true
       const t=now*.001
       const kick=impulse(land)*.53+impulse(hit)*.41+impulse(touch)*.49
@@ -66,10 +68,12 @@ export function createLiquidInk(){
       ctx.beginPath();ctx.rect(0,0,320,320);ctx.clip()
       for(const [j,v] of vessels[id].entries()){
         ctx.save()
+        if(id===8&&j>0)ctx.translate(swing,(j===1?-.48:.48)*swing)
+        if(id===1&&!wings)ctx.translate(160,160)
         if(id===1&&wings){
           const b=wings[j]
           ctx.transform(b.a,b.c,-b.b,-b.d,160+b.worldX,160+b.worldY)
-          ctx.translate(-9*(j?1:-1),10)
+          ctx.translate((j<2?9:8)*(j%2?-1:1),j<2?10:4)
         }
         ctx.clip(v.path)
         const theta=t*(2.9+.11*(index%5))+phase+j*2.1

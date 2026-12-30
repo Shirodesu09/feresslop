@@ -23,7 +23,7 @@ export function createWildMotion(sheet:Texture){
       const t=(age+index*1177)%(5760+index%4*363)
       const react=Math.max(pulse(landAge,167,130),pulse(hitAge,265,210),pulse(inspectAge,228,262),Math.abs(merge))
       const smile=.56*pulse(t,1690,525)+.88*react
-      const swing=3*Math.sin(t*.0027)+7*pulse(landAge,321,173)-4*pulse(landAge,556,112)
+      const swing=3*Math.sin(age*.0027+index)+7*pulse(landAge,321,173)-4*pulse(landAge,556,112)
       const blink=pulse(t,3005,77),wink=pulse(t,1220,113)
       for(const [i,w] of weights.entries()){
         const {x,y,side}=w
@@ -33,7 +33,7 @@ export function createWildMotion(sheet:Texture){
           -w.cheek*smile*(side===1?9:6)+w.chin*smile*6+side*w.bell*swing*.48
       }
       buffer.update()
-      return react
+      return {react,swing}
     }
     return {view,move}
   }
