@@ -58,9 +58,12 @@ export function premiumActors(image:HTMLImageElement,atlasSource:string,rigs:obj
       light('root',aura,0,-254,148,[1.61],.19)
     }
     if(i===2){
-      light('facet',flash,0,0,87,[.53,.97,1.39],.13)
-      light('tear',aura,0,-50,113,[.67,1.12,1.51],.146)
-      light('crown',flash,0,0,85,[.95],.22)
+      light('eye',aura,0,0,153,[.443,1.52],.115)
+      light('eye',flash,5,7,65,[.464,1.54],.084)
+      light('garnet',aura,0,-48,143,[.59,1.22,1.87],.142)
+      light('facet',flash,0,0,77,[.631,1.29],.105)
+      light('brooch',aura,0,0,146,[.95],.164)
+      light('brooch',flash,-8,17,86,[.99],.114)
     }
     if(i===3){
       light('flower',aura,0,0,190,[.88,1.95],.18)

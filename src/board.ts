@@ -4,12 +4,11 @@ import {fractureLayer} from './shatter'
 import {contact,makeFusion,trajectory} from './fusion'
 import {createRelicMotion} from './relicMotion'
 import {loadRelics} from './reliquary'
+import {loadPremiumSet} from './premiumPreview'
 
 const red=0xff0014,ivory=0xfff5e5,black=0x060302
 // No size changes when the new row neighbors a taller symbol or hits the floor.
 const sizes=[118,116,112,108,82,81,80,78,104,114,98]
-// Retain the crown's broad silhouette and leave room for its apex and drips.
-const symbolHeight=(id:number)=>id===0?108:id===8?114:sizes[id]
 const smooth=(u:number)=>{
   const v=Math.max(0,Math.min(1,u))
   return v*v*(3-2*v)
@@ -193,8 +192,10 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
    loadRelics(),
    document.fonts.load('italic 900 43px "Barlow Condensed"','1248').catch(()=>[])
  ])
- const preview=study?await (await import('./premiumPreview')).loadPremiumPreview(original):undefined
- const sheet=preview?.sheet??original
+ const premiums=await loadPremiumSet(original)
+ const sheet=premiums.sheet
+ let selected=true
+ const symbolHeight=(id:number)=>id===0&&!selected?108:id===8?114:sizes[id]
  sheet.source.autoGenerateMipmaps=true
  sheet.source.style.mipmapFilter='linear'
  const textures=Array.from({length:11},(_,i)=>new Texture({
@@ -228,7 +229,7 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
  }
  const fusion=makeFusion(),stream=fusion.root
  const fracture=reels.map(reel=>fractureLayer(reel,sheet))
- const relics=createRelicMotion(original,props,preview)
+ const relics=createRelicMotion(original,props,premiums)
  let idle=true
  stream.zIndex=5
  const slots=initial.map((symbol,i)=>{
@@ -673,14 +674,17 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
  app.ticker.add(draw)
  return {
    show,finish,highlight,drop,melt,refill,collectBlood,wipe,setWilds,
-   selectArt(active:boolean){preview?.select(active);draw()},
+   selectArt(active:boolean){
+     if(!study)return
+     selected=active;premiums.select(active);draw()
+   },
    inspect(i:number){slots[i]?.detail.inspect()},
-   setIdle(rest:boolean){idle=rest;app.ticker.maxFPS=idle?18:60},
+   setIdle(rest:boolean){idle=rest;app.ticker.maxFPS=idle&&reduced.matches?18:60},
    destroy(){
      if(!stream.parent)stream.destroy()
      app.destroy(true,{children:true})
      relics.destroy()
-     preview?.destroy()
+     premiums.destroy()
      stain.destroy(true)
      ribbons.destroy(true)
      eyeLight.destroy(true)

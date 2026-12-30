@@ -40,7 +40,8 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
   const joint=(name:string)=>rig.findBone(name)!
   const joints=Object.fromEntries(rig.bones.map(b=>[b.data.name,b.pose]))
   const clips=Object.fromEntries(rig.data.animations.map(a=>[a.name,a]))
-  const eyes=rig.findSlot('lids')!,hipOrigin=joint('hips').data.setupPose.x
+  const hipOrigin=joint('hips').data.setupPose.x
+  const lids=[joint('near-lid'),joint('far-lid')]
   await app.init({width,height,resolution:.72,preference:'webgl',backgroundAlpha:0,antialias:true,autoStart:false})
   host.prepend(app.canvas)
   const actor=new Container()
@@ -66,6 +67,8 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
   let pointerX=0,pointerY=0,lookUntil=0,gaze=0,nod=0
   let oldTilt=0,swing=0,velocity=0,rest=1
   let silkX=0,liningX=0,hairTilt=-7,lastHead=-7
+  const intervals=[4.56,3.38,5.24,2.91,4.17]
+  let blinkAt=-10,nextBlink=2.92,blinkIndex=0,lastReaction=-Infinity
   function look(e:PointerEvent){
     if(e.pointerType!=='mouse'||reduced.matches)return
     pointerX=e.clientX/innerWidth-.5
@@ -144,15 +147,26 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
       joints.neck.x+=response.lean*6+gaze*6
       joints.chin.rotation+=-response.chin*32-6*nod-3*toss+3*smile+4*lift
       joints.chin.x+=gaze*6+response.pupil*4
-      joints.eyes.x+=gaze*2+response.pupil*1.6
-      joints.eyes.y-=nod*3+response.dip*.6
       joints.cheek.y+=smile*3.2+response.grin*2
       joints.jaw.y-=acting.laugh*3+acting.surprise*2
       joints.shoulder.rotation+=(1-strength)*(-response.arm*52+lift*18-5*toss)
       joints.elbow.rotation+=(1-strength)*(response.arm*31-lift*6+8*toss)
       joints.wrist.rotation-=response.wrist*35
       joints.fingers.rotation+=response.raise*8
-      if(acting.release>.55)rig.setAttachment('lids',null)
+      // Blinks play in real seconds, even in Turbo and slow casting.
+      // Don't layer two blinks or interrupt a closure when a cue changes.
+      const cue=state.cue
+      const reacting=cue&&cue.at!==lastReaction&&
+        (acting.release>.46||(acting.rank>0&&acting.age>.09&&acting.age<.3))
+      if(reacting)lastReaction=cue.at
+      if((reacting||t>=nextBlink&&(!cast||age>.92))&&t-blinkAt>1.1){
+        blinkAt=t
+        nextBlink=t+intervals[blinkIndex++%intervals.length]
+      }
+      const elapsed=t-blinkAt
+      if(elapsed<clips.blink.duration){
+        clips.blink.apply(rig,-1,elapsed,false,null,1,MixFrom.setup,false,false,false)
+      }
       // The chain responds to acceleration, while the lining of the train
       // follows the heavier overskirt. Measure the authored pose first so
       // no secondary displacement feeds back into the next sample.
@@ -187,7 +201,10 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
     for(const eye of [leftEye,rightEye]){
       const x=eye===leftEye?32:84,y=eye===leftEye?117:96
       eye.position.set(lady.x+head.worldX+head.a*x+head.b*y,lady.y+head.worldY+head.c*x+head.d*y)
-      eye.alpha=eyes.pose.attachment ? (.26+.67*flare)*joints.eyes.scaleY : 0
+      const lid=lids[eye===leftEye?0:1]
+      const openness=quiet||t-blinkAt>=clips.blink.duration?1:
+        ease((lid.pose.y-lid.data.setupPose.y)/(eye===leftEye?11.6:10.2))
+      eye.alpha=(.26+.67*flare)*openness
       eye.scale.set(.14+.21*flare,.085+.12*flare)
     }
 

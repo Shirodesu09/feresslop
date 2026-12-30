@@ -3,7 +3,7 @@ import {createLiquidInk} from './liquidInk'
 import {makeMoth,type Relics} from './reliquary'
 import {createBloodMotion} from './bloodMotion'
 import {createWildMotion} from './wildMotion'
-import type {PremiumPreview} from './premiumPreview'
+import type {PremiumSet} from './premiumPreview'
 
 const clamp=(n:number)=>Math.min(1,Math.max(0,n))
 const bell=(p:number)=>Math.sin(Math.PI*clamp(p))**2
@@ -49,14 +49,14 @@ function engravings(){
   }}
 }
 
-export function createRelicMotion(sheet:Texture,relics:Relics,preview?:PremiumPreview){
+export function createRelicMotion(sheet:Texture,relics:Relics,premiums:PremiumSet){
   const blood=createBloodMotion(sheet)
   const art=engravings()
   const mask=createWildMotion(sheet)
   const ink=createLiquidInk()
   const epoch=performance.now()
   function attach(reel:Container,icon:Sprite,index:number){
-    const study=preview?.attach(reel,icon,index)
+    const premium=premiums.attach(reel,icon)
     const group=new Container()
     group.pivot.set(160,160)
     reel.addChild(group)
@@ -92,7 +92,7 @@ export function createRelicMotion(sheet:Texture,relics:Relics,preview?:PremiumPr
       group.visible=false
       if(moth)moth.view.visible=false
       if(wild)wild.view.visible=false
-      if(study?.(id,now-epoch,now-inspected,now-landed,hitAge,rest,quiet))return
+      if(premium(id,now-epoch,quiet))return
       if(quiet||icon.alpha<.05)return
       const age=now-epoch
       const cycle=((age+offset)%period)/1250

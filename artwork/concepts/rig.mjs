@@ -127,23 +127,65 @@ function make(name,x,y){
   })
 }
 {
-  const {bone,turn,move,scale,mesh,region}=make('Heart Bell',311,913)
-  bone('dome',312,703)
-  bone('chain',312,879,'dome')
-  bone('heart',312,959,'chain')
-  bone('tear',311,1094,'heart')
-  bone('facet',279,967,'heart')
-  bone('crown',314,800,'dome')
-  region('glass','dome')
-  mesh('clapper','chain',9,23,(x,y)=>{
-    const h=ease(884,939,y),d=ease(1090,1135,y)
-    return {chain:1-h,heart:h*(1-d),tear:d}
+  const {bone,turn,move,mesh,region}=make('Masque Raven',307,307)
+  bone('breast',302,491)
+  bone('nape',337,336,'breast')
+  bone('skull',321,299,'nape')
+  bone('crest',339,107,'skull')
+  bone('quill',415,179,'skull')
+  bone('scarlet',488,127,'quill')
+  bone('hackle',468,200,'quill')
+  bone('ruffLeft',237,461,'breast')
+  bone('ruffRight',328,439,'breast')
+  bone('brooch',261,469,'breast')
+  bone('eye',278,193,'skull')
+  bone('loop',41,353,'skull')
+  bone('garnet',41,370,'loop')
+  bone('facet',28,401,'garnet')
+  // The beak, orbit, filigree and upper chain link share the rigid skull.
+  // The flex zone runs across the neck just above the velvet collar.
+  mesh('raven','skull',34,36,(x,y)=>{
+    const seam=386-90*ease(270,515,x)
+    const plumage=ease(377,509,x)*ease(309,232,y)
+    const neck=ease(seam-85,seam+38,y)*ease(104,184,x)
+    const skull=1-neck
+    const crest=ease(105,47,y)*ease(213,307,x)*(1-plumage)
+    const red=ease(462,570,x)*ease(195,133,y)
+    const lower=ease(196,238,y)
+    const ruff=ease(seam-20,seam+65,y)
+    const l=ruff*ease(235,112,x),r=ruff*ease(311,520,x)
+    return {
+      skull:skull*(1-plumage-crest),crest:skull*crest,
+      quill:skull*plumage*(1-red-lower),scarlet:skull*plumage*red,hackle:skull*plumage*lower,
+      nape:neck*(1-ruff),breast:neck*(ruff-l-r),ruffLeft:neck*l,ruffRight:neck*r
+    }
   })
-  turn('dome',[[0,0],[.28,-9],[.68,8],[1.05,-5],[1.42,3],[1.78,-1.2],[2.29,0]])
-  turn('chain',[[0,0],[.24,16],[.58,-24],[.98,22],[1.36,-16],[1.76,9],[2.12,-4],[2.55,0]])
-  turn('tear',[[0,0],[.35,20],[.68,-31],[1.1,28],[1.49,-23],[1.9,15],[2.23,-7],[2.7,0]])
-  scale('heart',[[0,1,1],[.44,.95,.94],[.6,1.12,1.09],[.8,1,1],[.98,1.085,1.068],[1.22,1,1],[1.39,1.05,1.04],[1.74,1,1]])
-  move('tear',[[0,0,0],[.63,0,-11],[.92,0,2],[1.17,0,-6],[1.58,0,0]])
+  mesh('pendant','loop',4,10,(_x,y)=>blend('loop','garnet',ease(364,377,y)))
+  // The eyelid slot is empty at rest, including the static reel strip.
+  const rig=rigs.at(-1).rig
+  rig.slots.push({name:'blink',bone:'skull'})
+  rig.skins[0].attachments.blink={
+    squint:{width:72,height:48,x:-39,y:105},lid:{width:72,height:48,x:-39,y:105}
+  }
+  rig.animations.perform.slots={blink:{attachment:[
+    {time:0,name:null},{time:.14,name:'squint'},{time:.19,name:'lid'},
+    {time:.265,name:'squint'},{time:.304,name:null},{time:1.95,name:'squint'},
+    {time:1.985,name:'lid'},{time:2.055,name:'squint'},{time:2.095,name:null}
+  ]}}
+  // Draw back, dart down and catch the stone. The two lengths of
+  // chain counter-rotate against the head, settling at different rates.
+  move('breast',[[0,0,0],[.28,4,-3],[.49,-2,-11],[.82,1,5],[1.3,0,-2],[2.12,0,2],[2.8,0,0]])
+  turn('nape',[[0,0],[.25,-3],[.45,3.2],[.76,-2.1],[1.22,.6],[1.64,-1.3],[2.08,.7],[2.61,0]])
+  move('skull',[[0,0,0],[.26,12,2],[.43,-11,-12],[.58,-4,-4],[.85,5,4],[1.28,0,0],[1.59,4,3],[1.96,-1,-2],[2.67,0,0]])
+  turn('skull',[[0,0],[.25,-4.6],[.433,10],[.535,8.1],[.787,-5.5],[1.16,1.5],[1.49,-2.8],[1.76,-2.5],[2.03,1.3],[2.54,0]])
+  turn('crest',[[0,0],[.31,5],[.51,-9],[.79,3.8],[1.06,-2.5],[1.46,.8],[2.24,0]])
+  turn('quill',[[0,0],[.3,4],[.49,-8.5],[.84,5],[1.23,-3],[1.62,1.8],[2.12,-1],[2.54,0]])
+  turn('scarlet',[[0,0],[.36,5],[.55,-10],[.91,8],[1.3,-5],[1.76,2.6],[2.19,-1.8],[2.67,0]])
+  turn('hackle',[[0,0],[.31,-2],[.57,-7],[.89,9],[1.26,-4],[1.71,1.9],[2.15,-.5],[2.57,0]])
+  turn('ruffRight',[[0,0],[.31,2.2],[.55,-6.3],[.9,4.2],[1.42,-2.7],[1.98,1.5],[2.69,0]])
+  turn('ruffLeft',[[0,0],[.36,-3],[.63,6.5],[1.04,-3.7],[1.56,2],[2.14,-1],[2.67,0]])
+  turn('loop',[[0,0],[.19,-6],[.27,-4],[.44,4],[.615,12],[.94,-4],[1.23,7],[1.54,-4],[1.85,6],[2.16,-4],[2.48,2],[2.8,0]])
+  turn('garnet',[[0,0],[.26,-4],[.45,6],[.57,12],[.92,-6],[1.25,5],[1.58,-3],[1.91,5],[2.21,-2],[2.52,1],[2.8,0]])
 }
 {
   const {bone,turn,move,scale,mesh,region}=make('Widow’s Fan',930,954)
@@ -184,6 +226,7 @@ const layers=[]
 for(const [id,{rig}] of rigs.entries()){
   const [x,y]=centers[id]
   for(const {attachment:name} of rig.slots){
+    if(!name)continue
     const {left,top}=parts[name]
     layers.push({input:dir+'images/'+name+'.png',left:700*id+350+left-x,top:350+top-y})
   }

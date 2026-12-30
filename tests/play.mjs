@@ -77,7 +77,7 @@ try{
  await btn('Rules').click()
  assert.deepEqual(modes,['base','base','base','enhancer','feature','regular','super','extreme'])
  assert.equal(await page.locator('.paytable tbody tr').count(),8)
- assert.match(await page.locator('.modal').innerText(),/Drowned Crown/)
+ assert.match(await page.locator('.modal').innerText(),/String Marionette/)
  assert.match(await page.locator('.modal').innerText(),/Diamond/)
  assert.match(await page.locator('.modal').innerText(),/Three eyes/)
  assert.equal(await page.locator('.returns tbody tr').count(),6)

@@ -53,6 +53,15 @@ await part('triumph',1351,4,'expressions.png',990,353,129,123,
   '<defs><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs><path filter="url(#soft)" d="M10 18 Q74 9 114 19 L119 57 L98 112 L42 102Z"/>')
 await part('gaze',1660,825,'expressions.png',965,259,170,122,
   '<defs><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs><path filter="url(#soft)" d="M9 45 Q45 -7 107 22 L122 57 Q162 48 159 97 L146 113 L118 91 L110 101 L46 74 Z"/>')
+// Separate lids from the matching closed portrait. The lash follows the
+// curved lower waterline. Neither mask includes the brows or cheek.
+for(const [name,x,path] of [
+  ['near-lid',1510,'M10 28 Q26 16 53 26 Q73 34 86 57 L98 76 Q60 75 25 54Z'],
+  ['far-lid',1710,'M121 78 Q132 67 154 70 L156 99 Q150 105 139 98 L126 87Z']
+]){
+  await part(name,x,180,'expressions.png',367,272,170,122,
+    '<defs><filter id="soft"><feGaussianBlur stdDeviation=".9"/></filter></defs><path filter="url(#soft)" d="'+path+'"/>')
+}
 await sharp({create:{width:2048,height:2048,channels:4,background:'#00000000'}})
   .composite(layers.map(({input,left,top})=>({input,left,top})))
   .webp({quality:96,smartSubsample:true,alphaQuality:100}).toFile('../../public/sprites/arlequina.webp')

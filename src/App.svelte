@@ -12,7 +12,7 @@
  import Frame from './Frame.svelte'
  import HitAmounts from './HitAmounts.svelte'
  import {request,titles,type Mode,type Config,type Round,type Event} from './types'
- import {premiumStudy,replayOnly,loadRecording,sessionConfig,initialLevel,formatAmount,type Recording} from './session'
+ import {classicNames,premiumStudy,replayOnly,loadRecording,sessionConfig,initialLevel,formatAmount,type Recording} from './session'
  import audit from '../math/main/stats_summary.json'
  import Purchase from './Purchase.svelte'
  import SpinCounter from './SpinCounter.svelte'
@@ -29,13 +29,12 @@
  let recording=$state.raw<Recording>()
  let watched=$state(false)
  let studyArt=$state(premiumStudy)
- let originalNames:string[]=[]
- const studyNames=['Last Ovation','Wailing Choir','Heart Bell','Widow’s Fan']
+ let selectedNames:string[]=[]
  function selectArt(active:boolean){
    if(!premiumStudy||!ready||busy||active===studyArt)return
    board.selectArt(active)
    studyArt=active
-   cfg={...cfg,names:active?[...studyNames,...originalNames.slice(4)]:originalNames}
+   cfg={...cfg,names:active?selectedNames:[...classicNames,...selectedNames.slice(4)]}
  }
  let social=$derived(!!cfg?.social)
  let unit=$derived(social?'play':'bet')
@@ -495,10 +494,7 @@
      if(replayOnly){
        const replay=await loadRecording()
        cfg=replay.config;recording=replay.recording
-       if(premiumStudy){
-         originalNames=cfg.names
-         cfg={...cfg,names:[...studyNames,...originalNames.slice(4)]}
-       }
+       if(premiumStudy)selectedNames=cfg.names
        roundBet=recording.amount;roundCost=recording.cost
        status=titles[recording.mode]+' · Recorded round'
      }else{
@@ -517,7 +513,7 @@
 </script>
 
 <svelte:window onkeydown={keydown}/>
-<main class={{poster:true,entering:!!entrance,marking:!!shot&&!shot.seal,free:remaining>=0,superMode:remaining>=0&&tier===titles.super,chasing,replaying,bonus:remaining>=0||respins,playing:busy,celebrating:!!award?.steps}} inert={!!modal}>
+<main class={{poster:true,classic:premiumStudy&&!studyArt,entering:!!entrance,marking:!!shot&&!shot.seal,free:remaining>=0,superMode:remaining>=0&&tier===titles.super,chasing,replaying,bonus:remaining>=0||respins,playing:busy,celebrating:!!award?.steps}} inert={!!modal}>
  <Marquee/>
  <Wordmark {reveal} {shot} {gathering} {cue} column={tense} free={remaining>=0} playing={busy} win={!!hit}/>
  {#if shot}

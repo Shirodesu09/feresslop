@@ -10,7 +10,7 @@ main{position:relative;isolation:isolate;overflow:hidden;width:min(100vw,172dvh)
 .theatre,.theatre:after{position:absolute;inset:0;pointer-events:none}
 .theatre:after{content:"";background:linear-gradient(0deg,#080304 0%,transparent 22%),radial-gradient(ellipse at 26% 44%,#a7001e5c,transparent 49%),linear-gradient(90deg,#08030a5e,#0b050bae 48%,#0b050bb3 87%,#0803085c)}
 .performer{position:absolute;height:103%;aspect-ratio:1280/1854;top:-3%;left:25%;transform:translateX(-45%);filter:drop-shadow(6px 12px 16px #000);pointer-events:none}
-.performer canvas{width:100%;height:100%;display:block}
+.performer canvas{position:relative;z-index:1;width:100%;height:100%;display:block}
 .hand{position:absolute;inset:0}
 .zoom .performer{height:151%;top:-4%;left:22%;mask-image:linear-gradient(black 55%,transparent 70%)}
 .board{position:absolute;left:24%;width:100%;top:9%;height:100%;pointer-events:none}

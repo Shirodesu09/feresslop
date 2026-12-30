@@ -29,3 +29,7 @@ triumph
   bounds: 1351, 4, 129, 123
 gaze
   bounds: 1660, 825, 170, 122
+near-lid
+  bounds: 1510, 180, 170, 122
+far-lid
+  bounds: 1710, 180, 170, 122

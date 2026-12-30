@@ -1,10 +1,18 @@
 # Masque of Blood · Theatre art
 
+## house-front.png and rostrum.png
+
+The active plate is a stage-facing view into the house. Two continuous panoramas fill the stalls. Four groups painted from below occupy the foreground opera boxes. Two smaller groups follow the slanted gallery rails. All eight paintings share a Spine skeleton in `audience/Guests.json`. The weights taper into the chair upholstery, so the masks, shoulders and seated bodies stay together. Eye positions are marked in source pixels in `audience/rows.mjs`.
+
+Run `node artwork/audience/preview.mjs` after packing the audience to refresh the [offline close-up](../../outputs/Audience.html). Run `node tests/ensemble.mjs` for motion, mesh, light and offline viewer checks.
+
+The stage encoder also packs a separate polished ebony platform. Its top and contact shadows are anchored in the performer’s 1280 × 1854 coordinates. Run `node stage-assets.mjs` after changing either plate. Run `npm run audience` after changing seating in `artwork/audience/pack.mjs`. Run `npm run rehearsal` to refresh the offline stage.
+
 ## opera-house.png
 
-Current background. Created with image generation using the previous theatre for the camera and the Arlequina rehearsal for color and materials. View from the stage of a gothic Venetian opera house, with ruby velvet swags, gilded bat wings and harlequin diamonds, moonlit blue lancet windows, two tiers of curved boxes, candle sconces, banks of red seats and a reflective dark stage. Keep the seats empty for the animated masks.
+Previous background. Created with image generation using the previous theatre for the camera and the Arlequina rehearsal for color and materials. View from the stage of a gothic Venetian opera house, with ruby velvet swags, gilded bat wings and harlequin diamonds, moonlit blue lancet windows, two tiers of curved boxes, candle sconces, banks of red seats and a reflective dark stage. Keep the seats empty for the animated masks.
 
-The stage encoder writes this painting to `public/sprites/auditorium.webp`. The SVG in `src/Spectators.svelte` seats the original 35 guests, clips their silhouettes at the new railings and aligns the animated flames to the sconces. Coordinates use a 720 × 405 view box. Run `node tests/auditorium.mjs` with the preview running to check normal and Super modes.
+The stage encoder writes the active plate to `public/sprites/auditorium.webp`. The SVG in `src/Spectators.svelte` clips the painted groups at the new railings and aligns the animated flames to the sconces. Coordinates use a 720 × 405 view box. Run `node tests/auditorium.mjs` with the preview running to check normal and Super modes.
 
 ## Previous artwork
 ## stage-0.png

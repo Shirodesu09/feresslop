@@ -3,6 +3,7 @@ import {Spine,SpineTexture,TextureAtlas,SkeletonJson,AtlasAttachmentLoader} from
 import {mount,unmount} from 'svelte'
 import InkFlight from '../../src/InkFlight.svelte'
 import Spectators from '../../src/Spectators.svelte'
+import Platform from '../../src/Platform.svelte'
 import {mountPerformer} from '../../src/performer'
 import {planCast} from '../../src/cast'
 
@@ -22,6 +23,7 @@ async function embedded(){
 async function start(){
   const host=get('.performer'),target=get('main')
   mount(Spectators,{target:get('.theatre'),props:window.art.theatre})
+  mount(Platform,{target:host})
   await mountPerformer(host,get('.hand'),()=>({...state}),embedded)
   get('nav').hidden=false
   get('output').remove()

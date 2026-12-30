@@ -35,6 +35,8 @@ bone('chin','neck',347,138)
 bone('jaw','chin',400,58)
 bone('lips','chin',402,69)
 bone('eyes','chin',395,24)
+bone('near-lid','eyes',379,23)
+bone('far-lid','eyes',427,41)
 bone('cheek','chin',379,41)
 bone('curls','chin',244,30)
 bone('tresses','curls',181,66)
@@ -152,6 +154,20 @@ slot('smile','lips',undefined)
 region('smile','triumph',0,0,faceScale)
 slot('lids','eyes','gaze')
 region('lids','gaze',.24,-.033,faceScale)
+for(const name of ['near-lid','far-lid']){
+  slot(name,name,name)
+  slots.at(-1).color='ffffff00'
+  mesh(name,name,395.24-85*faceScale,24.033-61*faceScale,faceScale,26,23,(x,y)=>{
+    // The outer and inner corners stay put. Most travel is at the lash
+    // centre, tapering to zero at the fold of the upper lid.
+    const u=(x-395.24)/faceScale+85,v=(y-24.033)/faceScale+61
+    const near=name==='near-lid'
+    const distance=v-(near?.35*(u-59):.55*(u-137))
+    const edge=near?fade(27,61,distance):fade(75,97,distance)
+    const weight=edge*(near?bell(u,59,27):bell(u,138,14))
+    return {eyes:1-weight,[name]:weight}
+  })
+}
 slot('forearm','elbow','gauntlet')
 mesh('forearm','gauntlet',539-62*.793,424-208*.793,.793,15,17,(x,y)=>{
   const flex=.34*fade(-48,8,(x-660)*.61-(y-274)*.79)

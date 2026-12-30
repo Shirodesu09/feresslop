@@ -1,98 +1,82 @@
-import {Animation,AtlasAttachmentLoader,MixFrom,Physics,RegionAttachment,Skeleton,
-  SkeletonJson,TextureAtlas,isBoneTimeline,isSlotTimeline,type Slot} from '@esotericsoftware/spine-core'
+import {Application,Texture} from 'pixi.js'
+import {AtlasAttachmentLoader,MixFrom,SkeletonJson,Spine,SpineTexture,TextureAtlas} from '@esotericsoftware/spine-pixi-v8'
 import rig from '../artwork/audience/Guests.json'
 import atlasText from '../artwork/audience/Guests.atlas?raw'
 
-// Both the standalone rehearsal and the game use one SVG texture page.
-// Spine supplies slot placement and opacity. SVG clips the company at the
-// carved railings, so there is no additional game canvas or WebGL context.
-const atlas=new TextureAtlas(atlasText)
-const data=new SkeletonJson(new AtlasAttachmentLoader(atlas)).readSkeletonData(rig)
-export const page=atlas.pages[0]
-
-function region(slot:Slot){
-  const image=slot.pose.attachment as RegionAttachment
-  const tex=atlas.findRegion(image.path!)!
-  return {x:image.x-image.width/2,y:-image.y-image.height/2,
-    width:image.width,height:image.height,viewBox:[tex.x,tex.y,tex.width,tex.height].join(' ')}
-}
-
-function seatTrack(clip:Animation,name:string){
-  const timelines=clip.timelines.filter(t=>{
-    if(isBoneTimeline(t))return data.bones[t.boneIndex].name.startsWith(name+'-')
-    if(isSlotTimeline(t))return data.slots[t.slotIndex].name.startsWith(name+'-')
-    return false
-  })
-  return new Animation(name,timelines,clip.duration)
-}
-
-// Each take contains the entire cast for editing. Give each seat its own
-// clock during playback to keep the original 13–22 second stagger.
-const tracks=data.slots.filter(s=>s.name===s.attachmentName).map(({name},i)=>({
-  name,delay:i*7.31%19,period:13+i*11%10,
-  vigil:seatTrack(data.findAnimation('vigil')!,name),
-  curse:seatTrack(data.findAnimation('curse')!,name)
-}))
-
-export function createAudience(){
-  const rig=new Skeleton(data)
-  const guests=tracks.map(track=>{
-    const portrait=rig.findSlot(track.name)!
-    const eyes=rig.slots.filter(s=>s.bone===portrait.bone&&s!==portrait)
-    return {...track,neck:portrait.bone.appliedPose,portrait:region(portrait),
-      eyes:eyes.map(region),light:eyes[0].pose.color}
-  })
-
-  function mount(svg:SVGSVGElement){
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-    const stage=svg.closest('main')!
-    const elements=Array.from(svg.querySelectorAll<SVGGElement>('.guest'),g=>({
-      g,light:g.querySelector<SVGGElement>('.look')!,transform:'',alpha:-1
-    }))
-    const start=performance.now()
-    let frame=0,last=-Infinity,mode=''
-    function render(now:number){
-      const free=stage.classList.contains('free')
-      const next=reduced.matches?(free?'still-lit':'still'):(free?'curse':'vigil')
-      if(mode===next&&(reduced.matches||now-last<1000/26))return
-      if(mode!==next){
-        rig.setupPose()
-        mode=next
-        svg.setAttribute('data-take',mode)
-      }
-      last=now
-      if(!reduced.matches){
-        for(const member of guests){
-          const take=free?member.curse:member.vigil
-          const time=((now-start)*.001+member.delay)*take.duration/member.period
-          take.apply(rig,-1,time,true,null,1,MixFrom.setup,false,false,false)
-        }
-      }
-      rig.updateWorldTransform(Physics.none)
-      // The shared Pixi runtime can use Y-down coordinates. Convert from
-      // Spine's local axes to the theatre's top-left SVG coordinate system.
-      const sign=Skeleton.yDir
-      guests.forEach(({neck:b,light},i)=>{
-        const node=elements[i]
-        const transform='matrix('+[b.a,-sign*b.c,-b.b,sign*b.d,360+b.worldX,405-sign*b.worldY].map(n=>n.toFixed(5)).join(' ')+')'
-        const alpha=reduced.matches?(free?.8:0):Math.round(light.a*100)/100
-        if(transform!==node.transform){
-          node.g.setAttribute('transform',transform)
-          node.transform=transform
-        }
-        if(alpha!==node.alpha){
-          node.light.setAttribute('opacity',String(alpha))
-          node.alpha=alpha
-        }
-      })
+// A single skeleton deforms entire groups. Its weighted faces and collars
+// remain part of the paintings, with the chairs fixed in the same texture.
+export async function mountAudience(host:HTMLDivElement,url:string,
+  camera?:()=>{name:string,rect:number[]}){
+  const image=new Image()
+  image.src=url
+  await image.decode()
+  const atlas=new TextureAtlas(atlasText)
+  const page=Texture.from(image,true)
+  atlas.pages[0].setTexture(SpineTexture.from(page.source))
+  const data=new SkeletonJson(new AtlasAttachmentLoader(atlas)).readSkeletonData(rig)
+  const cast=new Spine({skeletonData:data,autoUpdate:false})
+  const vigil=data.findAnimation('vigil')!,curse=data.findAnimation('curse')!
+  const lights=cast.skeleton.slots.filter(s=>s.data.attachmentName==='ember')
+  const app=new Application()
+  await app.init({width:720,height:405,resolution:2.25,preference:'webgl',backgroundAlpha:0,autoStart:false})
+  app.stage.addChild(cast)
+  cast.position.set(360,405)
+  cast.eventMode='none'
+  host.appendChild(app.canvas)
+  const stage=host.closest('main')!
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let frame=0,last=-Infinity,mode='',light=stage.classList.contains('free')?1:0
+  const start=performance.now()
+  let section=''
+  function draw(now:number){
+    const free=stage.classList.contains('free'),quiet=reduced.matches
+    const next=quiet?(free?'still-lit':'still'):(free?'curse':'vigil')
+    // For the offline close-up, crop the original rig before rendering.
+    // The live theatre always draws the full stage behind its rails.
+    const focus=camera?.()
+    if(focus&&section!==focus.name){
+      section=focus.name
+      const [x,y,w,h]=focus.rect
+      const scale=w>120?7.5:8
+      app.renderer.resize(w*scale,h*scale,1)
+      cast.scale.set(scale)
+      cast.position.set((360-x)*scale,(405-y)*scale)
+      mode=''
     }
-    function tick(now:number){
-      render(now)
-      frame=requestAnimationFrame(tick)
+    if(next===mode&&(quiet||now-last<1000/24))return
+    const dt=Math.min(.1,(now-last)*.001)
+    last=now
+    if(mode!==next){
+      mode=next
+      host.dataset.take=mode
     }
-    tick(start)
-    return ()=>cancelAnimationFrame(frame)
+    const t=(now-start)*.001
+    const sk=cast.skeleton
+    sk.setupPose()
+    light=quiet?Number(free):light+(Number(free)-light)*(1-Math.exp(-dt*4.6))
+    if(quiet){
+      for(const slot of lights)slot.pose.color.a=light*.8
+    }else{
+      if(light<.999)vigil.apply(sk,-1,t,true,null,1,MixFrom.setup,false,false,false)
+      // Both clips share motion. Cross-fade only the eye illumination
+      // during the change of scene instead of restarting the seated poses.
+      if(light>.001)curse.apply(sk,-1,t,true,null,light>=.999?1:light,MixFrom.current,false,false,false)
+    }
+    if(section)for(const slot of sk.slots){
+      const id=slot.data.name
+      if(id!==section&&!id.startsWith(section+'-'))slot.pose.color.a=0
+    }
+    cast.update(0)
+    app.render()
   }
-  return {boxes:guests.slice(0,17),stalls:guests.slice(17),mount}
+  function tick(now:number){
+    draw(now)
+    frame=requestAnimationFrame(tick)
+  }
+  tick(start)
+  return ()=>{
+    cancelAnimationFrame(frame)
+    app.destroy(true,{children:true})
+    page.destroy(true)
+  }
 }
-

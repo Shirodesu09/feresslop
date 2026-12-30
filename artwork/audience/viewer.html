@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Audience · Masque of Blood</title>
+<style>
+@font-face{font-family:Cinzel;src:url(@cinzel)}
+@font-face{font-family:Barlow;src:url(@barlow)}
+*{box-sizing:border-box}
+body{margin:0;background:#060407;color:#fff2d5;font:18px Barlow,sans-serif}
+main{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:2vh;flex-direction:column;padding:22px 0;background:radial-gradient(ellipse at top,#2a0814,transparent 67%)}
+header{text-align:center}
+small{text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:#d8aa91}
+h1{margin:.15em auto 0;font:clamp(26px,4vw,55px)/1 Cinzel,serif}
+figure{margin:0;width:min(100%,calc(max(255px,100dvh - 230px) * var(--ratio)));aspect-ratio:var(--ratio);background:#08040a;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 4% 96%,transparent)}
+canvas{width:100%;height:100%;display:block}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;cursor:pointer;min-height:40px;padding:8px 14px;color:#d9c6b9;background:transparent;border:1px solid transparent;border-radius:3px}
+button[aria-pressed=true],button:hover{background:#230e17;border-color:#7f5a56;color:white}
+#curse{display:flex;align-items:center;gap:.6em}
+#curse:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#a73c45}
+#curse[aria-pressed=true]{border-color:#ce3448;background:#780215}
+#curse[aria-pressed=true]:before{background:#ffdfd1;box-shadow:0 0 9px 3px red}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,1fr)}button{font-size:16px;padding:6px}main{gap:3dvh}}
+</style>
+<main><header><small>Masque of Blood</small><h1>The Audience</h1></header>
+<figure aria-label="Seated masquerade guests"></figure>
+<nav aria-label="Seating sections"></nav>
+<button id="curse" aria-pressed="false">Red eyes</button></main>
+<script>@script</script></html>

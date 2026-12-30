@@ -9,10 +9,14 @@ stone
   bounds: 750, 4, 209, 199
 organ
   bounds: 975, 4, 580, 607
-glass
-  bounds: 4, 626, 490, 617
-clapper
-  bounds: 760, 270, 168, 305
+raven
+  bounds: 1170, 616, 616, 616
+pendant
+  bounds: 758, 283, 67, 112
+squint
+  bounds: 758, 419, 72, 48
+lid
+  bounds: 758, 474, 72, 48
 silk
   bounds: 508, 630, 645, 407
 rose

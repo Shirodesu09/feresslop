@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masque of Blood · Reel symbols</title>
+<style>
+@font-face{font-family:Cinzel;src:url(@cinzel)}
+@font-face{font-family:Barlow;src:url(@barlow)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -12%,#410514,#10070f 54%,#060406);color:#fff4dc;font:18px Barlow,sans-serif;text-align:center}
+main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,58px);padding:30px 4vw}
+small{font-size:14px;color:#dda286;text-transform:uppercase;letter-spacing:.26em}
+h1{margin:.14em 0 0;font:clamp(26px,4vw,54px) Cinzel,serif}
+section{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,1180px);border-block:1px solid #63424a;padding:24px 0}
+figure{margin:0;border-right:1px solid #44242f;display:grid;justify-items:center;align-items:center;gap:16px}
+figure:last-child{border:none}
+canvas{width:min(20vw,230px);height:auto}
+.compact canvas{width:98px}
+figcaption{font:clamp(15px,1.6vw,22px) Cinzel,serif}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px}
+input,button{cursor:pointer;accent-color:#d82142}
+button{font:inherit;color:white;border:1px solid #dc7966;background:#95152c;width:5em;padding:.4em .8em;border-radius:3px}
+label{display:flex;align-items:center;gap:.4em}
+output{font-variant-numeric:tabular-nums;min-width:3em}
+input[type=range]{width:min(33vw,370px)}
+@media(max-width:740px){section{grid-template-columns:1fr 1fr;gap:16px 0}figure:nth-child(2){border:none}canvas{width:min(37vw,176px)}main{gap:16px}figcaption{font:16px Barlow,sans-serif}nav{gap:12px}}
+</style>
+<main>
+<header><small>Masque of Blood</small><h1>Premium Symbols</h1></header>
+<section></section>
+<nav><button id="play" disabled>Play</button><input type="range" id="frame" min="0" value="0" aria-label="Animation frame"><output></output><label><input id="slow" type="checkbox">Half speed</label><label><input id="compact" type="checkbox">Reel size</label></nav>
+</main>
+<script>
+const {symbols,framesheets,columns,padding,size,frames,frameMs}=@manifest
+const get=q=>document.querySelector(q),bar=get('#frame'),play=get('#play')
+bar.max=frames-1
+let time=0,last=0,playing=false
+const items=symbols.map(({name},i)=>{
+  const img=new Image(),panel=document.createElement('figure'),caption=document.createElement('figcaption'),canvas=document.createElement('canvas')
+  canvas.width=canvas.height=size;caption.textContent=name
+  panel.append(canvas,caption);get('section').append(panel)
+  img.src=framesheets[i]
+  return {img,g:canvas.getContext('2d')}
+})
+function draw(){
+  const n=Math.floor(time/frameMs)%frames,x=padding+n%columns*(size+2*padding),y=padding+Math.floor(n/columns)*(size+2*padding)
+  for(const {g,img} of items){g.clearRect(0,0,size,size);g.drawImage(img,x,y,size,size,0,0,size,size)}
+  bar.value=n;get('output').textContent=(n+1)+' / '+frames
+}
+function tick(now){
+  if(!playing)return
+  time=(time+(now-last)*(get('#slow').checked?.5:1))%(frames*frameMs)
+  last=now;draw();requestAnimationFrame(tick)
+}
+function setPlay(v){
+  if(playing===v)return
+  playing=v;play.textContent=v?'Pause':'Play'
+  if(v){last=performance.now();requestAnimationFrame(tick)}
+}
+Promise.all(items.map(({img})=>img.decode())).then(()=>{
+  play.disabled=false;draw();setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  play.onclick=()=>setPlay(!playing)
+  bar.oninput=()=>{setPlay(false);time=bar.value*frameMs;draw()}
+  get('#compact').onchange=e=>get('section').classList.toggle('compact',e.target.checked)
+})
+</script></html>

@@ -1,0 +1,13 @@
+{
+  "frames": 60,
+  "frameMs": 40,
+  "columns": 8,
+  "size": 208,
+  "padding": 2,
+  "symbols": [
+    {"name":"String Marionette","file":"string-marionette"},
+    {"name":"Crystal Chandelier","file":"crystal-chandelier"},
+    {"name":"Doomsday Watch","file":"doomsday-watch"},
+    {"name":"Blind Seraph","file":"blind-seraph"}
+  ]
+}

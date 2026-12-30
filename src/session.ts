@@ -1,5 +1,6 @@
 ﻿import rules from '../math/main/fixtures/rules.json'
 import {titles,type Config,type Mode,type Event} from './types'
+import artwork from '../artwork/masquerade/symbols.json'
 
 const query=new URLSearchParams(location.search)
 // A premium study is always a recording, including the short preview URL.
@@ -30,10 +31,12 @@ export function sessionConfig(session:Config):Config{
  if(!levels.length)throw Error('No valid play levels')
  const social=socialLaunch||session.jurisdiction?.socialCasino||socialTokens.includes(session.currency)
  const currency=social&&!socialTokens.includes(session.currency)?(query.get('currency')==='XSC'?'XSC':'XGC'):session.currency
- // Older demo sessions may still send the previous symbol titles.
- const names=session.names.map((name,i)=>name==='Inkblot Moth'||name==='Ink Chalice'?rules.names[i]:name)
+ // Artwork labels belong to the client. Preserve the numeric ID and pay
+ // table used by the server and the original recorded rounds.
+ const names=session.names.map((name,i)=>artwork.symbols[i]?.name??name)
  return {...session,levels,currency,social,names}
 }
+export const classicNames=rules.names.slice(0,4)
 export function initialLevel(cfg:Config){
  const index=cfg.levels.indexOf(cfg.round?.bet??cfg.defaultBetLevel??cfg.levels[0])
  return index>=0?index:Math.max(0,cfg.levels.indexOf(cfg.defaultBetLevel??cfg.levels[0]))

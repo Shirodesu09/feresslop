@@ -4,15 +4,15 @@ Double-click **Play Masque of Blood.cmd** on Windows. The launcher selects Pytho
 
 ## Try the animation controls
 
-The chalice spills from the rim and splashes on its foot. Run `node tests/chalice.mjs` for sampled frames of the spill and landing. Reduced motion and the paytable use still art.
+The four premium symbols use the supplied Blood Masquerade II animations. Each 2.4 second loop has 60 frames. The reels use the original stills for reduced motion and the paytable.
 
-[Compare the four premium studies on the reels](http://127.0.0.1:5188/?premiums=study). Switch between **Original** and **New** while the board is idle. Play runs the same recorded 1.3× round for either design, without opening a wallet session. The ordinary demo still uses the original symbol set. See [the concept viewer](artwork/concepts/README.md) for the standalone animation controls and source files.
+[Compare the four premium studies on the reels](http://127.0.0.1:5188/?premiums=study). Switch between **Original** and **New** while the board is idle. Play runs the same recorded 1.3× round for either design, without opening a wallet session. The ordinary demo uses New. Run `node artwork/masquerade/preview.mjs` to build the [offline frame viewer](../outputs/Masquerade-symbols.html). The older Spine concepts are archived in [the concept viewer](artwork/concepts/README.md).
 
 Tap the performer while the reels are idle to invite a blood moth. Tap again to call the moth back to her hand. The next spin takes priority immediately. Hover a symbol or focus it with the keyboard to animate it. Tapping also shows its details. The system's reduced-motion setting suppresses these idle effects.
 
 In **Rules → Preview max win**, tap once during the count to show the final amount, then tap anywhere to close it. If the amount has already landed, a single tap closes the screen. **Continue** still works.
 
-The reel symbols have liquid interiors. The surface responds to reel landings, inspections and wins. The butterfly uses four Spine wing joints and the liquid follows its moving wing gems. The masks have separate eye, jaw and cheek motion.
+The card suits have liquid interiors. The surface responds to reel landings, inspections and wins. The butterfly in the performer animation uses four Spine wing joints. The masks have separate eye, jaw and cheek motion.
 
 ### Recorded reactions
 
@@ -53,7 +53,7 @@ Sound starts on a player gesture and respects the saved mute preference. The sco
 
 ## Play rules
 
-- Picture symbols rank Drowned Crown, Moth, Chalice, Key, then Heart, Spade, Club and Diamond. The porcelain mask is Wild, red eyes are Scatters and wax seals add blood.
+- Picture symbols rank String Marionette, Crystal Chandelier, Doomsday Watch, Blind Seraph, then Heart, Spade, Club and Diamond. The porcelain mask is Wild, red eyes are Scatters and wax seals add blood.
 - A base or enhanced sticky Wild starts a sequence. The 20× Feature Spin starts with two 2× Wilds. New Wilds earn another reveal up to eight total. A new Wild above or below a locked mask melts into it and doubles its multiplier. The source refills with a paying symbol before evaluation. An adjacent 16× takes precedence and makes the new mask stick separately. Otherwise, if both neighbors qualify, the upper one receives the merge. Wild increments add on each winning path. Nothing carries between paid rounds.
 - Two eyes hold both of their reels for one retry. Every symbol on the remaining three reels breaks away before those reels refill in order. Three start Regular and four start Super. Buying Regular or Super reveals the corresponding Scatters on a nonpaying entry board. Each bonus starts with 10 free spins. Regular costs 100× and has sticky Wilds with no meter. Super costs 250×. Both open with a Wild. Only Super collects drops from Wild arrivals and Wax Seals. Three drops remove the lowest remaining symbol from subsequent boards, add two spins and summon a Wild on the following spin. The order is Diamond, Club and Spade. After these three removals the meter stops. Wilds persist until the bonus ends and can reach 16×. The 30,000× cap ends any mode immediately.
 - Extreme costs 1,000× for one reveal with three 16× masks and the three lowest symbols removed.
@@ -119,7 +119,7 @@ The original music and Foley are packaged under public/audio. Base uses velvet, 
 
 ## Artwork
 
-The new [title](artwork/masque-of-blood.png) uses this [imagegen prompt](artwork/brand-prompt.md). The original reel sheet is artwork/press-sheet.png. The four premiums come from [blood-premiums.png](artwork/blood-premiums.png), created with the built-in imagegen tool using the [recorded prompt](artwork/premium-prompt.md). The separate heart and wax seal are artwork/heart.svg and artwork/press-seal.svg. Adjust the sprite bounds in encode.mjs and rebuild with `npm run art` and `npm run build`. The round publisher button uses the mask as a temporary emblem in src/Purchase.svelte.
+The new [title](artwork/masque-of-blood.png) uses this [imagegen prompt](artwork/brand-prompt.md). The premium art and [frame manifest](artwork/masquerade/symbols.json) live under `artwork/masquerade`. Run `node artwork/masquerade/pack.mjs` to rebuild the premium atlases, then `node tests/premium-frames.mjs` to check all 240 frames against the source files. The full art build also regenerates the audience, original symbols and award art.
 
 The four original [award emblems](artwork/awards-prompts.md) were produced with built-in imagegen. The two transparent sheets live in artwork/awards-0.png and artwork/awards-1.png. See [animation timeline](docs/animation_timeline.json) for the normal sequence.
 
