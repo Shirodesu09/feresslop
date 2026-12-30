@@ -84,10 +84,10 @@
 </div>
 
 <style>
- .ceremony{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;isolation:isolate;--glow:#af092b;--gold:#ffe19a}
+ .ceremony{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;isolation:isolate;--glow:#af092b;--gold:#f3eee1}
  .ceremony:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 52% 47%,#270307c9,#080208b0 58%,#07020886);animation:veil calc(.76s * var(--pace)) both}
  .ceremony[data-phase="4"]:before{display:none}
- .royal{--glow:#ff061d;--gold:#fff0bb}
+ .royal{--glow:#ff061d;--gold:#ffe7ca}
  .origin{position:absolute;left:54%;top:42%;width:0;height:0}
  .seal{position:absolute;translate:-50% -50%;width:min(14cqw,23cqh);aspect-ratio:1;filter:drop-shadow(0 0 1.4cqw var(--glow));animation:offer calc(.55s * var(--pace)) both}
  .seal i{width:100%;height:100%}
@@ -108,7 +108,7 @@
  .tier:before,.tier:after{content:'';height:.12cqw;width:6cqw;background:linear-gradient(90deg,transparent,#ffcd6d);margin:0 1.7cqw}
  .tier:after{transform:rotate(180deg)}
  .numbers{top:44%;height:20%;gap:1.6cqw;filter:drop-shadow(0 .48cqw 0 #630714) drop-shadow(0 .28cqw .27cqw black);animation:land calc(.45s * var(--pace)) cubic-bezier(.17,.77,.23,1.1) both}
- .numbers b,.numbers span{background:linear-gradient(#fff3c9 18%,#fffcef 37%,#ffdc8c 52%,#cb802d 55%,#ffe4a2 76%);background-clip:text;color:transparent}
+ .numbers b,.numbers span{background:linear-gradient(#fcf4db 18%,#fffef9 37%,#d6dae5 52%,#8a8391 55%,#f7eee5 76%);background-clip:text;color:transparent}
  .numbers b{font:900 15cqw/1 'Barlow Condensed',sans-serif;letter-spacing:.012em}
  .numbers span{font:900 6.7cqw/1.28 'Cinzel',serif;letter-spacing:-.045em;padding-top:.68cqw}
  .rule{top:64%;height:7%;color:#fff5dd;font:600 3cqw/1 var(--display);letter-spacing:.095em;animation:engrave calc(.38s * var(--pace)) calc(.14s * var(--pace)) both}

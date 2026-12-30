@@ -3,6 +3,7 @@ import {createLiquidInk} from './liquidInk'
 import {makeMoth,type Relics} from './reliquary'
 import {createBloodMotion} from './bloodMotion'
 import {createWildMotion} from './wildMotion'
+import type {PremiumPreview} from './premiumPreview'
 
 const clamp=(n:number)=>Math.min(1,Math.max(0,n))
 const bell=(p:number)=>Math.sin(Math.PI*clamp(p))**2
@@ -48,13 +49,14 @@ function engravings(){
   }}
 }
 
-export function createRelicMotion(sheet:Texture,relics:Relics){
-  const blood=createBloodMotion()
+export function createRelicMotion(sheet:Texture,relics:Relics,preview?:PremiumPreview){
+  const blood=createBloodMotion(sheet)
   const art=engravings()
   const mask=createWildMotion(sheet)
   const ink=createLiquidInk()
   const epoch=performance.now()
   function attach(reel:Container,icon:Sprite,index:number){
+    const study=preview?.attach(reel,icon,index)
     const group=new Container()
     group.pivot.set(160,160)
     reel.addChild(group)
@@ -90,6 +92,7 @@ export function createRelicMotion(sheet:Texture,relics:Relics){
       group.visible=false
       if(moth)moth.view.visible=false
       if(wild)wild.view.visible=false
+      if(study?.(id,now-epoch,now-inspected,now-landed,hitAge,rest,quiet))return
       if(quiet||icon.alpha<.05)return
       const age=now-epoch
       const cycle=((age+offset)%period)/1250
@@ -129,6 +132,8 @@ export function createRelicMotion(sheet:Texture,relics:Relics){
           break
         }
         case 2:
+          icon.visible=false
+          stamp(blood.chalice,160,160,1,1)
           glint(111,28,energy,.65)
           glint(157,88,bell((t-.22)/.68)*accent,.55)
           break

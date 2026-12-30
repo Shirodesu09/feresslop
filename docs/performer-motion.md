@@ -10,15 +10,17 @@ In the game, tap Arlequina between rounds to call the moth. The [base replay](ht
 
 The editable interchange file is [Arlequina.json](../artwork/arlequina/Arlequina.json) with the adjacent images folder. It was authored programmatically for Spine 4.3. Use Import Data in Spine with the JSON and set the images directory to the adjacent images folder. Save editor changes separately before regenerating from the scripts.
 
-The two illustration plates were generated for this character. Her costume draws on the theatre backdrop, the original masked hostess and the diamond patterns in [Lorenzi’s Arlequine costume design](https://www.metmuseum.org/art/collection/search/735969). No third-party character art is bundled. The slot uses the [official Spine PixiJS runtime](https://esotericsoftware.com/spine-pixi). The runtime notice is in [Spine-LICENSE.txt](../public/sprites/Spine-LICENSE.txt).
+The illustration plates include the costume behind the supporting arm, the original head, a separate smile and five glove poses. Her costume draws on the theatre backdrop, the original masked hostess and the diamond patterns in [Lorenzi’s Arlequine costume design](https://www.metmuseum.org/art/collection/search/735969). No third-party character art is bundled. The slot uses the [official Spine PixiJS runtime](https://esotericsoftware.com/spine-pixi). The runtime notice is in [Spine-LICENSE.txt](../public/sprites/Spine-LICENSE.txt).
 
 | Clip | Action | Timing |
 | --- | --- | --- |
 | vigil | Weight transfer, breathing, blinks, drifting curls and train | 8 s loop beneath other cues |
 | beckon | Palm lifts and closes around the drop, then reopens | 2.68 s, starting 2 s into the 16 s idle cycle |
 | blood-moth | Dip, toss, follow the moth and catch it | 4.95 s, starting at 8 s or on request |
-| blood-lash | Plant, draw back, clench, extend, point, recover | Fist at 9.8%, fingers at 31.4%, impact at 100% of cast duration |
+| blood-lash | Plant, draw back, clench, extend, point, recover | Cup at 4.6%, fist at 12.4%, unfurl at 24.6%, point at 33.9%, impact at 100% of the cast duration |
 | encore | Raise the arm, laugh in three beats and settle | 1.6 s per visible win tier |
+
+The 39-bone skeleton uses separate layers for the bodice, skirt, resting arm, forearm, hand, head, lids and mouth. Passing poses keep their speed. The planted boots, knees, pelvis and waist carry the change of weight. Hair and silk settle after the motion reverses.
 
 The WebGL skeleton and Canvas beam sample the same animation frame. The muzzle follows the palm, knuckles and fingertips in sequence. Impact is clocked independently of render speed. The reel renderer owns the separate collision that updates the merge multiplier. No character code selects outcomes or delays a spin. Reduced motion holds a resting pose and keeps the contact callback.
 

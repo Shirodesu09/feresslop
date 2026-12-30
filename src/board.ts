@@ -1,4 +1,4 @@
-﻿import {Application,Container,Assets,Rectangle,Sprite,Texture,Graphics} from 'pixi.js'
+import {Application,Container,Assets,Rectangle,Sprite,Texture,Graphics} from 'pixi.js'
 import type {Pair} from './types'
 import {fractureLayer} from './shatter'
 import {contact,makeFusion,trajectory} from './fusion'
@@ -64,12 +64,12 @@ function makeWildMark(value:number){
  ctx.translate(47,33)
  const max=value===16
  const plate=new Path2D('M-39 0L-34 -10 -32 -19 -8 -19 0 -21 8 -19 32 -19 34 -10 39 0 34 10 32 19 8 19 0 21 -8 19 -32 19 -34 10Z')
- const gold=ctx.createLinearGradient(-22,-23,15,23)
- gold.addColorStop(0,'#ffe4a3')
- gold.addColorStop(.27,'#b26e2d')
- gold.addColorStop(.5,'#ffefbb')
- gold.addColorStop(.72,'#ac5b1a')
- gold.addColorStop(1,'#ffdd8e')
+ const silver=ctx.createLinearGradient(-22,-23,15,23)
+ silver.addColorStop(0,'#f6f5ed')
+ silver.addColorStop(.27,'#697486')
+ silver.addColorStop(.5,'#f5f1e5')
+ silver.addColorStop(.72,'#505765')
+ silver.addColorStop(1,'#ece7da')
  const enamel=ctx.createLinearGradient(0,-18,0,18)
  enamel.addColorStop(0,max?'#ff4334':'#501a14')
  enamel.addColorStop(.31,max?'#c80420':'#230b0c')
@@ -79,12 +79,12 @@ function makeWildMark(value:number){
  ctx.strokeStyle='#090203'
  ctx.lineWidth=7
  ctx.stroke(plate)
- ctx.strokeStyle=gold
+ ctx.strokeStyle=silver
  ctx.lineWidth=4.2
  ctx.stroke(plate)
  ctx.fillStyle=enamel
  ctx.fill(plate)
- ctx.fillStyle=gold
+ ctx.fillStyle=silver
  ctx.fill(new Path2D('M-36 0L-32 -5 -29 0 -32 5Z M36 0L32 -5 29 0 32 5Z'))
  ctx.font='italic 900 43px "Barlow Condensed",sans-serif'
  ctx.textBaseline='alphabetic'
@@ -98,7 +98,7 @@ function makeWildMark(value:number){
  ctx.translate(max?18:12,2)
  ctx.lineWidth=5.2
  ctx.lineCap='round'
- ctx.strokeStyle=gold
+ ctx.strokeStyle=silver
  ctx.stroke(new Path2D('M-7 -7L7 7M7 -7L-7 7'))
  return Texture.from(surface)
 }
@@ -184,15 +184,17 @@ type ReelStop=(column:number,last:boolean,eyes:number)=>void
 type Motion={release:number,start:number,impact:number,travel:number,settleMs:number,heavy:boolean,staged:boolean}
 type Stop={c:number,at:number,tense:boolean,eyes:number}
 
-export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:ReelStop,onAnticipation?:(column:number)=>void){
+export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:ReelStop,onAnticipation?:(column:number)=>void,study=false){
  const app=new Application()
  await app.init({width:700,height:460,resolution:2,backgroundAlpha:0,antialias:true,preference:'webgl'})
  host.appendChild(app.canvas)
- const [sheet,props]=await Promise.all([
+ const [original,props]=await Promise.all([
    Assets.load<Texture>('/sprites/gallery-relics.webp'),
    loadRelics(),
    document.fonts.load('italic 900 43px "Barlow Condensed"','1248').catch(()=>[])
  ])
+ const preview=study?await (await import('./premiumPreview')).loadPremiumPreview(original):undefined
+ const sheet=preview?.sheet??original
  sheet.source.autoGenerateMipmaps=true
  sheet.source.style.mipmapFilter='linear'
  const textures=Array.from({length:11},(_,i)=>new Texture({
@@ -226,7 +228,7 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
  }
  const fusion=makeFusion(),stream=fusion.root
  const fracture=reels.map(reel=>fractureLayer(reel,sheet))
- const relics=createRelicMotion(sheet,props)
+ const relics=createRelicMotion(original,props,preview)
  let idle=true
  stream.zIndex=5
  const slots=initial.map((symbol,i)=>{
@@ -671,12 +673,14 @@ export async function createBoard(host:HTMLElement,initial:number[],onReelStop?:
  app.ticker.add(draw)
  return {
    show,finish,highlight,drop,melt,refill,collectBlood,wipe,setWilds,
+   selectArt(active:boolean){preview?.select(active);draw()},
    inspect(i:number){slots[i]?.detail.inspect()},
    setIdle(rest:boolean){idle=rest;app.ticker.maxFPS=idle?18:60},
    destroy(){
      if(!stream.parent)stream.destroy()
      app.destroy(true,{children:true})
      relics.destroy()
+     preview?.destroy()
      stain.destroy(true)
      ribbons.destroy(true)
      eyeLight.destroy(true)

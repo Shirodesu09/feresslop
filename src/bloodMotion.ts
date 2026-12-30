@@ -12,7 +12,6 @@ type Run=[x:number,y:number,length:number,radius:number,fall:number,seconds:numb
 const runs:Partial<Record<number,Run[]>>={
   0:[[194,283,19,4.1,17,4.84],[221,299,14,4.5,22,3.86]],
   1:[[69,279,22,4.4,25,3.89],[251,279,20,4.5,26,4.43]],
-  2:[[218,141,31,4.8,42,3.27],[240,105,24,4.2,48,4.16]],
   3:[[95,111,19,4.7,68,4.22]],
   8:[[111,216,22,4.1,28,6.3],[213,199,20,4,34,4.72]]
 }
@@ -27,7 +26,7 @@ function pendantDepth(p:number){
 // One continuous outline from the flared root through a thinning neck
 // to the belly of a bead. Bake the changing curvature and wet highlight
 // once for all 18 cells. Runtime work is limited to sprite transforms.
-function bloodArt(){
+function bloodArt(sheet:Texture){
   const canvas=document.createElement('canvas')
   canvas.width=1024
   canvas.height=800
@@ -101,41 +100,25 @@ function bloodArt(){
     ink('#ffdbc0','M12 13Q3 22 9 29Q7 24 12 13')
     ink('#fff2d2','M19 34Q25 32 27 27Q26 34 19 34')
   })
-  const surface=Array.from({length:48},(_,i)=>tile(68+i%6*158,2+Math.floor(i/6)*47,154,44,()=>{
-    const a=tau*i/48
-    ctx.beginPath()
-    ctx.ellipse(77,22,75,17,-.05,0,tau)
-    ctx.clip()
-    ctx.fillStyle='#600013'
-    ctx.fillRect(0,0,154,44)
-    for(let j=0;j<2;j++){
-      ctx.beginPath()
-      for(let x=0;x<=156;x+=3){
-        const y=14+9*j+6*Math.sin(a+j*2.1+x*.054)+3*Math.sin(x*.105-a*2)
-        if(!x)ctx.moveTo(x,y)
-        else ctx.lineTo(x,y)
-      }
-      ctx.lineTo(154,44)
-      ctx.lineTo(0,44)
-      ctx.fillStyle=j?'#ed0016':'#aa0014'
-      ctx.fill()
-      ctx.strokeStyle=j?'#ff8873':'#f40120'
-      ctx.lineWidth=2.8
-      ctx.stroke()
-    }
-    const x=79+45*Math.cos(a)
-    ctx.beginPath()
-    ctx.ellipse(x,22,21,5,-.08,.19,2.63)
-    ctx.strokeStyle='#ffe0bd'
-    ctx.lineWidth=2.4
-    ctx.stroke()
-  }))
+  // Restore the gold under the baked spill from the cup's clean side. Only
+  // the wet quadrant is replaced. Keep the engraving, jewel and stem intact.
+  // The atlas used by the paytable and reduced-motion renderer stays untouched.
+  const chalice=tile(68,2,320,320,()=>{
+    const image=sheet.source.resource as CanvasImageSource
+    const print=()=>ctx.drawImage(image,640,0,320,320,0,0,320,320)
+    print()
+    ctx.clip(new Path2D('M159 22H275V219H201V87L190 67L173 62L159 54Z'))
+    ctx.clearRect(0,0,320,320)
+    ctx.translate(319,0)
+    ctx.scale(-1,1)
+    print()
+  })
   atlas.source.update()
-  return {pendant,bead,surface,destroy(){frames.forEach(t=>t.destroy());atlas.destroy(true)}}
+  return {pendant,bead,chalice,destroy(){frames.forEach(t=>t.destroy());atlas.destroy(true)}}
 }
 
-export function createBloodMotion(){
-  const art=bloodArt()
+export function createBloodMotion(sheet:Texture){
+  const art=bloodArt(sheet)
   const epoch=performance.now()
   function attach(group:Container,index:number){
     const drops=Array.from({length:12},()=>{
@@ -161,17 +144,6 @@ export function createBloodMotion(){
       const channels=runs[id]
       const time=(now-epoch)*.001
       count=0
-      if(id===2){
-        const phase=(time*.51+index*.379)%1
-        draw(art.surface[Math.floor(phase*art.surface.length)],157,38,142,17+4*impact,.66,.045*Math.sin(phase*tau))
-        // A small pair of ballistic splashes at the rim, offset in time.
-        for(let j=0;j<2;j++){
-          const p=((phase+.13*j)%1)/.36
-          if(p>=1)continue
-          const size=(j?7:11)*Math.sin(Math.PI*p)
-          draw(art.bead,128+58*j+(2*j-1)*24*p,38-4*p*(1-p)*(21+10*impact),size,size*1.49,1,(2*j-1)*.32)
-        }
-      }
       if(id===8){
         // Wet the mask's two printed tear paths in opposite phases.
         for(let j=0;j<2;j++){
@@ -218,5 +190,5 @@ export function createBloodMotion(){
       return count>0
     }
   }
-  return {attach,destroy(){art.destroy()}}
+  return {attach,chalice:art.chalice,destroy(){art.destroy()}}
 }

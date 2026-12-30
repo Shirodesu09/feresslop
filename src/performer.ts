@@ -40,7 +40,7 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
   const joint=(name:string)=>rig.findBone(name)!
   const joints=Object.fromEntries(rig.bones.map(b=>[b.data.name,b.pose]))
   const clips=Object.fromEntries(rig.data.animations.map(a=>[a.name,a]))
-  const hand=rig.findSlot('gesture')!,eyes=rig.findSlot('lids')!
+  const eyes=rig.findSlot('lids')!,hipOrigin=joint('hips').data.setupPose.x
   await app.init({width,height,resolution:.72,preference:'webgl',backgroundAlpha:0,antialias:true,autoStart:false})
   host.prepend(app.canvas)
   const actor=new Container()
@@ -65,6 +65,7 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
   let old=pose(),last=0,idleTime=0,invited=-20,deal=-20,gather=-20,win=-20
   let pointerX=0,pointerY=0,lookUntil=0,gaze=0,nod=0
   let oldTilt=0,swing=0,velocity=0,rest=1
+  let silkX=0,liningX=0,hairTilt=-7,lastHead=-7
   function look(e:PointerEvent){
     if(e.pointerType!=='mouse'||reduced.matches)return
     pointerX=e.clientX/innerWidth-.5
@@ -83,7 +84,7 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
     const state=pose(),quiet=reduced.matches
     if(now<=sampled)return
     if(quiet&&wasQuiet&&state.free===old.free)return
-    if(!quiet&&!wasQuiet&&!state.shot&&!state.playing&&now-sampled<1000/45)return
+    if(!quiet&&!wasQuiet&&!state.shot&&!state.playing&&now-sampled<15)return
     sampled=now
     wasQuiet=quiet
     const t=(now-start)*.001
@@ -113,7 +114,7 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
     rig.setupPose()
     if(!quiet){
       const strength=cast?ease(age/.18)*(1-ease((age-1)/.48)):0
-      apply('vigil',t,(1-.8*strength)*(1-.42*acting.follow),true)
+      apply('vigil',t,(1-.65*strength)*(1-.42*acting.follow),true)
       if(rest>.01&&moth>=0&&moth<5)apply('blood-moth',moth,rest)
       else if(rest>.01&&cycle>2&&cycle<4.7)apply('beckon',cycle-2,rest)
       if(acting.rank&&acting.age<1.6)apply('encore',acting.age)
@@ -132,29 +133,53 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
       const toss=pulse((t-deal-.13)/.11)-.72*pulse((t-deal-.4)/.18)
       const lift=pulse((t-gather-.28)/.265)
       const smile=pulse((t-win-.26)/.19)
-      joints.hips.x+=response.lean*21+5*toss
-      joints.hips.y-=response.dip*19+5*toss
-      joints.ribs.rotation-=response.lean*3.7+1.4*toss
-      joints.chin.rotation+=-response.chin*55-9*nod-4*toss+6*smile+6*lift
-      joints.chin.x+=gaze*13+response.pupil*6
+      joints.hips.x+=response.lean*15+4*toss
+      joints.hips.y-=response.dip*14+4*toss
+      joints['knee-L'].x+=response.lean*7
+      joints['knee-R'].x+=response.lean*10
+      joints.waist.rotation-=response.lean*1.1
+      joints.ribs.rotation-=response.lean*2.1+1.2*toss
+      joints['back-elbow'].x-=response.lean*10+4*lift
+      joints['hip-fingers'].rotation+=response.raise*5-4*lift
+      joints.neck.x+=response.lean*6+gaze*6
+      joints.chin.rotation+=-response.chin*32-6*nod-3*toss+3*smile+4*lift
+      joints.chin.x+=gaze*6+response.pupil*4
+      joints.eyes.x+=gaze*2+response.pupil*1.6
+      joints.eyes.y-=nod*3+response.dip*.6
+      joints.cheek.y+=smile*3.2+response.grin*2
+      joints.jaw.y-=acting.laugh*3+acting.surprise*2
       joints.shoulder.rotation+=(1-strength)*(-response.arm*52+lift*18-5*toss)
       joints.elbow.rotation+=(1-strength)*(response.arm*31-lift*6+8*toss)
       joints.wrist.rotation-=response.wrist*35
       joints.fingers.rotation+=response.raise*8
       if(acting.release>.55)rig.setAttachment('lids',null)
-      // Jewellery carries angular momentum past the head's reversal.
-      const tilt=joints.chin.rotation+joints.ribs.rotation
+      // The chain responds to acceleration, while the lining of the train
+      // follows the heavier overskirt. Measure the authored pose first so
+      // no secondary displacement feeds back into the next sample.
+      const shift=joints.hips.x-hipOrigin
+      silkX+=(shift-silkX)*(1-Math.exp(-dt*9))
+      liningX+=(silkX-liningX)*(1-Math.exp(-dt*5))
+      joints.chains.x+=(silkX-shift)*.32
+      joints.overskirt.rotation+=(silkX-shift)*.07
+      joints.velvet.x+=(liningX-silkX)*.32
+      joints.lining.x+=(liningX-shift)*.21
+      const tilt=joints.chin.rotation+joints.ribs.rotation+joints.waist.rotation
+      hairTilt+=(tilt-hairTilt)*(1-Math.exp(-dt*11))
+      lastHead+=(hairTilt-lastHead)*(1-Math.exp(-dt*8))
+      joints.curls.rotation+=(hairTilt-tilt)*.33
+      joints.tresses.rotation+=(lastHead-hairTilt)*.56
       velocity-=(tilt-oldTilt)*6
       oldTilt=tilt
       velocity=(velocity-swing*82*dt)*Math.exp(-6*dt)
       swing=Math.min(16,Math.max(-16,swing+velocity*dt))
-      joints.bellL.rotation+=swing-.63*tilt
-      joints.bellR.rotation+=.77*swing-.62*tilt
-      joints.garnet.rotation+=swing-.75*tilt
+      joints.bellL.rotation+=.72*swing-.48*tilt
+      joints.bellR.rotation+=.59*swing-.52*tilt
+      joints.garnet.rotation+=.68*swing-.64*tilt
     }else{
       joints.chin.rotation=-7
       oldTilt=-7
-      velocity=swing=0
+      velocity=swing=silkX=liningX=0
+      hairTilt=lastHead=-7
     }
     lady.update(0)
     const head=joint('chin').appliedPose
@@ -162,16 +187,19 @@ export async function mountPerformer(host:HTMLElement,marker:HTMLElement,pose:()
     for(const eye of [leftEye,rightEye]){
       const x=eye===leftEye?32:84,y=eye===leftEye?117:96
       eye.position.set(lady.x+head.worldX+head.a*x+head.b*y,lady.y+head.worldY+head.c*x+head.d*y)
-      eye.alpha=(eyes.pose.attachment||acting.rank) ? .26+.67*flare : 0
+      eye.alpha=eyes.pose.attachment ? (.26+.67*flare)*joints.eyes.scaleY : 0
       eye.scale.set(.14+.21*flare,.085+.12*flare)
     }
 
-    const grip=hand.pose.attachment?.name
-    const socket=joint(grip==='command'?'point':grip==='clench'?'knuckle':'palm').appliedPose
     const empty=cast?ease(age/.15)*(1-ease((age-1.08)/.37)):0
     const close=quiet||moth>=0||cast?0:rest*ease((cycle-2.9)/.24)*(1-ease((cycle-3.63)/.33))
     const float=quiet?0:8*Math.sin(t*3.12)
-    const x=lady.x+socket.worldX,y=lady.y+socket.worldY-(grip==='offer'?(98+float)*(1-empty)*(1-close):0)
+    // The energy rolls from palm to knuckles to the casting fingertips.
+    // Sampling a continuous path prevents the beam jumping on a hand key.
+    const palm=joint('palm').appliedPose,fist=joint('knuckle').appliedPose,tip=joint('point').appliedPose
+    const grip=Math.max(close,empty),reach=cast?ease((age-.235)/.11)*(1-ease((age-.98)/.17)):0
+    const x=lady.x+palm.worldX+(fist.worldX-palm.worldX)*grip+(tip.worldX-fist.worldX)*reach
+    const y=lady.y+palm.worldY+(fist.worldY-palm.worldY)*grip+(tip.worldY-fist.worldY)*reach-(98+float)*(1-grip)
     const winged=familiar(moth+.77,x,y,quiet?0:rest)
     const charge=quiet?0:acting.hook+.65*acting.charge+.26*acting.follow+(cast?.wind??0)
     const size=(1-winged)*(1-empty)*(1-close)*(1+.39*charge)

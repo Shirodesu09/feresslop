@@ -39,6 +39,113 @@ const colors=[
 const side=144,pitch=side+4,steps=34
 const impulse=(age:number)=>age>=0&&age<1900?Math.exp(-age*.0026)*Math.sin(age*.014):0
 
+// One spill follows the outside of the cup. The surface, spill and splash
+// share the same small canvas tile, including the tilt from a reel stop.
+function chaliceSpill(ctx:CanvasRenderingContext2D,now:number,index:number,impact:number){
+  const ease=(v:number)=>{const p=Math.max(0,Math.min(1,v));return p*p*(3-2*p)}
+  const period=3420+(index%4)*170
+  const p=(now/period+index*.618034)%1
+  const wet=ease(p/.15)*(1-ease((p-.73)/.23))
+  const kick=impact<0||impact>850?0:ease(impact/120)*(1-ease((impact-180)/670))
+  if(wet+kick<.003)return
+  const tau=2*Math.PI
+  function oval(x:number,y:number,w:number,h:number,color:string,angle=0){
+    ctx.fillStyle=color
+    ctx.beginPath();ctx.ellipse(x,y,w,h,angle,0,tau);ctx.fill()
+  }
+  function gloss(x:number,w:number){
+    const liquid=ctx.createLinearGradient(x-w,0,x+w,0)
+    liquid.addColorStop(0,'#55000b')
+    liquid.addColorStop(.25,'#fa1327')
+    liquid.addColorStop(.54,'#d00013')
+    liquid.addColorStop(.82,'#74000c')
+    liquid.addColorStop(1,'#ff1022')
+    return liquid
+  }
+  // A flared lip narrows into a tail behind the round advancing bead.
+  function pour(x:number,y:number,reach:number,bend:number,r:number,pinch=0){
+    if(reach<1||r<.6)return
+    const tip=x+bend,end=y+reach
+    const neck=r*(.64-.6*pinch),joint=y+reach*.7
+    const base=Math.min(reach*.3,21)
+    ctx.beginPath()
+    ctx.moveTo(x-2.4*r,y)
+    ctx.bezierCurveTo(x-r,y+3,x-.8*r,y+base,tip-neck,joint)
+    ctx.bezierCurveTo(tip-neck,joint+(end-joint)*.5,tip-r,end-r,tip-r,end)
+    ctx.bezierCurveTo(tip-r,end+1.6*r,tip+r,end+1.6*r,tip+r,end)
+    ctx.bezierCurveTo(tip+r,end-r,tip+neck,joint+(end-joint)*.5,tip+neck,joint)
+    ctx.bezierCurveTo(x+r,y+base,x+r,y+3,x+2.4*r,y-2)
+    ctx.lineWidth=2.4;ctx.strokeStyle='#45020c';ctx.stroke()
+    ctx.fillStyle=gloss(tip,r*1.25);ctx.fill()
+    oval(tip-.42*r,end-.11*r,.2*r,.53*r,'#ffe0bf',.15)
+    ctx.beginPath()
+    ctx.moveTo(x-.61*r,y+3)
+    ctx.quadraticCurveTo(x-.58*r,y+base*.6,tip-neck*.52,joint)
+    ctx.strokeStyle='#ff8374';ctx.lineWidth=1.95*(1-pinch);ctx.stroke()
+  }
+  const split=.62
+  const grow=ease((p-.1)/.31)
+  const stretch=ease((p-.37)/.25)
+  const recoil=ease((p-split)/.17)
+  const neck=ease((p-.525)/.095)
+  const reach=p<split?77*grow+51*stretch:90*(1-recoil)+7*recoil
+  const r=(p<split?5+4.7*grow:1.9+3*recoil)*wet
+  const tipX=218
+  // Two shorter, staggered rivulets stay on the porcelain. The long
+  // one clears the underside at y=123, then stretches under gravity.
+  pour(194,48,57*ease((p-.14)/.31)*(1-ease((p-.55)/.28)),5,5.8*wet)
+  pour(239,41,61*ease((p-.05)/.27)*(1-ease((p-.39)/.42)),-3,6.4*wet)
+  pour(224,44,reach,-6,r,p<split?neck:1-recoil)
+  // A fresh slosh crosses the opposite lip on a win, landing or inspection.
+  // It leaves the ongoing drip's phase and release velocity uninterrupted.
+  pour(94,41,49*kick,5,6.3*kick)
+  if(wet>.01){
+    ctx.save()
+    ctx.translate(215,44)
+    ctx.scale(wet,wet*(1+.26*kick))
+    ctx.beginPath()
+    ctx.moveTo(-51,3)
+    ctx.bezierCurveTo(-27,1,-14,-10,10,-10)
+    ctx.bezierCurveTo(27,-11,42,-9,35,3)
+    ctx.bezierCurveTo(22,-1,17,21,8,17)
+    ctx.bezierCurveTo(-5,6,-10,21,-25,13)
+    ctx.quadraticCurveTo(-41,7,-51,3)
+    const lip=ctx.createLinearGradient(0,-9,0,17)
+    lip.addColorStop(0,'#81000c');lip.addColorStop(.32,'#fd1825')
+    lip.addColorStop(.61,'#c20016');lip.addColorStop(1,'#690012')
+    ctx.fillStyle=lip;ctx.fill()
+    oval(-18,4,17,1.7,'#ff6254',.08)
+    oval(8,-1,11,1.9,'#fff1ce',-.15)
+    oval(24,-5,4,1.35,'#ffb78a',.1)
+    ctx.restore()
+  }
+  if(p<split)return
+  // A falling bead lands on the gilded foot. Its mass spreads sideways
+  // into a short film as four smaller drops fly out and fall back.
+  const fall=(p-split)*period/336
+  if(fall<1){
+    const elongation=1+.61*Math.exp(-fall*4)*Math.cos(fall*11)+.34*fall*fall
+    const x=tipX-3*fall,y=172+83*fall*fall
+    const width=10/Math.sqrt(elongation)
+    oval(x,y,width+1.7,12*elongation+1.7,'#39020b')
+    oval(x,y,width,12*elongation,'#ed001a')
+    oval(x+width*.28,y+1,width*.59,9*elongation,'#980014')
+    oval(x-width*.42,y-1,2.25,5.7*elongation,'#fff1ca',.23)
+    return
+  }
+  const splash=(fall-1)*336/382
+  if(splash>=1)return
+  const fade=1-ease((splash-.42)/.58)
+  oval(215,265,(10+18*ease(splash*3))*fade,6*fade,'#d5011b',.28)
+  for(let i=0;i<4;i++){
+    const size=(4.9-.63*i)*fade
+    const x=215+(i%2?1:-1)*(4+splash*(27+9*i))
+    const y=263-4*splash*(1-splash)*(18+8*i)+splash*12
+    oval(x,y,size,size*1.65,'#ef0318',i%2?.65:-.65)
+    oval(x-1,y-1,size*.38,size*.68,'#ffa287')
+  }
+}
+
 // One atlas upload for all reels. Every cavity has a primary standing wave,
 // a travelling ripple and a damped reaction to reel deceleration or inspection.
 export function createLiquidInk(){
@@ -129,6 +236,7 @@ export function createLiquidInk(){
         }
         ctx.restore()
       }
+      if(id===2)chaliceSpill(ctx,now,index,Math.min(hit<0?Infinity:hit,land<0?Infinity:land,touch))
       ctx.restore()
       return texture
     }

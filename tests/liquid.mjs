@@ -7,17 +7,10 @@ import {fileURLToPath} from 'node:url'
 // Exercise the game painter in isolation, including the infrequent seal and
 // all 18 atlas slots. Use actual Canvas2D pixels rather than checking timers.
 const result=await build({
-  entryPoints:[fileURLToPath(new URL('../src/liquidInk.ts',import.meta.url))],
-  bundle:true,write:false,format:'iife',globalName:'ink',
-  plugins:[{name:'atlas-probe',setup(b){
-    b.onResolve({filter:/^pixi\.js$/},()=>({path:'pixi',namespace:'probe'}))
-    b.onLoad({filter:/.*/,namespace:'probe'},()=>({contents:`
-      export class Rectangle {constructor(x,y,w,h){Object.assign(this,{x,y,w,h})}}
-      export class Texture {
-        static from(image){return {source:{image,update(){},},destroy(){}}}
-        constructor(opts){Object.assign(this,opts)} destroy(){}
-      }`}))
-  }}]
+  stdin:{contents:`export {createBloodMotion} from './bloodMotion'
+    export {createLiquidInk} from './liquidInk'
+    export {Texture} from 'pixi.js'`,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
+  bundle:true,write:false,format:'iife',globalName:'ink'
 })
 const browser=await chromium.launch({channel:'msedge'})
 try{
@@ -30,18 +23,22 @@ try{
     image.src='data:image/webp;base64,'+data
     await image.decode()
     const ctx=document.querySelector('canvas').getContext('2d')
+    const sheet=ink.Texture.from(image),art=ink.createBloodMotion(sheet)
     const painter=ink.createLiquidInk()
     const changes=[]
     for(let i=0;i<18;i++){
       const id=i%11,tile=painter.attach(i)
       const read=(time,age)=>{
-        const {frame:{x,y,w,h},source}=tile(id,time,Infinity,Infinity,age)
-        const data=source.image.getContext('2d').getImageData(x,y,w,h).data
+        const {frame:{x,y,width:w,height:h},source}=tile(id,time,Infinity,Infinity,age)
+        const data=source.resource.getContext('2d').getImageData(x,y,w,h).data
         if(i<11){
           const px=id%4*270,py=Math.floor(id/4)*270
           ctx.clearRect(px,py,270,270)
-          ctx.drawImage(image,id%4*320,Math.floor(id/4)*320,320,320,px,py,270,270)
-          ctx.drawImage(source.image,x,y,w,h,px,py,270,270)
+          if(id===2){
+            const frame=art.chalice.frame
+            ctx.drawImage(art.chalice.source.resource,frame.x,frame.y,frame.width,frame.height,px,py,270,270)
+          }else ctx.drawImage(image,id%4*320,Math.floor(id/4)*320,320,320,px,py,270,270)
+          ctx.drawImage(source.resource,x,y,w,h,px,py,270,270)
         }
         return data
       }
@@ -50,7 +47,7 @@ try{
       changes.push([diff(a,b),diff(b,c),diff(c,d)])
     }
     painter.commit()
-    painter.destroy()
+    painter.destroy();art.destroy();sheet.destroy(true)
     return changes
   },sheet)
   mkdirSync('tests/idle-frames',{recursive:true})

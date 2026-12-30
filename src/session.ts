@@ -2,7 +2,9 @@
 import {titles,type Config,type Mode,type Event} from './types'
 
 const query=new URLSearchParams(location.search)
-export const replayOnly=query.get('replay')==='true'
+// A premium study is always a recording, including the short preview URL.
+export const premiumStudy=query.get('premiums')==='study'
+export const replayOnly=premiumStudy||query.get('replay')==='true'
 const socialTokens=['XSC','XGC','XEC']
 export const socialLaunch=query.get('social')==='true'||socialTokens.includes(query.get('currency')??'')
 const suffix: Record<string,string>={XSC:'SC',XGC:'GC',XEC:'SC'}
@@ -39,8 +41,8 @@ export function initialLevel(cfg:Config){
 
 export type Recording={mode:Mode,events:Event[],amount:number,cost:number,multiplier:number}
 export async function loadRecording():Promise<{config:Config,recording:Recording}>{
- const mode=query.get('mode') as Mode
- const id=query.get('event')
+ const mode=(query.get('mode')??(premiumStudy?'base':null)) as Mode
+ const id=query.get('event')??(premiumStudy?'4770':null)
  const game=query.get('game')||'masque'
  const version=query.get('version')||'1'
  if(!Object.hasOwn(titles,mode)||!id||![id,game,version].every(s=>/^[a-z0-9_-]+$/i.test(s)))throw Error('Invalid replay link')

@@ -1,5 +1,6 @@
 import {fileURLToPath} from 'node:url'
 import sharp from 'sharp'
+import {stageMetal} from '../metal.mjs'
 
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const out=root+'public/sprites/'
@@ -18,11 +19,14 @@ for(const [id,box] of cells.entries()){
     continue
   }
   const [x,y,width,height]=box
-  const tile=sharp(art+(id>=4&&id<=7?'suits':'icons')+'.png')
+  const source=sharp(art+(id>=4&&id<=7?'suits':'icons')+'.png')
     .extract({left:x,top:y,width,height}).resize(304,304,{fit:'fill'})
+  // Reserve a warm metal for the highest paying relic.
+  const tile=await stageMetal(source,id===0?.49:id===8?.72:.99)
   if(id===8)await tile.clone().webp({lossless:true}).toFile(out+'press-mask.webp')
   layers.push({input:await tile.png().toBuffer(),left:left+8,top:top+8})
 }
 await sharp({create:{width:1280,height:960,channels:4,background:'#00000000'}})
   .composite(layers).webp({lossless:true}).toFile(out+'gallery-relics.webp')
-await sharp(art+'bonus.png').webp({quality:93,smartSubsample:true}).toFile(out+'seal-reveal.webp')
+const plaque=await stageMetal(sharp(art+'bonus.png'),.92)
+await plaque.webp({quality:93,smartSubsample:true}).toFile(out+'seal-reveal.webp')

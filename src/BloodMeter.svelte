@@ -35,29 +35,29 @@
   </div>
   <svg viewBox="0 0 500 58" preserveAspectRatio="none" aria-hidden="true">
    <defs>
-    <linearGradient id="vial-gold" x2="0" y2="1">
-     <stop stop-color="#965328"/><stop offset=".2" stop-color="#ffedc5"/><stop offset=".47" stop-color="#d19b50"/><stop offset=".72" stop-color="#733c1b"/><stop offset="1" stop-color="#ffdc94"/>
+    <linearGradient id="vial-silver" x2="0" y2="1">
+     <stop stop-color="#585760"/><stop offset=".2" stop-color="#f3ebdb"/><stop offset=".47" stop-color="#a0a2ac"/><stop offset=".72" stop-color="#484955"/><stop offset="1" stop-color="#dedcd8"/>
     </linearGradient>
     <radialGradient id="vial-garnet" cx=".4" cy=".33" r=".73"><stop stop-color="#ff8e69"/><stop offset=".35" stop-color="#fd0326"/><stop offset=".8" stop-color="#8a001b"/><stop offset="1" stop-color="#42020c"/></radialGradient>
    </defs>
-   <rect x="43" y="11" width="414" height="36" rx="16" fill="none" stroke="#1b0607" stroke-width="7"/>
-   <rect x="43" y="11" width="414" height="36" rx="16" fill="none" stroke="url(#vial-gold)" stroke-width="3.6"/>
+   <rect x="43" y="11" width="414" height="36" rx="16" fill="none" stroke="#09080d" stroke-width="7"/>
+   <rect x="43" y="11" width="414" height="36" rx="16" fill="none" stroke="url(#vial-silver)" stroke-width="3.6"/>
    {#each [false,true] as mirrored}
     <g transform={mirrored?'translate(500 0) scale(-1 1)':''}>
-     <path d="M62 11Q22 11 25 3Q15 17 33 22Q16 26 1 15Q7 27 18 29Q7 31 1 43Q16 32 33 36Q15 41 25 55Q22 47 62 47" fill="#1b0709" stroke="url(#vial-gold)" stroke-width="2.4"/>
-     <path d="M62 6Q43 24 31 21L20 29L31 37Q43 34 62 52L55 35L73 29L55 23Z" fill="#18090c" stroke="url(#vial-gold)" stroke-width="2.2"/>
-     <path d="M18 29L40 17L58 29L40 41Z" fill="url(#vial-gold)" stroke="#3f120c" stroke-width="1.4"/>
+     <path d="M62 11Q22 11 25 3Q15 17 33 22Q16 26 1 15Q7 27 18 29Q7 31 1 43Q16 32 33 36Q15 41 25 55Q22 47 62 47" fill="#131118" stroke="url(#vial-silver)" stroke-width="2.4"/>
+     <path d="M62 6Q43 24 31 21L20 29L31 37Q43 34 62 52L55 35L73 29L55 23Z" fill="#0c0a0f" stroke="url(#vial-silver)" stroke-width="2.2"/>
+     <path d="M18 29L40 17L58 29L40 41Z" fill="url(#vial-silver)" stroke="#18161c" stroke-width="1.4"/>
      <path d="M26 29L40 21L52 29L40 37Z" fill="url(#vial-garnet)" stroke="#4f0711" stroke-width="1.5"/>
      <path d="M32 28L40 23L37 27Z" fill="#fff4c9"/>
-     <path d="M65 9Q88 2 112 9L95 4Q115 1 135 9M65 49Q88 56 112 49L95 54Q115 57 135 49" fill="url(#vial-gold)"/>
-     <path d="M171 11L181 17L191 11 181 6ZM171 47L181 41L191 47 181 52Z" fill="url(#vial-gold)" stroke="#582e1e"/>
+     <path d="M65 9Q88 2 112 9L95 4Q115 1 135 9M65 49Q88 56 112 49L95 54Q115 57 135 49" fill="url(#vial-silver)"/>
+     <path d="M171 11L181 17L191 11 181 6ZM171 47L181 41L191 47 181 52Z" fill="url(#vial-silver)" stroke="#21212b"/>
     </g>
    {/each}
-   <path d="M221 11Q238 8 250 1Q262 8 279 11L250 8Z M221 47Q238 50 250 57Q262 50 279 47L250 50Z" fill="url(#vial-gold)"/>
+   <path d="M221 11Q238 8 250 1Q262 8 279 11L250 8Z M221 47Q238 50 250 57Q262 50 279 47L250 50Z" fill="url(#vial-silver)"/>
    {#each [111,250,389] as x,j}
      <g transform={'translate('+x+' 28)'}>
-       <path d="M0-13C-1-7-9 0-9 5A9 9 0 0 0 9 5C9 0 1-7 0-13Z" fill={filled>j?'url(#vial-garnet)':'#140709'} stroke={filled>j?'#fff1ce':'#c18e54'} stroke-width="2"/>
-       <path d="M-4 1Q-7 6-3 8" stroke={filled>j?'#fff':'#875a35'} fill="none" stroke-width="2" stroke-linecap="round"/>
+       <path d="M0-13C-1-7-9 0-9 5A9 9 0 0 0 9 5C9 0 1-7 0-13Z" fill={filled>j?'url(#vial-garnet)':'#140709'} stroke={filled>j?'#fff4dd':'#a59fa3'} stroke-width="2"/>
+       <path d="M-4 1Q-7 6-3 8" stroke={filled>j?'#fff':'#74717d'} fill="none" stroke-width="2" stroke-linecap="round"/>
      </g>
    {/each}
   </svg>
@@ -75,8 +75,8 @@
 <style>
  .blood-gauge{position:absolute;bottom:101.8%;left:6%;width:88%;height:7.9cqw;pointer-events:none;display:grid;grid-template-columns:17% 64% 19%;align-items:center;z-index:2;filter:drop-shadow(0 .22cqw .35cqw #000)}
  .blood-gauge:before{content:"";position:absolute;inset:-14% -4%;z-index:-1;background:radial-gradient(ellipse,#050103fc 35%,#070204c9 58%,transparent 72%)}
- .name,.reward{font:800 2.8cqw/.95 var(--display);letter-spacing:.035em;text-transform:uppercase;text-shadow:0 .11em #060305;paint-order:stroke fill;-webkit-text-stroke:.16em #100309;white-space:nowrap;color:#fff2d6}
- b{color:#ffd493;font-weight:900}
+ .name,.reward{font:800 2.8cqw/.95 var(--display);letter-spacing:.035em;text-transform:uppercase;text-shadow:0 .11em #060305;paint-order:stroke fill;-webkit-text-stroke:.16em #100309;white-space:nowrap;color:#fff8ea}
+ b{color:#f1e4c9;font-weight:900}
  .vessel{position:relative;height:6.6cqw}
  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
  .glass{position:absolute;inset:19% 8.4%;overflow:hidden;border-radius:50% / 13%;background:linear-gradient(#0a0105,#300d13 55%,#140309);box-shadow:0 0 0 .27cqw #0c0506}
@@ -86,7 +86,7 @@
  .blood-gauge[aria-valuenow="0"] .meniscus{opacity:0}
  .blood i{position:absolute;bottom:-18%;width:.3cqw;aspect-ratio:1;border:1px solid #ffd6ad88;border-radius:50%;animation:rise 2.5s infinite}
  .shine{position:absolute;inset:0;background:linear-gradient(#0009,#ffcbaa4d 14%,transparent 24% 64%,#25000042 83%,#f285594d)}
- .glass span{position:absolute;top:0;bottom:0;width:.3cqw;transform:translateX(-50%);background:linear-gradient(#ffe7b8,#94592a,#f6ca90);box-shadow:0 0 .3cqw black}
+ .glass span{position:absolute;top:0;bottom:0;width:.3cqw;transform:translateX(-50%);background:linear-gradient(#dddde0,#5e5e66,#deceb8);box-shadow:0 0 .3cqw black}
  .reward{display:flex;align-items:center;justify-content:center;gap:.25cqw}
  .reward i{position:relative;width:6.3cqw;height:6.3cqw;animation:lock .33s ease-out}
  .cleared .reward i{width:5cqw;height:5cqw}

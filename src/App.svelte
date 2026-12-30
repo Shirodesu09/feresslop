@@ -12,7 +12,7 @@
  import Frame from './Frame.svelte'
  import HitAmounts from './HitAmounts.svelte'
  import {request,titles,type Mode,type Config,type Round,type Event} from './types'
- import {replayOnly,loadRecording,sessionConfig,initialLevel,formatAmount,type Recording} from './session'
+ import {premiumStudy,replayOnly,loadRecording,sessionConfig,initialLevel,formatAmount,type Recording} from './session'
  import audit from '../math/main/stats_summary.json'
  import Purchase from './Purchase.svelte'
  import SpinCounter from './SpinCounter.svelte'
@@ -28,6 +28,15 @@
  let cfg=$state.raw<Config>()!
  let recording=$state.raw<Recording>()
  let watched=$state(false)
+ let studyArt=$state(premiumStudy)
+ let originalNames:string[]=[]
+ const studyNames=['Last Ovation','Wailing Choir','Heart Bell','Widow’s Fan']
+ function selectArt(active:boolean){
+   if(!premiumStudy||!ready||busy||active===studyArt)return
+   board.selectArt(active)
+   studyArt=active
+   cfg={...cfg,names:active?[...studyNames,...originalNames.slice(4)]:originalNames}
+ }
  let social=$derived(!!cfg?.social)
  let unit=$derived(social?'play':'bet')
  let ready=$state(false),busy=$state(false),turbo=$state(false),sound=$state(audio.enabled)
@@ -486,6 +495,10 @@
      if(replayOnly){
        const replay=await loadRecording()
        cfg=replay.config;recording=replay.recording
+       if(premiumStudy){
+         originalNames=cfg.names
+         cfg={...cfg,names:[...studyNames,...originalNames.slice(4)]}
+       }
        roundBet=recording.amount;roundCost=recording.cost
        status=titles[recording.mode]+' · Recorded round'
      }else{
@@ -493,7 +506,7 @@
        sessionStorage.vigil=cfg.session;credits=cfg.balance
        level=initialLevel(cfg)
      }
-     board=await createBoard(host,cfg.opening,reelStop,anticipation)
+     board=await createBoard(host,cfg.opening,reelStop,anticipation,premiumStudy)
      symbols=cfg.opening.slice()
      ready=true
      if(cfg.round)await play(cfg.round.mode,cfg.round)
@@ -518,6 +531,12 @@
  {/if}
  <nav>
    <span class="demo">{replayOnly?'Replay':'Demo'}</span>
+   {#if premiumStudy}
+     <div class="art-choice" role="group" aria-label="Premium artwork">
+       <button aria-pressed={!studyArt} disabled={!ready||busy} onclick={()=>selectArt(false)}>Original</button>
+       <button aria-pressed={studyArt} disabled={!ready||busy} onclick={()=>selectArt(true)}>New</button>
+     </div>
+   {/if}
    {#if !replayOnly}
    <button class="learn" disabled={!ready||busy} onclick={()=>walkthrough()}><i class="sprite s8"></i> Wild guide</button>{/if}
    <button class="round" aria-label="Sound" aria-pressed={sound} onclick={()=>{sound=audio.toggle()}}><Icon name={sound?'sound':'mute'}/></button>

@@ -1,0 +1,21 @@
+concepts.webp
+size: 2048, 2048
+filter: MipMapLinearLinear, Linear
+left
+  bounds: 4, 4, 326, 502
+right
+  bounds: 345, 4, 390, 463
+stone
+  bounds: 750, 4, 209, 199
+organ
+  bounds: 975, 4, 580, 607
+glass
+  bounds: 4, 626, 490, 617
+clapper
+  bounds: 760, 270, 168, 305
+silk
+  bounds: 508, 630, 645, 407
+rose
+  bounds: 1566, 5, 214, 130
+fringe
+  bounds: 1566, 149, 247, 180

@@ -4,6 +4,10 @@ Double-click **Play Masque of Blood.cmd** on Windows. The launcher selects Pytho
 
 ## Try the animation controls
 
+The chalice spills from the rim and splashes on its foot. Run `node tests/chalice.mjs` for sampled frames of the spill and landing. Reduced motion and the paytable use still art.
+
+[Compare the four premium studies on the reels](http://127.0.0.1:5188/?premiums=study). Switch between **Original** and **New** while the board is idle. Play runs the same recorded 1.3× round for either design, without opening a wallet session. The ordinary demo still uses the original symbol set. See [the concept viewer](artwork/concepts/README.md) for the standalone animation controls and source files.
+
 Tap the performer while the reels are idle to invite a blood moth. Tap again to call the moth back to her hand. The next spin takes priority immediately. Hover a symbol or focus it with the keyboard to animate it. Tapping also shows its details. The system's reduced-motion setting suppresses these idle effects.
 
 In **Rules → Preview max win**, tap once during the count to show the final amount, then tap anywhere to close it. If the amount has already landed, a single tap closes the screen. **Continue** still works.

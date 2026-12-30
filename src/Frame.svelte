@@ -10,7 +10,7 @@
  <defs>
    <linearGradient id="reel-velvet" x1="0" y1="0" x2="0" y2="1">
      <stop stop-color="var(--upper)"/>
-     <stop offset=".45" stop-color="#0b0609"/>
+     <stop offset=".45" stop-color="#09080c"/>
      <stop offset="1" stop-color="var(--lower)"/>
    </linearGradient>
  </defs>
@@ -19,21 +19,21 @@
 
 <svg class="frame" viewBox="0 0 700 460" preserveAspectRatio="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
  <defs>
-   <linearGradient id="cast-gold" gradientUnits="userSpaceOnUse" x1="-12" y1="51" x2="98" y2="174" spreadMethod="reflect">
-     <stop stop-color="#ffedb3"/><stop offset=".14" stop-color="#cf9354"/>
-     <stop offset=".37" stop-color="#92512b"/><stop offset=".55" stop-color="#deab63"/>
-     <stop offset=".67" stop-color="#ffedb0"/><stop offset=".8" stop-color="#dda451"/>
-     <stop offset="1" stop-color="#a86534"/>
+   <linearGradient id="cast-silver" gradientUnits="userSpaceOnUse" x1="-12" y1="51" x2="98" y2="174" spreadMethod="reflect">
+     <stop stop-color="#e9e6dc"/><stop offset=".14" stop-color="#96969c"/>
+     <stop offset=".37" stop-color="#4c4c57"/><stop offset=".55" stop-color="#adaeb2"/>
+     <stop offset=".67" stop-color="#f4ecd9"/><stop offset=".8" stop-color="#9b9da4"/>
+     <stop offset="1" stop-color="#565661"/>
    </linearGradient>
    <linearGradient id="frame-leaf" x2=".35" y2="1">
-     <stop stop-color="#fff3ce"/><stop offset=".33" stop-color="#dc9d50"/>
-     <stop offset=".6" stop-color="#80401c"/><stop offset=".83" stop-color="#eac479"/>
-     <stop offset="1" stop-color="#915329"/>
+     <stop stop-color="#f4ebd7"/><stop offset=".33" stop-color="#a3a4ab"/>
+     <stop offset=".6" stop-color="#474653"/><stop offset=".83" stop-color="#cbc9c7"/>
+     <stop offset="1" stop-color="#66636d"/>
    </linearGradient>
    <linearGradient id="frame-ivory" x2="0" y2="1">
-     <stop stop-color="#ffda93"/><stop offset=".19" stop-color="#fff6de"/>
-     <stop offset=".49" stop-color="#c39265"/><stop offset=".79" stop-color="#f7e1b8"/>
-     <stop offset="1" stop-color="#eeb868"/>
+     <stop stop-color="#d6d2c7"/><stop offset=".19" stop-color="#f4f0e9"/>
+     <stop offset=".49" stop-color="#a09fa7"/><stop offset=".79" stop-color="#e0ded9"/>
+     <stop offset="1" stop-color="#c4bdb2"/>
    </linearGradient>
    <radialGradient id="frame-ruby" cx=".4" cy=".3" r=".75">
      <stop stop-color="#ff7360"/><stop offset=".28" stop-color="#ff0925"/>
@@ -41,21 +41,21 @@
    </radialGradient>
  </defs>
 
- <!-- Dark keyline, gilded bevel, recessed enamel and a milled centre. -->
+ <!-- Dark keyline, silver bevel, recessed enamel and a milled centre. -->
  <g fill="none">
    <path d={rim} stroke="#070205" stroke-width="15"/>
-   <path d={rim} stroke="url(#cast-gold)" stroke-width="12.3"/>
-   <path d={rim} stroke="#38160c" stroke-width="9.3"/>
+   <path d={rim} stroke="url(#cast-silver)" stroke-width="12.3"/>
+   <path d={rim} stroke="#12121a" stroke-width="9.3"/>
    <path d={rim} stroke="url(#frame-ivory)" stroke-width="7.1"/>
-   <path d={rim} stroke="#431a0b" stroke-width="5.5"/>
-   <path d={rim} stroke="#1b0809" stroke-width="3.6"/>
-   <path d={rim} stroke="url(#cast-gold)" stroke-width="2.3" stroke-dasharray=".65 4.8"/>
+   <path d={rim} stroke="#25242c" stroke-width="5.5"/>
+   <path d={rim} stroke="#07070c" stroke-width="3.6"/>
+   <path d={rim} stroke="url(#cast-silver)" stroke-width="2.3" stroke-dasharray=".65 4.8"/>
  </g>
 
  <defs>
    <!-- A faceted garnet in a lozenge setting. -->
    <g id="frame-garnet">
-     <path d="M0 -13Q3 -6 9 0Q3 6 0 13Q-3 6 -9 0Q-3 -6 0 -13Z" fill="url(#frame-leaf)" stroke="#1a0604" stroke-width="1.7"/>
+     <path d="M0 -13Q3 -6 9 0Q3 6 0 13Q-3 6 -9 0Q-3 -6 0 -13Z" fill="url(#frame-leaf)" stroke="#0e0c13" stroke-width="1.7"/>
      <path d="M0 -9 5.7 0 0 9 -5.7 0Z" fill="url(#frame-ruby)" stroke="#4a0a07" stroke-width="1.4"/>
      <path d="M0 -7.5 -4 0 -1 -3Z" fill="#ffe9bb"/>
      <path d="M4 0 0 7.5 1 3Z" fill="#ff5a47"/>
@@ -63,28 +63,28 @@
    <!-- Mirrored acanthus scrolls carved into the shoulder of the box. -->
    <g id="frame-scroll">
      <path d="M2 5C13 0 15 -12 29 -10Q39 -9 48 -3Q34 -6 28 -1Q22 5 10 4L3 8Z"
-       fill="#290b09" stroke="#140604" stroke-width="3"/>
+       fill="#191821" stroke="#07070b" stroke-width="3"/>
      <path d="M2 5C13 0 15 -12 29 -10Q39 -9 48 -3Q34 -6 28 -1Q22 5 10 4L3 8Z"
-       fill="#240a06" stroke="url(#frame-leaf)" stroke-width="1.6"/>
+       fill="#0c0c13" stroke="url(#frame-leaf)" stroke-width="1.6"/>
      <path d="M4 5C11 2 17 -8 24 -7C29 -7 29 0 24 1Q19 2 20 -3Q21 0 24 -1C27 -3 23 -7 18 -2Q12 5 4 5ZM29 -7Q35 -8 42 -5Q34 -6 29 -3Z" fill="url(#frame-leaf)"/>
      <path d="M7 1C22 -15 10 -18 9 -11Q8 -8 13 -9C8 -3 3 -10 8 -15Q15 -21 18 -13Q20 -7 7 1Z"
-       fill="url(#frame-leaf)" stroke="#3c190e" stroke-width=".7"/>
-     <path d="M5 1Q6 -7 1 -15Q-2 -5 5 1Z" fill="url(#frame-leaf)" stroke="#310e06"/>
+       fill="url(#frame-leaf)" stroke="#272530" stroke-width=".7"/>
+     <path d="M5 1Q6 -7 1 -15Q-2 -5 5 1Z" fill="url(#frame-leaf)" stroke="#23222c"/>
    </g>
    <g id="frame-pin">
-     <path d="M-6 1L-3 10 0 21 3 10 6 1Z" stroke="#250d09" fill="url(#frame-leaf)" stroke-width="1.3"/>
-     <path d="M0 3L2 8 0 14 -2 8Z" fill="#410c0a"/>
-     <path d="M-4 2H4" stroke="#ffedbb" stroke-width="1.5"/>
+     <path d="M-6 1L-3 10 0 21 3 10 6 1Z" stroke="#0e0e14" fill="url(#frame-leaf)" stroke-width="1.3"/>
+     <path d="M0 3L2 8 0 14 -2 8Z" fill="#191821"/>
+     <path d="M-4 2H4" stroke="#ffefd0" stroke-width="1.5"/>
    </g>
    <g id="frame-corner">
      <path d="M-9 98Q-7 65 -18 47Q2 58 35 49Q6 55 4 76Q1 89 -9 98Z"
-       fill="#19090a" stroke="#0b0304" stroke-width="2"/>
+       fill="#0e0c12" stroke="#07060a" stroke-width="2"/>
      <path d="M-9 98Q-7 65 -18 47Q2 58 35 49Q6 55 4 76Q1 89 -9 98Z"
        fill="none" stroke="url(#frame-leaf)" stroke-width="1.8"/>
      <path d="M-14 51Q2 62 25 53Q6 54 -2 72L-8 91Q-5 62 -14 51Z"
-       fill="url(#frame-leaf)" stroke="#9e5b29" stroke-width=".8"/>
+       fill="url(#frame-leaf)" stroke="#777580" stroke-width=".8"/>
      <path d="M6 74C1 67 14 55 20 62C24 67 17 71 15 66C21 66 15 58 10 67Q8 71 6 74Z"
-       fill="url(#frame-leaf)" stroke="#1b0605"/>
+       fill="url(#frame-leaf)" stroke="#16131a"/>
      <use href="#frame-garnet" transform="translate(-3 63) rotate(-36) scale(.82)"/>
    </g>
    <g id="frame-shoulder">
@@ -100,7 +100,7 @@
  </defs>
 
  {#each [140,280,420,560] as x}
-   <path d={'M'+x+' 1v458'} stroke="#4e2b21" stroke-width="3"/>
+   <path d={'M'+x+' 1v458'} stroke="#2c2932" stroke-width="3"/>
    <!-- Give the gradient a finite width even on a perfectly vertical shaft. -->
    <rect x={x-.77} y="1" width="1.54" height="458" fill="url(#frame-ivory)"/>
  {/each}
@@ -117,12 +117,12 @@
          <use href="#frame-scroll" transform="translate(350 -3) scale(.94 .64)"/>
          {#each [210,490] as x}
            <!-- One alternating half of each engraved diamond chain. -->
-           <path d={'M'+(x-21)+' -3l9 -3 4 3 -4 3Z'} fill="url(#frame-leaf)" stroke="#44210d"/>
+           <path d={'M'+(x-21)+' -3l9 -3 4 3 -4 3Z'} fill="url(#frame-leaf)" stroke="#1a181e"/>
          {/each}
        </g>
      {/each}
      {#each [210,490] as x}
-       <path d={'M'+x+' -8l5 5 -5 5 -5 -5Z'} fill="#270d0b" stroke="#e8ba68" stroke-width="1.1"/>
+       <path d={'M'+x+' -8l5 5 -5 5 -5 -5Z'} fill="#0d0c11" stroke="#d5c8ac" stroke-width="1.1"/>
      {/each}
      <use href="#frame-garnet" transform="translate(350 -3) scale(1.1 .94)"/>
    </g>
@@ -143,7 +143,7 @@
  {/each}
 </svg>
 <style>
- .backing{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;--upper:#060305;--lower:#040304}
+ .backing{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;--upper:#050509;--lower:#040407}
  :global(.free) .backing{--upper:#1b0006;--lower:#220106}
  .run{transform-origin:0 0;animation:drip 7.6s ease-in infinite}
  @keyframes drip{
